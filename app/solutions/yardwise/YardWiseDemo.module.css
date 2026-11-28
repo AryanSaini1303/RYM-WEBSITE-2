@@ -1,0 +1,134 @@
+/* Phase card shown at the top right of the YardWise replay. */
+.panel {
+  position: absolute;
+  top: calc(clamp(.55rem, 2vw, 1rem) + 6px);
+  right: calc(clamp(.55rem, 2vw, 1rem) + 6px);
+  display: grid;
+  gap: .4rem;
+  width: min(14rem, 30%);
+  padding: .7rem .8rem;
+  border: 1px solid rgb(168 235 210 / 22%);
+  border-radius: .75rem;
+  background: rgb(10 26 24 / 80%);
+  backdrop-filter: blur(8px);
+  color: #effaf5;
+  line-height: 1.25;
+  animation: cardIn .4s ease-out both;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+
+.label {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: .66rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: #a8ead5;
+}
+
+.panel strong { font-size: clamp(.85rem, 1.6vw, 1.05rem); }
+.ok { color: #5fe0b0; }
+.alert { color: #ff6b57; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .55; } }
+
+.plate {
+  justify-self: start;
+  padding: .15rem .55rem;
+  border-radius: .3rem;
+  background: #304940;
+  color: #f4f8ec;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  letter-spacing: .06em;
+}
+
+/* Mini yard map: 3 rows x 4 slots. */
+.map {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+}
+.map i {
+  display: grid;
+  place-items: center;
+  height: 1.05rem;
+  border-radius: 2px;
+  background: #56696a;
+  color: #0d221e;
+  font: 700 .6rem/1 var(--font-mono, ui-monospace, monospace);
+  font-style: normal;
+}
+.map i[data-state="free"] { background: rgb(249 173 80 / 25%); color: #f9ad50; outline: 1px dashed rgb(249 173 80 / 60%); }
+.map i[data-state="chosen"] { background: #5fe0b0; box-shadow: 0 0 0 2px rgb(95 224 176 / 35%); animation: pulse 1s ease-in-out infinite alternate; }
+.map i[data-state="placed"] { background: #5fe0b0; }
+@keyframes pulse { to { box-shadow: 0 0 0 4px rgb(95 224 176 / 15%); } }
+
+/* Four twist-lock lamps. */
+.locks { display: flex; gap: .35rem; }
+.locks i {
+  width: .7rem;
+  height: .7rem;
+  border-radius: 50%;
+  background: #f9ad50;
+  transition: background .3s;
+}
+.locks i[data-on="true"] { background: #5fe0b0; box-shadow: 0 0 6px #5fe0b0; }
+
+.meter {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 14%);
+  overflow: hidden;
+}
+.meter::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #79e7ff;
+  transform-origin: left;
+  animation: fill var(--fill-time) linear var(--fill-delay) both;
+}
+.meter[data-full="true"]::after { background: #5fe0b0; animation: none; }
+@keyframes fill { from { transform: scaleX(0); } }
+
+.chips { display: grid; gap: .3rem; }
+.chips span {
+  padding: .28rem .45rem;
+  border-radius: .4rem;
+  background: rgb(95 224 176 / 12%);
+  color: #5fe0b0;
+  font-size: .72rem;
+  animation: cardIn .35s ease-out both;
+}
+.chips span:nth-child(2) { animation-delay: .25s; }
+.chips span:nth-child(3) { animation-delay: .5s; }
+.chips span[data-ok="false"] { background: rgb(255 107 87 / 14%); color: #ff6b57; }
+.chips span[data-ok="false"][data-wait="true"] { background: rgb(255 255 255 / 8%); color: #c4dad3; }
+
+.ticket {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .2rem .7rem;
+  margin: .1rem 0 0;
+  font-size: .72rem;
+}
+.ticket dt { color: #9fb9b1; }
+.ticket dd { margin: 0; text-align: right; font-weight: 600; }
+
+@media (max-width: 760px) {
+  .panel {
+    top: calc(clamp(.55rem, 2vw, 1rem) + 3rem);
+    left: calc(clamp(.55rem, 2vw, 1rem) + 6px);
+    right: auto;
+    width: min(12rem, 58%);
+    padding: .55rem .65rem;
+    gap: .3rem;
+  }
+  .map i { height: .85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel, .chips span, .alert, .meter::after, .map i { animation: none; }
+}

@@ -1,0 +1,29 @@
+.readout {
+  position: absolute;
+  top: clamp(.5rem, 2vw, 1rem);
+  right: clamp(.5rem, 2vw, 1rem);
+  max-width: calc(100% - 1rem);
+}
+
+.transaction {
+  padding: .5rem .7rem;
+  border: 1px solid #50786b;
+  border-radius: .55rem;
+  background: #132a33;
+  color: #e5f2ef;
+  font-size: clamp(.7rem, 1.35vw, .875rem);
+  line-height: 1.25;
+}
+
+.transaction > div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .25rem .6rem;
+}
+
+.transaction strong { font-variant-numeric: tabular-nums; }
+.transaction span { color: #a9e9ce; }
+.transaction[data-pending="true"] { border-color: #a7804b; }
+.transaction[data-pending="true"] span { color: #ffd293; }
+.transaction p { margin: .4rem 0 0; padding-top: .35rem; border-top: 1px solid #42565a; }

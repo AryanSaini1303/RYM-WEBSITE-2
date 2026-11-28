@@ -1,0 +1,143 @@
+/* Phase card shown at the top right of the weighbridge replay. */
+.panel {
+  position: absolute;
+  top: calc(clamp(.55rem, 2vw, 1rem) + 6px);
+  right: calc(clamp(.55rem, 2vw, 1rem) + 6px);
+  display: grid;
+  gap: .35rem;
+  width: min(15.5rem, 32%);
+  padding: .7rem .8rem;
+  border: 1px solid rgb(168 235 210 / 22%);
+  border-radius: .75rem;
+  background: rgb(10 26 24 / 80%);
+  backdrop-filter: blur(8px);
+  color: #effaf5;
+  line-height: 1.25;
+  animation: cardIn .4s ease-out both;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+
+.label {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: .66rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: #a8ead5;
+}
+
+.panel strong { font-size: clamp(.85rem, 1.6vw, 1.05rem); }
+.panel strong small { font-size: .55em; font-weight: 500; color: #c4dad3; }
+
+.plate {
+  justify-self: start;
+  padding: .15rem .55rem;
+  border-radius: .3rem;
+  background: #f7fbf7;
+  color: #243831 !important;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  letter-spacing: .06em;
+}
+
+.big { font-size: clamp(1.2rem, 2.6vw, 1.7rem) !important; font-variant-numeric: tabular-nums; }
+
+.meta { font-size: .72rem; color: #c4dad3; }
+
+.formula {
+  margin-left: .2em;
+  color: #c4dad3;
+  font-size: .72em;
+  font-weight: 500;
+}
+
+.spectrum { width: 100%; height: auto; overflow: visible; }
+.spectrum line { stroke: rgb(255 255 255 / 10%); stroke-width: 1; }
+.bar {
+  fill: #79e7ff;
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: barIn .5s ease-out both;
+  animation-delay: calc(var(--i) * .35s);
+}
+.reference { fill: none; stroke: #5fe0b0; stroke-width: 2; stroke-dasharray: 4 3; }
+.spectrum:has(.reference) .bar { fill: #5fe0b0; animation: none; }
+
+@keyframes barIn {
+  from { transform: scaleY(0); }
+}
+
+.photo {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  font-size: .68rem;
+}
+.photo img {
+  width: clamp(3rem, 6vw, 4.5rem);
+  height: auto;
+  border-radius: .3rem;
+}
+.photo a { color: #a8ead5; text-decoration: underline; }
+
+.meter {
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 14%);
+  overflow: hidden;
+}
+.meter::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #5fe0b0;
+  transform: scaleX(var(--fill));
+  transform-origin: left;
+  animation: meterIn .8s ease-out both;
+}
+@keyframes meterIn { from { transform: scaleX(0); } }
+
+.chips { display: grid; gap: .3rem; }
+.chips span {
+  display: flex;
+  gap: .35rem;
+  align-items: baseline;
+  padding: .3rem .45rem;
+  border-radius: .4rem;
+  background: rgb(95 224 176 / 12%);
+  color: #5fe0b0;
+  font-size: .72rem;
+  animation: cardIn .35s ease-out both;
+}
+.chips span:nth-child(2) { animation-delay: .25s; }
+.chips span:nth-child(3) { animation-delay: .5s; }
+.chips span[data-ok="false"] { background: rgb(255 107 87 / 14%); color: #ff6b57; }
+.chips b { margin-left: auto; font-weight: 600; color: #effaf5; }
+
+.ticket {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .2rem .7rem;
+  margin: .1rem 0 0;
+  font-size: .72rem;
+}
+.ticket dt { color: #9fb9b1; }
+.ticket dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 760px) {
+  .panel {
+    top: calc(clamp(.55rem, 2vw, 1rem) + 3rem);
+    left: calc(clamp(.55rem, 2vw, 1rem) + 6px);
+    right: auto;
+    width: min(13rem, 62%);
+    padding: .55rem .65rem;
+    gap: .25rem;
+  }
+  .photo { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel, .bar, .meter::after, .chips span { animation: none; }
+}

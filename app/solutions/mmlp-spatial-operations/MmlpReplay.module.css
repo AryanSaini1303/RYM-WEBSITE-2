@@ -1,0 +1,135 @@
+/* Phase card shown at the top right of the MMLP replay. */
+.panel {
+  position: absolute;
+  top: calc(clamp(.55rem, 2vw, 1rem) + 6px);
+  right: calc(clamp(.55rem, 2vw, 1rem) + 6px);
+  display: grid;
+  gap: .4rem;
+  width: min(14.5rem, 30%);
+  padding: .7rem .8rem;
+  border: 1px solid rgb(168 235 210 / 22%);
+  border-radius: .75rem;
+  background: rgb(10 26 24 / 80%);
+  backdrop-filter: blur(8px);
+  color: #effaf5;
+  line-height: 1.25;
+  animation: cardIn .4s ease-out both;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+
+.label {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: .66rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: #a8ead5;
+}
+
+.panel strong { font-size: clamp(.85rem, 1.6vw, 1.05rem); }
+.ok { color: #5fe0b0; }
+
+.plate {
+  justify-self: start;
+  padding: .15rem .55rem;
+  border-radius: .3rem;
+  background: #304940;
+  color: #f4f8ec;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  letter-spacing: .06em;
+}
+
+/* Mini park map, top-down. */
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .4rem;
+  background: rgb(255 255 255 / 5%);
+}
+.map rect { fill: rgb(255 255 255 / 9%); stroke: rgb(255 255 255 / 18%); stroke-width: .35; }
+.map rect[data-state="done"] { fill: rgb(95 224 176 / 22%); stroke: rgb(95 224 176 / 55%); }
+.map rect[data-state="active"] { fill: rgb(121 231 255 / 35%); stroke: #79e7ff; stroke-width: .7; animation: zonePulse 1s ease-in-out infinite alternate; }
+.map rect[data-state="alert"] { fill: rgb(249 173 80 / 40%); stroke: #f9ad50; stroke-width: .7; animation: zonePulse .6s ease-in-out infinite alternate; }
+.map rect.railZone { fill: transparent; }
+.map rect.railZone[data-state="active"] { fill: rgb(121 231 255 / 14%); }
+.map rect.railZone[data-state="done"] { fill: rgb(95 224 176 / 8%); }
+.map .water { fill: rgb(90 160 190 / 35%); stroke: none; }
+.track { stroke: rgb(255 255 255 / 35%); stroke-width: .5; stroke-dasharray: 1 .6; }
+.road { stroke: rgb(255 255 255 / 22%); stroke-width: 2.4; }
+.route { fill: none; stroke: #79e7ff; stroke-width: 1.1; stroke-dasharray: 2.4 1.4; animation: dash 1s linear infinite; }
+.target { fill: #79e7ff; }
+@keyframes zonePulse { to { opacity: .6; } }
+@keyframes dash { to { stroke-dashoffset: -3.8; } }
+
+/* Holding bays, H-01 to H-05. */
+.bays {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+}
+.bays i {
+  display: grid;
+  place-items: center;
+  height: 1.05rem;
+  border-radius: 2px;
+  background: #56696a;
+  color: #e9f3ef;
+  font: 700 .6rem/1 var(--font-mono, ui-monospace, monospace);
+  font-style: normal;
+}
+.bays i[data-state="free"] { background: rgb(95 224 176 / 18%); color: #5fe0b0; outline: 1px dashed rgb(95 224 176 / 55%); }
+.bays i[data-state="alert"] { background: #f9ad50; color: #1d1408; animation: zonePulse .6s ease-in-out infinite alternate; }
+
+/* Four twist-lock lamps. */
+.locks { display: flex; gap: .35rem; }
+.locks i {
+  width: .7rem;
+  height: .7rem;
+  border-radius: 50%;
+  background: #f9ad50;
+  transition: background .3s;
+}
+.locks i[data-on="true"] { background: #5fe0b0; box-shadow: 0 0 6px #5fe0b0; }
+
+.chips { display: grid; gap: .3rem; }
+.chips span {
+  padding: .28rem .45rem;
+  border-radius: .4rem;
+  background: rgb(95 224 176 / 12%);
+  color: #5fe0b0;
+  font-size: .72rem;
+  animation: cardIn .35s ease-out both;
+}
+.chips span:nth-child(2) { animation-delay: .25s; }
+.chips span[data-ok="false"] { background: rgb(249 173 80 / 16%); color: #f9ad50; }
+.chips span[data-ok="false"][data-wait="true"] { background: rgb(255 255 255 / 8%); color: #c4dad3; }
+
+.ticket {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .2rem .7rem;
+  margin: .1rem 0 0;
+  font-size: .72rem;
+}
+.ticket dt { color: #9fb9b1; }
+.ticket dd { margin: 0; text-align: right; font-weight: 600; }
+
+@media (max-width: 760px) {
+  .panel {
+    top: calc(clamp(.55rem, 2vw, 1rem) + 3rem);
+    left: calc(clamp(.55rem, 2vw, 1rem) + 6px);
+    right: auto;
+    width: min(12rem, 58%);
+    padding: .55rem .65rem;
+    gap: .3rem;
+  }
+  .bays i { height: .85rem; }
+  .ticket { font-size: .66rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel, .chips span, .map rect, .route, .bays i { animation: none; }
+}

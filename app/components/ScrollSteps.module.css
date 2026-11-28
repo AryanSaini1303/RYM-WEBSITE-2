@@ -1,0 +1,15 @@
+.track[data-multiple="true"]::after {
+  content: "";
+  display: block;
+  height: calc(var(--scroll-steps) * clamp(8rem, 29svh, 16rem));
+}
+
+.track[data-multiple="true"] > .panel {
+  position: sticky;
+  top: max(clamp(4.75rem, 12svh, 6.5rem), calc((100svh - var(--scroll-panel-height, 100svh)) / 2));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track[data-multiple="true"]::after { display: none; }
+  .track[data-multiple="true"] > .panel { position: static; top: auto; }
+}

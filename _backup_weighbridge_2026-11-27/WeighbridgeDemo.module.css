@@ -1,0 +1,45 @@
+.readout {
+  position: absolute;
+  top: clamp(.45rem, 2vw, 1rem);
+  right: clamp(.45rem, 2vw, 1rem);
+  max-width: 40%;
+}
+
+.panel {
+  display: grid;
+  gap: clamp(.2rem, .7vw, .5rem);
+  width: clamp(7.7rem, 20vw, 16rem);
+  max-width: 100%;
+  padding: clamp(.35rem, 1vw, .75rem);
+  border: 1px solid rgb(166 236 215 / 34%);
+  border-radius: .65rem;
+  background: #182e2c;
+  color: #effaf5;
+  line-height: 1.2;
+  box-shadow: 0 .35rem 1.3rem rgb(16 38 35 / 22%);
+}
+
+.label, .panel a {
+  font-size: clamp(.625rem, 1.2vw, .8rem);
+  color: #a8ead5;
+}
+
+.panel strong {
+  font-size: clamp(.75rem, 1.8vw, 1.25rem);
+}
+
+.formula {
+  margin-left: .2em;
+  color: #c4dad3;
+  font-size: .72em;
+  font-weight: 500;
+}
+
+.panel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .3rem;
+}
+
+.panel a { text-decoration: underline; }

@@ -32,6 +32,11 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# local enquiry storage
+/data/enquiries.json
+/data/enquiries.json.tmp
 
 # vercel
 .vercel

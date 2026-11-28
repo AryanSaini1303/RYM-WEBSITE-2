@@ -1,0 +1,18 @@
+.player { position: relative; }
+
+.player video { display: block; width: 100%; }
+
+.sound {
+  position: absolute;
+  top: .75rem;
+  right: .75rem;
+  min-height: 2.65rem;
+  padding: .45rem .7rem;
+  border: 1px solid #46665d;
+  border-radius: .5rem;
+  background: #152d29;
+  color: #f3faf7;
+  font-size: .8rem;
+}
+
+.sound:focus-visible { outline: 2px solid #8bf0cc; outline-offset: 2px; }

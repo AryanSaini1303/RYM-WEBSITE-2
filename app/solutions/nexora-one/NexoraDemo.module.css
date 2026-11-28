@@ -1,0 +1,15 @@
+/* Live dot in the Nexora One replay readout. */
+.live {
+  width: .55rem;
+  height: .55rem;
+  border-radius: 50%;
+  background: #5fe0b0;
+  box-shadow: 0 0 0 3px rgb(95 224 176 / 25%);
+  animation: live 1.4s ease-in-out infinite;
+}
+
+@keyframes live { 50% { opacity: .35; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .live { animation: none; }
+}
