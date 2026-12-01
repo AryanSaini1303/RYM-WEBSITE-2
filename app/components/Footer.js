@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BrandLogo from "./BrandLogo";
 
 const solutionLinks = [
   { label: "Computer Vision & Video Analytics", href: "/solutions/computer-vision" },
@@ -35,21 +36,8 @@ export default function Footer() {
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Company Brand Column */}
           <div className="lg:col-span-4">
-            <Link href="/" className="inline-flex items-center gap-3.5" aria-label="RYM Grenergy home">
-              <span
-                aria-hidden="true"
-                className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#2563E8] to-[#00CBA7] font-heading text-lg font-black text-white shadow-lg shadow-[#2563E8]/25"
-              >
-                R
-              </span>
-              <div>
-                <span className="block font-heading text-lg font-black leading-none tracking-tight text-white">
-                  RYM GRENERGY
-                </span>
-                <span className="mt-1.5 block font-mono text-[9px] font-bold tracking-[0.22em] text-[#00CBA7]">
-                  INDUSTRIAL INTELLIGENCE
-                </span>
-              </div>
+            <Link href="/" className="inline-flex rounded-lg align-top focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00CBA7]" aria-label="RYM Grenergy home">
+              <BrandLogo alt="" className="w-40" sizes="160px" onDark />
             </Link>
 
             <p className="mt-5 max-w-sm text-sm leading-6 text-slate-300">

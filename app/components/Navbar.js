@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
+import BrandLogo from "./BrandLogo";
 
 export const solutionNav = [
   { href: "/solutions/computer-vision", label: "Computer Vision & Video Analytics", tag: "Industrial Vision", num: "01" },
@@ -52,19 +53,8 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-xl">
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-2.5 group shrink-0" aria-label="RYM Grenergy home">
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#0A192F] font-heading text-lg font-black text-white shadow-md transition-transform duration-200 group-hover:scale-105">
-            R
-          </span>
-          <span className="hidden sm:block">
-            <span className="block font-heading text-sm sm:text-base font-black leading-none text-[#0A192F]">
-              RYM GRENERGY
-            </span>
-            <span className="mt-1 block font-mono text-[7px] sm:text-[8px] font-bold tracking-[0.2em] text-[#2563E8]">
-              INDUSTRIAL INTELLIGENCE
-            </span>
-          </span>
+        <Link href="/" className="flex shrink-0 items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563E8]" aria-label="RYM Grenergy home">
+          <BrandLogo alt="" className="w-32 sm:w-40" sizes="(min-width: 640px) 160px, 128px" eager />
         </Link>
 
         {/* Desktop Navigation across the panel */}

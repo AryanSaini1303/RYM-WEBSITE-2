@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import BrandLogo from "../components/BrandLogo";
 
 const quickTemplates = [
   {
@@ -184,18 +185,11 @@ export default function SuperadminDashboard({
       <aside className="flex w-full shrink-0 flex-col justify-between bg-[#071224] text-white lg:w-64 lg:border-r lg:border-white/10">
         <div>
           {/* Brand */}
-          <div className="flex items-center gap-3 border-b border-white/10 px-6 py-5">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#2563E8] to-[#00CBA7] font-heading text-sm font-black text-white">
-              R
-            </span>
-            <div>
-              <p className="font-heading text-sm font-black leading-none text-white">
-                RYM GRENERGY
-              </p>
-              <p className="mt-1 font-mono text-[9px] font-bold tracking-[0.2em] text-[#00CBA7]">
-                SUPERADMIN
-              </p>
-            </div>
+          <div className="flex flex-col items-start gap-3 border-b border-white/10 px-6 py-5">
+            <BrandLogo className="w-32" sizes="128px" onDark eager />
+            <p className="font-mono text-[9px] font-bold tracking-[0.2em] text-[#00CBA7]">
+              SUPERADMIN
+            </p>
           </div>
 
           {/* Navigation */}

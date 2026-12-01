@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import BrandLogo from "../../components/BrandLogo";
 
 export default function SuperadminLoginPage() {
   const router = useRouter();
@@ -46,6 +47,9 @@ export default function SuperadminLoginPage() {
       />
 
       <div className="relative z-10 w-full max-w-md rounded-3xl border border-white/15 bg-[#0A192F]/90 p-8 shadow-2xl backdrop-blur-md sm:p-10">
+        <div className="mb-5">
+          <BrandLogo className="w-32" sizes="128px" onDark eager />
+        </div>
         <div className="flex items-center justify-between">
           <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#00CBA7]">
             PROTECTED ACCESS

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import BrandLogo from "./BrandLogo";
 
 // Each module "comes online" as progress passes its share (20% each).
 const modules = [
@@ -190,9 +191,7 @@ export function LoaderScene({ progress }) {
         className={`absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-4 px-5 pt-5 sm:px-10 sm:pt-8 ${revealClass}`}
         style={reveal(100)}
       >
-        <span className="font-heading text-sm font-extrabold tracking-tight text-white sm:text-base">
-          RYM <span className="text-[#00CBA7]">Grenergy</span>
-        </span>
+        <BrandLogo className="w-24 sm:w-32" sizes="(min-width: 640px) 128px, 96px" onDark eager />
         <span className="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#00CBA7] ring-1 ring-white/10 backdrop-blur-md">
           <span className="h-1.5 w-1.5 rounded-full bg-[#00CBA7]" />
           DivyaDrishti AI 360

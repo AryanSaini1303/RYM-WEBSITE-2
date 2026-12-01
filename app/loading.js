@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import BrandLogo from "./components/BrandLogo";
 
 export default function Loading() {
   const [progress, setProgress] = useState(20);
@@ -83,10 +84,8 @@ export default function Loading() {
       </div>
 
       <div className="relative z-10 mt-6 text-center">
-        <p className="font-heading text-sm font-black tracking-tight text-white">
-          RYM GRENERGY
-        </p>
-        <p className="mt-1 font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-[#00CBA7]">
+        <BrandLogo className="w-32" sizes="128px" onDark eager />
+        <p className="mt-3 font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-[#00CBA7]">
           DIVYADRISHTI AI 360
         </p>
       </div>
