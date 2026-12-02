@@ -7,7 +7,6 @@ const solutionLinks = [
   { label: "Rail Yard Management", href: "/solutions/rail-yard-management" },
   { label: "YardWise Spatial Operations", href: "/solutions/yardwise" },
   { label: "Intellexa AI", href: "/solutions/intellexa-ai" },
-  { label: "Nexora One", href: "/solutions/nexora-one" },
   { label: "Intelligent SLA / AI Analyst", href: "/solutions/intelligent-analyst" },
   { label: "MMLP & Spatial Operations", href: "/solutions/mmlp-spatial-operations" },
   { label: "Platform & Integration Services", href: "/solutions/platform-integration-services" },

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="ISO 9001 Certified">
+  <circle cx="60" cy="60" r="54" fill="#F8FAFC" stroke="#0A192F" stroke-width="4" />
+  <circle cx="60" cy="60" r="46" stroke="#2563E8" stroke-width="1.75" stroke-dasharray="3 3" />
+  <circle cx="60" cy="36" r="14" fill="#0A192F" />
+  <ellipse cx="60" cy="36" rx="6.5" ry="14" stroke="#2563E8" stroke-width="1.5" />
+  <path d="M47 36H73" stroke="#2563E8" stroke-width="1.5" />
+  <path d="M54.5 36.5L58.2 40.2L66 32.2" stroke="#00CBA7" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="60" y="74" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="800" letter-spacing="2.2" fill="#2563E8">ISO</text>
+  <text x="60" y="95" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="900" letter-spacing="0.8" fill="#0A192F">9001</text>
+</svg>

@@ -93,7 +93,6 @@ const solutionsList = [
   "Rail Yard Management",
   "YardWise",
   "Intellexa AI",
-  "Nexora One",
   "Intelligent SLA / AI Business Analyst",
   "MMLP & Spatial Operations",
   "Platform & Integration Services",

@@ -100,26 +100,6 @@ export const products = [
     industries: "Engineering, infrastructure, manufacturing, government and regulated enterprises",
   },
   {
-    slug: "nexora-one",
-    category: "Enterprise Automation",
-    name: "Nexora One",
-    shortName: "Nexora One",
-    summary: "Connect CRM, HRM, ERP and management workflows through a configurable business operating system.",
-    problem: "Process discipline and audit readiness",
-    focus: "Role-based workflows and BI",
-    proof: "One connected workflow layer",
-    description:
-      "A configurable business operations platform for industrial organisations that need connected commercial, workforce and dispatch processes.",
-    capabilities: [
-      "Dispatch and billing coordination",
-      "Workforce and attendance workflows",
-      "CRM and operational reporting",
-      "Configurable approvals and audit trails",
-    ],
-    integrations: "SAP, Oracle, approved APIs, databases and legacy enterprise systems",
-    industries: "Manufacturing, transport fleets, industrial suppliers and logistics operators",
-  },
-  {
     slug: "intelligent-analyst",
     category: "Decision Intelligence",
     name: "Intelligent SLA / AI Business Analyst",

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="ISO 27001 Certified">
+  <circle cx="60" cy="60" r="54" fill="#F8FAFC" stroke="#0A192F" stroke-width="4" />
+  <circle cx="60" cy="60" r="46" stroke="#2563E8" stroke-width="1.75" stroke-dasharray="3 3" />
+  <path d="M60 19L45 25V37C45 46.8 51.4 55.6 60 58.5C68.6 55.6 75 46.8 75 37V25L60 19Z" fill="#0A192F" />
+  <path d="M55.5 38.5L58.5 41.5L65 34.5" stroke="#00CBA7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="60" y="75" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="800" letter-spacing="2.2" fill="#2563E8">ISO</text>
+  <text x="60" y="95" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="900" letter-spacing="0.5" fill="#0A192F">27001</text>
+</svg>

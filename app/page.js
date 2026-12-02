@@ -1,19 +1,21 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import SolutionsBento from "./components/SolutionsBento";
 import IndustriesOrbit from "./components/IndustriesOrbit";
-import { products } from "./data/products";
 
 const proofPoints = [
   ["/kpit.png", "KPIT Sparkle 2025", "Gold Winner"],
   ["/dPIIT.png", "DPIIT", "Recognised Startup"],
   ["/tIDES.png", "TIDES IIT Roorkee", "Incubated Venture"],
   ["/IHUB.png", "i-Hub Ahmedabad", "Innovation Ecosystem"],
+];
+
+const certificationPoints = [
+  ["/iso-27001.svg", "ISO 27001", "Information Security"],
+  ["/iso-9001.svg", "ISO 9001", "Quality Management"],
+  ["/patented.svg", "Patented", "Proprietary Technology"],
 ];
 
 const platformSteps = [
@@ -31,13 +33,6 @@ const deploymentMetrics = [
 ];
 
 export default function Home() {
-  const [submitted, setSubmitted] = useState(false);
-
-  function submitEnquiry(event) {
-    event.preventDefault();
-    setSubmitted(true);
-  }
-
   return (
     <main className="min-h-screen bg-[#F7F9FC] text-[#0A192F]">
       {/* Shared Navigation Header */}
@@ -101,24 +96,23 @@ export default function Home() {
 
       {/* 2. Trust & Recognition */}
       <section aria-label="Trust and recognition" className="border-b border-slate-200 bg-[#0A192F] text-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-white/10 px-5 sm:px-8 lg:grid-cols-4">
-          {proofPoints.map(([logo, title, detail]) => (
-            <div key={title} className="flex items-center gap-4 bg-[#0A192F] px-4 py-6 sm:px-6">
-              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-white p-1.5 shadow-sm">
-                <Image
-                  src={logo}
-                  alt={title}
-                  width={56}
-                  height={56}
-                  className="h-full w-full object-contain"
-                />
-              </div>
-              <div className="min-w-0">
-                <p className="font-heading text-sm font-extrabold text-white sm:text-base">{title}</p>
-                <p className="mt-1 font-mono text-[9px] uppercase tracking-wider text-[#00CBA7] sm:text-[10px]">{detail}</p>
-              </div>
-            </div>
-          ))}
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="grid grid-cols-2 gap-px bg-white/10 lg:grid-cols-4">
+            {proofPoints.map(([logo, title, detail]) => (
+              <TrustBadge
+                key={title}
+                logo={logo}
+                title={title}
+                detail={detail}
+                className="bg-[#0A192F] px-4 py-6 sm:px-6"
+              />
+            ))}
+          </div>
+          <div className="flex flex-col gap-5 border-t border-white/10 px-4 py-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-12 lg:gap-16">
+            {certificationPoints.map(([logo, title, detail]) => (
+              <TrustBadge key={title} logo={logo} title={title} detail={detail} />
+            ))}
+          </div>
         </div>
       </section>
 
@@ -206,60 +200,36 @@ export default function Home() {
 
       {/* 7. Conversion CTA */}
       <section id="contact" className="scroll-mt-20 px-5 py-20 sm:px-8 lg:py-24">
-        <div className="mx-auto grid max-w-7xl overflow-hidden rounded-[2rem] bg-[#0A192F] text-white shadow-2xl shadow-slate-300/40 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="p-7 sm:p-10 lg:p-12">
+        <div className="relative mx-auto flex max-w-7xl flex-col gap-10 overflow-hidden rounded-[2rem] bg-[#0A192F] p-8 text-white shadow-2xl shadow-slate-300/40 sm:p-12 lg:flex-row lg:items-center lg:justify-between lg:p-16">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_90%_20%,rgba(0,203,167,0.16),transparent_40%),radial-gradient(circle_at_10%_90%,rgba(37,99,232,0.22),transparent_45%)]" />
+          <div className="relative max-w-2xl">
             <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#00CBA7]">
               Start with one operational challenge
             </p>
-            <h2 className="mt-4 font-heading text-4xl font-black text-white sm:text-5xl">
+            <h2 className="heading-on-dark mt-4 font-heading text-4xl font-black leading-tight text-white sm:text-5xl">
               Let&apos;s identify the first measurable outcome.
             </h2>
-            <p className="mt-5 max-w-lg text-sm leading-6 text-slate-300">
+            <p className="mt-5 max-w-xl text-sm leading-6 text-slate-300 sm:text-base">
               Share the site, systems and workflow you want to improve. The next step is a focused technical discussion—not a generic sales presentation.
             </p>
-            <div className="mt-8 space-y-3 font-mono text-[11px] text-slate-300">
-              <p>✓ Site and use-case review</p>
-              <p>✓ Integration feasibility</p>
-              <p>✓ Pilot scope and success criteria</p>
+            <div className="mt-7 flex flex-wrap gap-3 font-mono text-[11px] text-slate-200">
+              <span className="rounded-full border border-white/15 bg-white/5 px-3.5 py-2">✓ Site and use-case review</span>
+              <span className="rounded-full border border-white/15 bg-white/5 px-3.5 py-2">✓ Integration feasibility</span>
+              <span className="rounded-full border border-white/15 bg-white/5 px-3.5 py-2">✓ Pilot scope and success criteria</span>
             </div>
           </div>
-          <div className="bg-white p-7 text-[#0A192F] sm:p-10 lg:p-12">
-            {submitted ? (
-              <div className="grid min-h-72 place-items-center text-center">
-                <div>
-                  <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-emerald-50 text-xl text-emerald-700">✓</span>
-                  <h3 className="mt-4 font-heading text-2xl font-black">Request received</h3>
-                  <p className="mt-2 text-sm text-slate-600">The engineering team will review your requirement and contact you.</p>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={submitEnquiry} className="grid gap-4 sm:grid-cols-2">
-                <Field label="Full name">
-                  <input required name="name" autoComplete="name" className="input" placeholder="Your name" />
-                </Field>
-                <Field label="Work email">
-                  <input required name="email" type="email" autoComplete="email" className="input" placeholder="name@company.com" />
-                </Field>
-                <Field label="Organisation">
-                  <input required name="organisation" autoComplete="organization" className="input" placeholder="Company or site" />
-                </Field>
-                <Field label="Primary interest">
-                  <select name="interest" className="input bg-white">
-                    {products.map((product) => (
-                      <option key={product.slug}>{product.shortName}</option>
-                    ))}
-                  </select>
-                </Field>
-                <div className="sm:col-span-2">
-                  <Field label="Operational challenge">
-                    <textarea name="challenge" rows={3} className="input resize-none" placeholder="What do you want to monitor, prevent or improve?" />
-                  </Field>
-                </div>
-                <button className="rounded-xl bg-[#0A192F] px-5 py-3.5 text-sm font-extrabold text-white transition hover:bg-[#2563E8] sm:col-span-2">
-                  Book a Technical Consultation →
-                </button>
-              </form>
-            )}
+
+          <div className="relative flex shrink-0 flex-col items-start lg:items-end">
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#00CBA7] px-8 py-4 text-sm font-extrabold text-[#0A192F] shadow-lg transition hover:bg-[#3EDE9F]"
+            >
+              <span>Book a Technical Consultation</span>
+              <span>→</span>
+            </Link>
+            <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">
+              Direct engineering &amp; pilot enquiry
+            </p>
           </div>
         </div>
       </section>
@@ -267,6 +237,26 @@ export default function Home() {
       {/* Shared Footer */}
       <Footer />
     </main>
+  );
+}
+
+function TrustBadge({ logo, title, detail, className = "" }) {
+  return (
+    <div className={`flex items-center gap-4 ${className}`}>
+      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-white p-1.5 shadow-sm">
+        <Image
+          src={logo}
+          alt={title}
+          width={56}
+          height={56}
+          className="h-full w-full object-contain"
+        />
+      </div>
+      <div className="min-w-0">
+        <p className="font-heading text-sm font-extrabold text-white sm:text-base">{title}</p>
+        <p className="mt-1 font-mono text-[9px] uppercase tracking-wider text-[#00CBA7] sm:text-[10px]">{detail}</p>
+      </div>
+    </div>
   );
 }
 
@@ -279,14 +269,5 @@ function SectionHeading({ eyebrow, title, copy }) {
       </div>
       <p className="max-w-2xl text-sm leading-7 text-slate-600 lg:justify-self-end lg:text-base">{copy}</p>
     </div>
-  );
-}
-
-function Field({ label, children }) {
-  return (
-    <label className="block text-xs font-bold text-slate-700">
-      <span className="mb-2 block">{label}</span>
-      {children}
-    </label>
   );
 }

@@ -134,7 +134,6 @@ const solutions = [
   { name: "Rail Yard Management", slug: "rail-yard-management", category: "Rail logistics", image: "rail-yard-hero-v2.webp" },
   { name: "YardWise", slug: "yardwise", category: "Yard & warehouse operations", image: "yardwise-hero.jpg" },
   { name: "Intellexa AI", slug: "intellexa-ai", category: "Document intelligence", image: "intellexa-ai-hero.jpg" },
-  { name: "Nexora One", slug: "nexora-one", category: "Enterprise operations", image: "nexora-one.png" },
   { name: "Intelligent SLA / AI Business Analyst", slug: "intelligent-analyst", category: "Operational analytics", image: "intelligent-analyst.png" },
   { name: "MMLP & Spatial Operations", slug: "mmlp-spatial-operations", category: "Multimodal logistics", image: "mmlp-spatial-operations.png" },
 ];

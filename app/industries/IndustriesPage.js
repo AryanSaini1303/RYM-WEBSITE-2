@@ -83,7 +83,6 @@ const industries = [
     ],
     modules: [
       { label: "Computer Vision & Video Analytics", href: "/solutions/computer-vision" },
-      { label: "Nexora One", href: "/solutions/nexora-one" },
       { label: "Intelligent SLA / AI Analyst", href: "/solutions/intelligent-analyst" },
     ],
     deployment: "On-Premises & Edge · RTSP/ONVIF CCTV & PLC/SCADA Links",
@@ -103,7 +102,6 @@ const industries = [
     ],
     modules: [
       { label: "YardWise Spatial Operations", href: "/solutions/yardwise" },
-      { label: "Nexora One", href: "/solutions/nexora-one" },
       { label: "Computer Vision & Video Analytics", href: "/solutions/computer-vision" },
     ],
     deployment: "Cloud / SaaS & Hybrid · ERP, CRM & WMS API Connectors",

@@ -11,10 +11,9 @@ export const solutionNav = [
   { href: "/solutions/rail-yard-management", label: "Rail Yard Management", tag: "Rail Logistics", num: "03" },
   { href: "/solutions/yardwise", label: "YardWise", tag: "Spatial Operations", num: "04" },
   { href: "/solutions/intellexa-ai", label: "Intellexa AI", tag: "Document Intelligence", num: "05" },
-  { href: "/solutions/nexora-one", label: "Nexora One", tag: "Enterprise Automation", num: "06" },
-  { href: "/solutions/intelligent-analyst", label: "Intelligent SLA / AI Business Analyst", tag: "Decision Intelligence", num: "07" },
-  { href: "/solutions/mmlp-spatial-operations", label: "MMLP & Spatial Operations", tag: "Multimodal Logistics", num: "08" },
-  { href: "/solutions/platform-integration-services", label: "Platform & Integration Services", tag: "System Integration", num: "09" },
+  { href: "/solutions/intelligent-analyst", label: "Intelligent SLA / AI Business Analyst", tag: "Decision Intelligence", num: "06" },
+  { href: "/solutions/mmlp-spatial-operations", label: "MMLP & Spatial Operations", tag: "Multimodal Logistics", num: "07" },
+  { href: "/solutions/platform-integration-services", label: "Platform & Integration Services", tag: "System Integration", num: "08" },
 ];
 
 export const mainNav = [
@@ -118,7 +117,7 @@ export default function Navbar() {
                       DivyaDrishti Modular Solutions
                     </p>
                     <p className="mt-0.5 font-heading text-sm font-extrabold text-[#0A192F]">
-                      Purpose-built operational intelligence modules (01 - 09)
+                      Purpose-built operational intelligence modules (01 - 08)
                     </p>
                   </div>
                   <Link
@@ -254,7 +253,7 @@ export default function Navbar() {
               <span className="font-mono text-[10px] text-slate-400">02</span>
             </Link>
 
-            {/* 03 Solutions (Collapsible with all 9 modules) */}
+            {/* 03 Solutions (Collapsible with all 8 modules) */}
             <div>
               <button
                 type="button"

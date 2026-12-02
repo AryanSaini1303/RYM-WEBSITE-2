@@ -10,12 +10,6 @@ const docFiles = [
   { name: "Tender_Specs.xlsx", body: "Structured BOQ tables & vendor compliance matrices." },
 ];
 
-const nexoraEvents = [
-  { tag: "CRM", text: "Enterprise lead assigned to Solutions", time: "2m ago" },
-  { tag: "HRM", text: "Shift roster & attendance verified", time: "8m ago" },
-  { tag: "ERP", text: "Dispatch & procurement order synced", time: "14m ago" },
-];
-
 function EyeIcon({ className }) {
   return (
     <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -53,14 +47,6 @@ function DocIcon({ className }) {
   return (
     <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-    </svg>
-  );
-}
-
-function LayersIcon({ className }) {
-  return (
-    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
     </svg>
   );
 }
@@ -194,7 +180,7 @@ const bentoFeatures = [
     href: "/solutions/intellexa-ai",
     cta: "View solution",
     Icon: DocIcon,
-    className: "md:col-span-1",
+    className: "md:col-span-2",
     background: (
       <Marquee className="absolute top-14 [mask-image:linear-gradient(to_top,transparent_30%,#000_100%)]">
         {docFiles.map((f) => (
@@ -215,36 +201,6 @@ const bentoFeatures = [
   },
   {
     num: "06",
-    category: "Enterprise Automation",
-    name: "Nexora One",
-    description:
-      "Connect CRM, HRM, ERP and management workflows through a configurable business operating system.",
-    proof: "One connected workflow layer",
-    href: "/solutions/nexora-one",
-    cta: "View solution",
-    Icon: LayersIcon,
-    className: "md:col-span-1",
-    background: (
-      <div className="absolute inset-x-4 top-14 space-y-2 [mask-image:linear-gradient(to_top,transparent_25%,#000_100%)] transition duration-300 group-hover:scale-[1.02]">
-        {nexoraEvents.map((ev) => (
-          <div
-            key={ev.tag}
-            className="flex items-center justify-between rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-xs shadow-xs"
-          >
-            <div className="flex items-center gap-2.5">
-              <span className="rounded bg-[#0A192F] px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#00CBA7]">
-                {ev.tag}
-              </span>
-              <span className="truncate font-semibold text-[#0A192F]">{ev.text}</span>
-            </div>
-            <span className="font-mono text-[9px] text-slate-400">{ev.time}</span>
-          </div>
-        ))}
-      </div>
-    ),
-  },
-  {
-    num: "07",
     category: "Decision Intelligence",
     name: "Intelligent SLA / AI Business Analyst",
     description:
@@ -272,7 +228,7 @@ const bentoFeatures = [
     ),
   },
   {
-    num: "08",
+    num: "07",
     category: "Multimodal Logistics",
     name: "MMLP & Spatial Operations",
     description:
@@ -297,7 +253,7 @@ const bentoFeatures = [
     ),
   },
   {
-    num: "09",
+    num: "08",
     category: "System Integration",
     name: "Platform & Integration Services",
     description:
