@@ -37,7 +37,7 @@ export const currentEmployees = [
     id: "saurabh-jain",
     initials: "SJ",
     name: "Saurabh Jain",
-    role: "Business & Enterprise Leadership",
+    role: "Director - Business Development",
     department: "Business & Enterprise",
     location: "Gurugram / NCR",
     image: "/Saurabh .png",
@@ -88,6 +88,14 @@ export const currentEmployees = [
     department: "AI & Engineering",
     image: "/employees/rahul-portrait.webp",
     imageClassName: "object-center",
+  },
+  {
+    id: "amrit",
+    name: "Amrit",
+    role: "Senior Business Development Manager",
+    department: "Business & Enterprise",
+    image: "/amrit.jpeg",
+    imageClassName: "object-top origin-[36%_4%] scale-[1.45]",
   },
   {
     id: "kushagra",
