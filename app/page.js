@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "./components/Navbar";
+import PanoramicHeroSample from "./components/PanoramicHeroSample";
 import Footer from "./components/Footer";
 import SolutionsBento from "./components/SolutionsBento";
 import IndustriesOrbit from "./components/IndustriesOrbit";
@@ -39,60 +40,7 @@ export default function Home() {
       <Navbar />
 
       {/* 1. Hero Section */}
-      <section className="relative overflow-hidden border-b border-slate-200 bg-white">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_10%_10%,rgba(37,99,232,0.09),transparent_34%),radial-gradient(circle_at_90%_30%,rgba(0,203,167,0.08),transparent_28%)]" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:py-24">
-          <div>
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#2563E8]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#00CBA7]" /> Industrial AI built for real operations
-            </div>
-            <h1 className="max-w-2xl font-heading text-5xl font-black leading-[0.98] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
-              See operations clearly. <span className="text-[#2563E8]">Act faster.</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg">
-              RYM turns cameras, machines, documents and enterprise data into one operational intelligence layer—so teams can detect exceptions, automate workflows and make better decisions.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a
-                href="#platform"
-                className="rounded-full bg-[#0A192F] px-6 py-3.5 text-center text-sm font-extrabold text-white transition hover:bg-[#2563E8]"
-              >
-                Explore the Platform <span className="ml-1 text-[#00CBA7]">→</span>
-              </a>
-              <a
-                href="#contact"
-                className="rounded-full border border-slate-300 bg-white px-6 py-3.5 text-center text-sm font-extrabold transition hover:border-[#2563E8] hover:text-[#2563E8]"
-              >
-                Discuss Your Use Case
-              </a>
-            </div>
-            <div className="mt-8 flex flex-wrap gap-2 font-mono text-[10px] font-bold uppercase text-slate-600">
-              {["Existing infrastructure", "Private deployment", "Modular rollout"].map((item) => (
-                <span key={item} className="rounded-full border border-slate-200 bg-white px-3 py-2">✓ {item}</span>
-              ))}
-            </div>
-          </div>
-
-          <div className="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-[#0A192F] shadow-2xl shadow-slate-300/60">
-            <Image
-              src="/hero-industrial-ai.jpg"
-              width={1400}
-              height={900}
-              priority
-              alt="Connected rail and logistics operations"
-              className="aspect-[4/3] w-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#071224] via-transparent to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-5 text-white sm:flex-row sm:items-end sm:justify-between sm:p-7">
-              <div>
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#00CBA7]">Live operational intelligence</p>
-                <p className="mt-1 font-heading text-xl font-bold text-white">From physical activity to verified action</p>
-              </div>
-              <span className="w-fit rounded-full border border-white/20 bg-white/10 px-3 py-1.5 font-mono text-[10px]">ON-PREMISE READY</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PanoramicHeroSample />
 
       {/* 2. Trust & Recognition */}
       <section aria-label="Trust and recognition" className="border-b border-slate-200 bg-[#0A192F] text-white">
@@ -116,11 +64,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. DivyaDrishti AI 360 */}
+      {/* 3. Platform Overview */}
       <section id="platform" className="scroll-mt-20 border-b border-slate-200 bg-white">
         <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
           <SectionHeading
-            eyebrow="DivyaDrishti AI 360"
             title="One platform. Every operational signal."
             copy="Connect the systems already in use, apply domain intelligence and deliver evidence directly into frontline workflows."
           />
@@ -150,7 +97,7 @@ export default function Home() {
         <SectionHeading
           eyebrow="Solutions"
           title="Purpose-built intelligence for complex operations."
-          copy="Each solution translates the DivyaDrishti platform into a defined operational workflow, with dedicated capabilities, integrations, deployment options and a technical consultation path."
+          copy="Modular AI workflows built for safety, weighbridges, rail sidings, yards, and enterprise systems."
         />
         <SolutionsBento />
       </section>
@@ -264,8 +211,10 @@ function SectionHeading({ eyebrow, title, copy }) {
   return (
     <div className="grid gap-5 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
       <div>
-        <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#2563E8]">{eyebrow}</p>
-        <h2 className="mt-3 max-w-2xl font-heading text-4xl font-black leading-tight sm:text-5xl">{title}</h2>
+        {eyebrow && (
+          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#2563E8]">{eyebrow}</p>
+        )}
+        <h2 className={`${eyebrow ? "mt-3 " : ""}max-w-2xl font-heading text-4xl font-black leading-tight sm:text-5xl`}>{title}</h2>
       </div>
       <p className="max-w-2xl text-sm leading-7 text-slate-600 lg:justify-self-end lg:text-base">{copy}</p>
     </div>

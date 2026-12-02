@@ -71,27 +71,6 @@ const explainers = [
   "Understanding AI-Powered Business Analytics & SLA Oversight",
 ];
 
-const caseStudies = [
-  {
-    title: "Mining Weighbridge Validation",
-    copy: "Dual-angle vehicle identification, axle positioning and transaction correlation in under 2.4s.",
-    image: "/solutions/weighbridge-ai.png",
-    href: "/solutions/weighbridge-ai",
-  },
-  {
-    title: "Rail Freight & Yard Management",
-    copy: "Automated line-scan wagon OCR, rake arrival visibility and FOIS siding handoff.",
-    image: "/solutions/rail-yard-management.png",
-    href: "/solutions/rail-yard-management",
-  },
-  {
-    title: "Intellexa Document Intelligence",
-    copy: "Audit-proof, citation-linked semantic search across 5,000+ page industrial engineering archives.",
-    image: "/solutions/intellexa-ai.png",
-    href: "/solutions/intellexa-ai",
-  },
-];
-
 export default function InsightsPage() {
   const [activeCategory, setActiveCategory] = useState("All Insights");
   const reduceMotion = useReducedMotion();
@@ -474,57 +453,7 @@ export default function InsightsPage() {
         </div>
       </section>
 
-      {/* 07. Case Study Articles */}
-      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
-        <Reveal reduceMotion={reduceMotion}>
-          <Eyebrow>06 · Case Study Highlights</Eyebrow>
-          <h2 className="mt-3 max-w-3xl font-heading text-3xl font-black sm:text-5xl text-[#0A192F]">
-            Intelligence in real-world operations.
-          </h2>
-        </Reveal>
-
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {caseStudies.map((item) => (
-            <Reveal key={item.title} reduceMotion={reduceMotion}>
-              <Link
-                href={item.href}
-                className="group flex flex-col justify-between h-full overflow-hidden rounded-3xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl"
-              >
-                <div>
-                  <div className="overflow-hidden bg-slate-100">
-                    <Image
-                      src={item.image}
-                      width={1536}
-                      height={1024}
-                      alt={item.title}
-                      className="h-52 w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <p className="font-mono text-[9px] font-bold uppercase tracking-wider text-[#2563E8]">
-                      Operational Deployment
-                    </p>
-                    <h3 className="mt-3 font-heading text-lg font-black text-[#0A192F] transition group-hover:text-[#2563E8]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-xs leading-5 text-slate-600">
-                      {item.copy}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="border-t border-slate-100 px-6 py-4">
-                  <span className="font-mono text-xs font-bold text-[#0A192F] group-hover:text-[#2563E8]">
-                    Explore Case Study →
-                  </span>
-                </div>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* 08. Closing CTA */}
+      {/* 07. Closing CTA */}
       <section className="bg-[#2563E8] px-5 py-20 text-white sm:px-8 lg:py-24">
         <Reveal
           reduceMotion={reduceMotion}

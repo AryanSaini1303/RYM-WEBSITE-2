@@ -1,14 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { BentoCard, BentoGrid, Marquee } from "./BentoGrid";
-
-const docFiles = [
-  { name: "Operations_Manual.pdf", body: "Equipment tolerances, SOPs & inspection intervals indexed." },
-  { name: "Safety_Compliance.pdf", body: "Clause-linked regulatory standards & site audit rules." },
-  { name: "Dam_Hydrology.pdf", body: "Historical telemetry & schematic extraction records." },
-  { name: "Tender_Specs.xlsx", body: "Structured BOQ tables & vendor compliance matrices." },
-];
+import { BentoCard, BentoGrid } from "./BentoGrid";
 
 function EyeIcon({ className }) {
   return (
@@ -75,211 +68,178 @@ function PlugIcon({ className }) {
   );
 }
 
+function CardMedia({ src, alt, dark = false, wide = false, objectPos = "object-center" }) {
+  const sizes = wide ? "(max-width: 768px) 100vw, 66vw" : "(max-width: 768px) 100vw, 33vw";
+
+  if (dark) {
+    return (
+      <div className="absolute inset-0">
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes={sizes}
+          className={`object-cover ${objectPos} opacity-75 transition duration-500 group-hover:scale-105`}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#071224] via-[#071224]/70 to-transparent" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="absolute inset-x-0 top-0 h-52 overflow-hidden">
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes={sizes}
+        className={`object-cover ${objectPos} opacity-100 transition duration-500 group-hover:scale-105`}
+      />
+      <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white to-transparent" />
+    </div>
+  );
+}
+
 const bentoFeatures = [
   {
     num: "01",
     category: "Industrial Vision",
     name: "Computer Vision & Video Analytics",
-    description:
-      "AI-powered visual intelligence for safety, security, compliance, asset visibility and operational monitoring.",
-    proof: "Sub-100 ms event triggers",
+    description: "Real-time safety, PPE, perimeter, and compliance monitoring.",
+    proof: "Sub-100 ms triggers",
     href: "/solutions/computer-vision",
-    cta: "View solution",
+    cta: "Explore",
     Icon: EyeIcon,
     dark: true,
     className: "md:col-span-2",
     background: (
-      <div className="absolute inset-0">
-        <Image
-          src="/solutions/computer-vision.png"
-          alt="Computer Vision & Video Analytics"
-          fill
-          sizes="(max-width: 768px) 100vw, 66vw"
-          className="object-cover opacity-55 transition duration-500 group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#071224] via-[#071224]/30 to-transparent" />
-      </div>
+      <CardMedia
+        src="/solutions/computer-vision.png"
+        alt="Computer Vision & Video Analytics"
+        dark
+        wide
+      />
     ),
   },
   {
     num: "02",
     category: "Revenue Protection",
     name: "Weighbridge AI",
-    description:
-      "AI-assisted weighbridge validation and vehicle movement intelligence for stronger transaction integrity.",
+    description: "Dual-angle vehicle, axle, and weighment fraud validation.",
     proof: "Sub-2.4 s validation",
     href: "/solutions/weighbridge-ai",
-    cta: "View solution",
+    cta: "Explore",
     Icon: ScaleIcon,
     className: "md:col-span-1",
     background: (
-      <div className="absolute inset-x-0 top-0 h-56 overflow-hidden [mask-image:linear-gradient(to_top,transparent_15%,#000_100%)]">
-        <Image
-          src="/solutions/weighbridge-ai-hero.jpg"
-          alt="Weighbridge AI"
-          fill
-          sizes="(max-width: 768px) 100vw, 33vw"
-          className="object-cover opacity-80 transition duration-500 group-hover:scale-105"
-        />
-      </div>
+      <CardMedia src="/solutions/weighbridge-ai-hero.jpg" alt="Weighbridge AI" />
     ),
   },
   {
     num: "03",
     category: "Rail Logistics",
     name: "Rail Yard Management",
-    description:
-      "Connected rail-yard operations combining rake visibility, wagon intelligence, yard planning and dashboards.",
-    proof: "58-wagon scan in under 2 min",
+    description: "Automated wagon OCR, rake tracking, and FOIS sync.",
+    proof: "58 wagons in < 2 min",
     href: "/solutions/rail-yard-management",
-    cta: "View solution",
+    cta: "Explore",
     Icon: TrainIcon,
     className: "md:col-span-1",
     background: (
-      <div className="absolute inset-x-0 top-0 h-56 overflow-hidden [mask-image:linear-gradient(to_top,transparent_15%,#000_100%)]">
-        <Image
-          src="/solutions/rail-yard-hero.jpg"
-          alt="Rail Yard Management"
-          fill
-          sizes="(max-width: 768px) 100vw, 33vw"
-          className="object-cover opacity-80 transition duration-500 group-hover:scale-105"
-        />
-      </div>
+      <CardMedia src="/solutions/rail-yard-hero.jpg" alt="Rail Yard Management" />
     ),
   },
   {
     num: "04",
     category: "Spatial Operations",
     name: "YardWise Spatial Operations",
-    description:
-      "A spatial operations platform for yards, ICDs, container depots and warehouses.",
-    proof: "Unified spatial visibility",
+    description: "Live 3D asset, container, and slot visibility for yards.",
+    proof: "Unified spatial view",
     href: "/solutions/yardwise",
-    cta: "View solution",
+    cta: "Explore",
     Icon: MapIcon,
     className: "md:col-span-2",
     background: (
-      <div className="absolute inset-x-0 top-0 h-64 overflow-hidden [mask-image:linear-gradient(to_top,transparent_15%,#000_100%)]">
-        <Image
-          src="/solutions/yardwise-hero.jpg"
-          alt="YardWise Spatial Operations"
-          fill
-          sizes="(max-width: 768px) 100vw, 66vw"
-          className="object-cover opacity-75 transition duration-500 group-hover:scale-105"
-        />
-      </div>
+      <CardMedia
+        src="/solutions/yardwise-hero.jpg"
+        alt="YardWise Spatial Operations"
+        wide
+      />
     ),
   },
   {
     num: "05",
     category: "Document Intelligence",
     name: "Intellexa AI",
-    description:
-      "Transform large document collections into searchable, contextual and actionable knowledge.",
+    description: "Searchable manuals, tenders, and archives with citations.",
     proof: "Source-linked answers",
     href: "/solutions/intellexa-ai",
-    cta: "View solution",
+    cta: "Explore",
     Icon: DocIcon,
+    dark: true,
     className: "md:col-span-2",
     background: (
-      <Marquee className="absolute top-14 [mask-image:linear-gradient(to_top,transparent_30%,#000_100%)]">
-        {docFiles.map((f) => (
-          <figure
-            key={f.name}
-            className="w-40 shrink-0 rounded-xl border border-slate-200 bg-[#F8FAFC] p-3.5 blur-[0.6px] transition-all duration-300 group-hover:blur-none"
-          >
-            <figcaption className="font-mono text-[10px] font-bold text-[#2563E8]">
-              {f.name}
-            </figcaption>
-            <blockquote className="mt-1.5 text-[11px] leading-4 text-slate-600">
-              {f.body}
-            </blockquote>
-          </figure>
-        ))}
-      </Marquee>
+      <CardMedia
+        src="/solutions/intellexa-ai-hero.jpg"
+        alt="Intellexa AI Document Intelligence"
+        dark
+        wide
+      />
     ),
   },
   {
     num: "06",
     category: "Decision Intelligence",
     name: "Intelligent SLA / AI Business Analyst",
-    description:
-      "Turn operational and business data into summaries, trends, explanations and actionable recommendations.",
-    proof: "Plain-language exception analysis",
+    description: "Automated KPI summaries, SLA alerts, and shift insights.",
+    proof: "Plain-language analysis",
     href: "/solutions/intelligent-analyst",
-    cta: "View solution",
+    cta: "Explore",
     Icon: ChartIcon,
     className: "md:col-span-1",
     background: (
-      <div className="absolute inset-x-5 top-14 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 [mask-image:linear-gradient(to_top,transparent_25%,#000_100%)] transition duration-300 group-hover:scale-[1.03]">
-        <p className="font-mono text-[9px] font-bold uppercase text-[#2563E8]">
-          KPI Trend · Shift Variance
-        </p>
-        <div className="mt-3 flex h-16 items-end gap-2">
-          {[42, 65, 58, 84, 72, 92, 88].map((h, idx) => (
-            <div
-              key={idx}
-              className="flex-1 rounded-t-md bg-gradient-to-t from-[#2563E8] to-[#00CBA7]"
-              style={{ height: `${h}%` }}
-            />
-          ))}
-        </div>
-      </div>
+      <CardMedia
+        src="/solutions/intelligent-analyst.png"
+        alt="Intelligent SLA / AI Business Analyst"
+        objectPos="object-top"
+      />
     ),
   },
   {
     num: "07",
     category: "Multimodal Logistics",
     name: "MMLP & Spatial Operations",
-    description:
-      "Integrated spatial orchestration for multimodal logistics parks, ICDs, container terminals, and freight hubs.",
-    proof: "Sub-minute slot allocation",
+    description: "End-to-end orchestration for MMLPs, ICDs, and hubs.",
+    proof: "Sub-minute allocation",
     href: "/solutions/mmlp-spatial-operations",
-    cta: "View solution",
+    cta: "Explore",
     Icon: CubeIcon,
     dark: true,
     className: "md:col-span-2",
     background: (
-      <div className="absolute inset-0">
-        <Image
-          src="/solutions/mmlp-spatial-operations.png"
-          alt="MMLP & Spatial Operations 3D Digital Twin"
-          fill
-          sizes="(max-width: 768px) 100vw, 66vw"
-          className="object-cover opacity-50 transition duration-500 group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#071224] via-[#071224]/35 to-transparent" />
-      </div>
+      <CardMedia
+        src="/solutions/mmlp-spatial-operations.png"
+        alt="MMLP & Spatial Operations 3D Digital Twin"
+        dark
+        wide
+      />
     ),
   },
   {
     num: "08",
     category: "System Integration",
     name: "Platform & Integration Services",
-    description:
-      "Enterprise engineering and edge deployment connecting legacy systems, SCADA, PLCs and AI pipelines.",
-    proof: "100% sovereign & air-gapped compliance",
+    description: "Edge deployment connecting CCTV, SCADA, PLCs, and ERP.",
+    proof: "Air-gapped ready",
     href: "/solutions/platform-integration-services",
-    cta: "View solution",
+    cta: "Explore",
     Icon: PlugIcon,
     className: "md:col-span-1",
     background: (
-      <div className="absolute inset-x-4 top-16 flex flex-wrap items-center justify-center gap-2 [mask-image:linear-gradient(to_top,transparent_25%,#000_100%)] transition duration-300 group-hover:scale-105">
-        {["CCTV / RTSP", "SCADA", "PLCs", "FOIS API", "SAP / ERP", "DivyaDrishti AI"].map(
-          (node, idx) => (
-            <span
-              key={node}
-              className={`rounded-full border px-3 py-1 font-mono text-[10px] font-bold ${
-                idx === 5
-                  ? "border-[#2563E8] bg-[#0A192F] text-[#00CBA7]"
-                  : "border-slate-200 bg-[#F8FAFC] text-slate-700"
-              }`}
-            >
-              {node}
-            </span>
-          )
-        )}
-      </div>
+      <CardMedia
+        src="/solutions/platform-integration-hero.jpg"
+        alt="Platform & Integration Services edge server and SCADA hardware"
+      />
     ),
   },
 ];

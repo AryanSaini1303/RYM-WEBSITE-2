@@ -19,6 +19,8 @@ const companyLinks = [
   { label: "Case Studies & Proofs", href: "/case-studies" },
   { label: "About RYM Grenergy", href: "/company" },
   { label: "Leadership Team", href: "/company#leadership" },
+  { label: "Life at RYM", href: "/life-at-rym" },
+  { label: "Current Employees", href: "/employees" },
   { label: "Milestones & Awards", href: "/company#milestones" },
   { label: "Insights & Newsroom", href: "/insights" },
   { label: "Contact & Consultation", href: "/contact" },
