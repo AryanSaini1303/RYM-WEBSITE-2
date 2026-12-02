@@ -83,9 +83,22 @@ export default function PanoramicHeroSample() {
           </span>
         </h1>
 
-        <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-slate-600 sm:text-[15px] sm:leading-7">
-          RYM turns cameras, machines, documents, and enterprise data into one operational intelligence layer—so teams detect exceptions, automate workflows, and make faster decisions.
-        </p>
+        <div className="mx-auto mt-5 max-w-2xl rounded-2xl border border-blue-200/70 bg-white/85 px-5 py-3.5 shadow-sm shadow-blue-500/5 backdrop-blur-md">
+          <p className="text-sm font-medium leading-7 text-slate-700 sm:text-[15px]">
+            <span className="font-bold text-[#0A192F]">RYM</span> turns{" "}
+            <span className="font-semibold text-[#0A192F]">
+              cameras, machines, documents, and enterprise data
+            </span>{" "}
+            into{" "}
+            <span className="rounded-md bg-gradient-to-r from-[#2563E8]/12 to-[#00CBA7]/18 px-2 py-0.5 font-bold text-[#0A192F] ring-1 ring-[#2563E8]/20">
+              one operational intelligence layer
+            </span>
+            —so teams{" "}
+            <span className="font-semibold text-[#2563E8]">detect exceptions</span>,{" "}
+            <span className="font-semibold text-[#0A192F]">automate workflows</span>, and{" "}
+            <span className="font-semibold text-[#047857]">make faster decisions</span>.
+          </p>
+        </div>
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <motion.div

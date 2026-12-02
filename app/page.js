@@ -5,6 +5,7 @@ import PanoramicHeroSample from "./components/PanoramicHeroSample";
 import Footer from "./components/Footer";
 import SolutionsBento from "./components/SolutionsBento";
 import IndustriesOrbit from "./components/IndustriesOrbit";
+import FeaturedWeighbridge from "./components/FeaturedWeighbridge";
 
 const proofPoints = [
   ["/kpit.png", "KPIT Sparkle 2025", "Gold Winner"],
@@ -24,13 +25,6 @@ const platformSteps = [
   ["02", "Understand", "Domain-specific vision, rules and data intelligence"],
   ["03", "Act", "Alerts, approvals and automated operational workflows"],
   ["04", "Improve", "Unified visibility, evidence and measurable outcomes"],
-];
-
-const deploymentMetrics = [
-  ["< 2.4 s", "Validation cycle"],
-  ["Dual angle", "Vehicle identification"],
-  ["Live", "Permit correlation"],
-  ["Traceable", "Digital evidence"],
 ];
 
 export default function Home() {
@@ -94,11 +88,7 @@ export default function Home() {
 
       {/* 4. Solutions */}
       <section id="solutions" className="scroll-mt-20 mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
-        <SectionHeading
-          eyebrow="Solutions"
-          title="Purpose-built intelligence for complex operations."
-          copy="Modular AI workflows built for safety, weighbridges, rail sidings, yards, and enterprise systems."
-        />
+        <SectionHeading title="Purpose-built intelligence for complex operations." />
         <SolutionsBento />
       </section>
 
@@ -115,35 +105,7 @@ export default function Home() {
       </section>
 
       {/* 6. Featured Deployment */}
-      <section id="deployment" className="scroll-mt-20 bg-[#0A192F] text-white">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:items-center lg:py-24">
-          <div>
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#00CBA7]">
-              Featured deployment · Mining & minerals
-            </p>
-            <h2 className="heading-on-dark mt-4 font-heading text-4xl font-black leading-tight sm:text-5xl">
-              AI-assisted weighbridge validation.
-            </h2>
-            <p className="mt-5 max-w-xl text-base leading-7 text-slate-300">
-              Vehicle identity, positioning and weighbridge transactions are correlated in one operational workflow to strengthen checks and create traceable evidence.
-            </p>
-            <Link
-              href="/solutions/weighbridge-ai"
-              className="mt-7 inline-flex rounded-full bg-[#00CBA7] px-6 py-3 text-sm font-extrabold text-[#0A192F] transition hover:bg-[#3EDE9F]"
-            >
-              Explore Weighbridge AI →
-            </Link>
-          </div>
-          <div className="grid grid-cols-2 gap-4">
-            {deploymentMetrics.map(([value, label]) => (
-              <div key={label} className="rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-6">
-                <p className="font-heading text-2xl font-black text-white sm:text-3xl">{value}</p>
-                <p className="mt-2 font-mono text-[10px] uppercase tracking-wider text-slate-400">{label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <FeaturedWeighbridge />
 
       {/* 7. Conversion CTA */}
       <section id="contact" className="scroll-mt-20 px-5 py-20 sm:px-8 lg:py-24">
@@ -209,14 +171,30 @@ function TrustBadge({ logo, title, detail, className = "" }) {
 
 function SectionHeading({ eyebrow, title, copy }) {
   return (
-    <div className="grid gap-5 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
+    <div
+      className={
+        copy ? "grid gap-5 lg:grid-cols-[0.85fr_1.15fr] lg:items-end" : ""
+      }
+    >
       <div>
         {eyebrow && (
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#2563E8]">{eyebrow}</p>
+          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#2563E8]">
+            {eyebrow}
+          </p>
         )}
-        <h2 className={`${eyebrow ? "mt-3 " : ""}max-w-2xl font-heading text-4xl font-black leading-tight sm:text-5xl`}>{title}</h2>
+        <h2
+          className={`${eyebrow ? "mt-3 " : ""}${
+            copy ? "max-w-2xl" : "max-w-3xl"
+          } font-heading text-4xl font-black leading-tight sm:text-5xl`}
+        >
+          {title}
+        </h2>
       </div>
-      <p className="max-w-2xl text-sm leading-7 text-slate-600 lg:justify-self-end lg:text-base">{copy}</p>
+      {copy && (
+        <p className="max-w-2xl text-sm leading-7 text-slate-600 lg:justify-self-end lg:text-base">
+          {copy}
+        </p>
+      )}
     </div>
   );
 }
