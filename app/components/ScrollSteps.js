@@ -14,10 +14,17 @@ export function useScrollSteps(count) {
     const panel = section.firstElementChild;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
+    let lastWidth = panel.offsetWidth;
+    let maxPanelHeight = panel.offsetHeight;
+
+    function applyHeight(height) {
+      panel.style.setProperty("--scroll-panel-height", `${height}px`);
+      panel.style.minHeight = `${height}px`;
+    }
 
     function measure() {
       const top = parseFloat(getComputedStyle(panel).top);
-      const travel = section.offsetHeight - panel.offsetHeight;
+      const travel = section.offsetHeight - maxPanelHeight;
       if (reducedMotion.matches || !Number.isFinite(top) || travel <= 0) return null;
       const start = window.scrollY + section.getBoundingClientRect().top - top;
       return { start, stepDistance: travel / count };
@@ -38,20 +45,42 @@ export function useScrollSteps(count) {
     scrollToStep.current = (index) => {
       const layout = measure();
       if (layout) {
-        window.scrollTo({ top: layout.start + (index + 0.5) * layout.stepDistance, behavior: "instant" });
+        window.scrollTo({
+          top: layout.start + (index + 0.5) * layout.stepDistance,
+          behavior: "instant",
+        });
       }
     };
-    function updatePanelHeight() {
-      panel.style.setProperty("--scroll-panel-height", `${panel.offsetHeight}px`);
-      schedule();
+
+    function handlePanelResize() {
+      const width = panel.offsetWidth;
+      if (width !== lastWidth) {
+        lastWidth = width;
+        panel.style.minHeight = "";
+        maxPanelHeight = panel.offsetHeight;
+        applyHeight(maxPanelHeight);
+        schedule();
+        return;
+      }
+
+      // Never shrink the sticky panel or re-run scroll step math when swapping step content,
+      // which would otherwise cause an up-and-down oscillation between steps of different heights.
+      const currentHeight = panel.offsetHeight;
+      if (currentHeight > maxPanelHeight) {
+        maxPanelHeight = currentHeight;
+        applyHeight(maxPanelHeight);
+      }
     }
 
-    const resize = new ResizeObserver(updatePanelHeight);
+    applyHeight(maxPanelHeight);
+    schedule();
+
+    const resize = new ResizeObserver(handlePanelResize);
     resize.observe(panel);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     reducedMotion.addEventListener("change", schedule);
-    updatePanelHeight();
+
     return () => {
       window.cancelAnimationFrame(frame);
       resize.disconnect();
@@ -59,6 +88,7 @@ export function useScrollSteps(count) {
       window.removeEventListener("resize", schedule);
       reducedMotion.removeEventListener("change", schedule);
       panel.style.removeProperty("--scroll-panel-height");
+      panel.style.minHeight = "";
       scrollToStep.current = null;
     };
   }, [count]);
@@ -73,7 +103,12 @@ export function useScrollSteps(count) {
 
 export default function ScrollSteps({ track, count, children }) {
   return (
-    <div ref={track} className={css.track} data-multiple={count > 1} style={{ "--scroll-steps": count }}>
+    <div
+      ref={track}
+      className={css.track}
+      data-multiple={count > 1}
+      style={{ "--scroll-steps": count }}
+    >
       <div className={css.panel}>{children}</div>
     </div>
   );

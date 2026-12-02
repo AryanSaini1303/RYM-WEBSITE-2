@@ -99,7 +99,7 @@
   text-align: left;
   font-weight: 750;
   font-size: .9rem;
-  transition: background-color .2s, color .2s;
+  transition: background-color .2s, color .2s, border-color .2s;
 }
 .layerList button:focus-visible { outline-offset: -4px; }
 .page h3 { font-size: clamp(1.25rem, 2.5vw, 1.85rem); line-height: 1.15; font-weight: 750; }
@@ -163,6 +163,7 @@
   width: .22rem;
   border-radius: 1rem;
   background: transparent;
+  transition: background-color .2s;
   content: "";
 }
 
@@ -175,7 +176,7 @@
   display: grid;
   align-items: center;
   min-width: 0;
-  min-height: 17rem;
+  min-height: 23rem;
   padding: clamp(1.4rem, 4vw, 3.2rem);
   background: linear-gradient(118deg, #fff 45%, #eef7f5);
 }
@@ -251,7 +252,7 @@
   .architecture { grid-template-columns: 1fr; }
   .layerList { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .layerList button { min-height: 2.7rem; padding-block: .6rem; }
-  .layerDetail { min-height: 13rem; }
+  .layerDetail { min-height: 19rem; }
 }
 
 @media (max-width: 540px) {
