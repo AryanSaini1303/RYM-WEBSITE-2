@@ -101,13 +101,16 @@ export function useScrollSteps(count) {
   return [active, select, track];
 }
 
-export default function ScrollSteps({ track, count, children }) {
+export default function ScrollSteps({ track, count, topOffset, children }) {
   return (
     <div
       ref={track}
       className={css.track}
       data-multiple={count > 1}
-      style={{ "--scroll-steps": count }}
+      style={{
+        "--scroll-steps": count,
+        ...(topOffset ? { "--scroll-top-min": topOffset } : {}),
+      }}
     >
       <div className={css.panel}>{children}</div>
     </div>

@@ -23,13 +23,21 @@ const industries = [
     ],
     modules: [
       { label: "Weighbridge AI", href: "/solutions/weighbridge-ai" },
-      { label: "Computer Vision & Video Analytics", href: "/solutions/computer-vision" },
-      { label: "Platform & Integration", href: "/solutions/platform-integration-services" },
+      {
+        label: "Computer Vision & Video Analytics",
+        href: "/solutions/computer-vision",
+      },
+      {
+        label: "Platform & Integration",
+        href: "/solutions/platform-integration-services",
+      },
     ],
     deployment: "Edge / Hybrid & On-Premises · Mining & CSM Software APIs",
-    automation: "Match vehicle identity and weight readings to permit records, and flag unusual positioning for operator review.",
+    automation:
+      "Match vehicle identity and weight readings to permit records, and flag unusual positioning for operator review.",
     image: "/industries/mining-checkpost.webp",
-    imageAlt: "Illustration of a tipper at a quarry weighbridge with a gatehouse and mounted camera",
+    imageAlt:
+      "Illustration of a tipper at a quarry weighbridge with a gatehouse and mounted camera",
     primaryHref: "/solutions/weighbridge-ai",
   },
   {
@@ -44,14 +52,23 @@ const industries = [
       "Coordination of yard cranes, mobile assets, and safety zones",
     ],
     modules: [
-      { label: "Rail Yard Management", href: "/solutions/rail-yard-management" },
-      { label: "Computer Vision & Video Analytics", href: "/solutions/computer-vision" },
+      {
+        label: "Rail Yard Management",
+        href: "/solutions/rail-yard-management",
+      },
+      {
+        label: "Computer Vision & Video Analytics",
+        href: "/solutions/computer-vision",
+      },
       { label: "YardWise", href: "/solutions/yardwise" },
     ],
-    deployment: "FOIS Integration (subject to API & permissions) · GIS Digital Twin",
-    automation: "Read wagon identifiers from camera feeds, log rake movements, and flag wagons that need manual verification.",
+    deployment:
+      "FOIS Integration (subject to API & permissions) · GIS Digital Twin",
+    automation:
+      "Read wagon identifiers from camera feeds, log rake movements, and flag wagons that need manual verification.",
     image: "/industries/freight-rail-siding.webp",
-    imageAlt: "Illustration of freight wagons on a siding beneath a mineral-loading conveyor",
+    imageAlt:
+      "Illustration of freight wagons on a siding beneath a mineral-loading conveyor",
     primaryHref: "/solutions/rail-yard-management",
   },
   {
@@ -67,13 +84,18 @@ const industries = [
     ],
     modules: [
       { label: "YardWise Spatial Operations", href: "/solutions/yardwise" },
-      { label: "MMLP & Spatial Operations", href: "/solutions/mmlp-spatial-operations" },
+      {
+        label: "MMLP & Spatial Operations",
+        href: "/solutions/mmlp-spatial-operations",
+      },
       { label: "Weighbridge AI", href: "/solutions/weighbridge-ai" },
     ],
     deployment: "Cloud / Hybrid / Edge · GIS & 3D Spatial Concept Models",
-    automation: "Record container location changes and match gate and weighbridge events to yard movements.",
+    automation:
+      "Record container location changes and match gate and weighbridge events to yard movements.",
     image: "/industries/container-terminal.webp",
-    imageAlt: "Illustration of a container terminal with stacked containers and a reach stacker",
+    imageAlt:
+      "Illustration of a container terminal with stacked containers and a reach stacker",
     primaryHref: "/solutions/mmlp-spatial-operations",
   },
   {
@@ -88,13 +110,21 @@ const industries = [
       "Delayed identification of boundary violations and feed tampering",
     ],
     modules: [
-      { label: "Computer Vision & Video Analytics", href: "/solutions/computer-vision" },
-      { label: "Intelligent SLA / AI Analyst", href: "/solutions/intelligent-analyst" },
+      {
+        label: "Computer Vision & Video Analytics",
+        href: "/solutions/computer-vision",
+      },
+      {
+        label: "Intelligent SLA / AI Analyst",
+        href: "/solutions/intelligent-analyst",
+      },
     ],
     deployment: "On-Premises & Edge · RTSP/ONVIF CCTV & PLC/SCADA Links",
-    automation: "Use camera feeds to flag PPE exceptions, restricted-zone entry, and inspection anomalies for review.",
+    automation:
+      "Use camera feeds to flag PPE exceptions, restricted-zone entry, and inspection anomalies for review.",
     image: "/industries/manufacturing-floor.webp",
-    imageAlt: "Illustration of a manufacturing floor with guarded workstations and an overhead bridge crane",
+    imageAlt:
+      "Illustration of a manufacturing floor with guarded workstations and an overhead bridge crane",
     primaryHref: "/solutions/computer-vision",
   },
   {
@@ -110,12 +140,17 @@ const industries = [
     ],
     modules: [
       { label: "YardWise Spatial Operations", href: "/solutions/yardwise" },
-      { label: "Computer Vision & Video Analytics", href: "/solutions/computer-vision" },
+      {
+        label: "Computer Vision & Video Analytics",
+        href: "/solutions/computer-vision",
+      },
     ],
     deployment: "Cloud / SaaS & Hybrid · ERP, CRM & WMS API Connectors",
-    automation: "Track dock occupancy and dwell time, register inventory movements, and share dispatch events with connected systems.",
+    automation:
+      "Track dock occupancy and dwell time, register inventory movements, and share dispatch events with connected systems.",
     image: "/industries/warehouse-docks.webp",
-    imageAlt: "Illustration of a warehouse aisle with pallet racks, a forklift, and loading bays",
+    imageAlt:
+      "Illustration of a warehouse aisle with pallet racks, a forklift, and loading bays",
     primaryHref: "/solutions/yardwise",
   },
   {
@@ -131,13 +166,21 @@ const industries = [
     ],
     modules: [
       { label: "Intellexa AI", href: "/solutions/intellexa-ai" },
-      { label: "Intelligent SLA / AI Analyst", href: "/solutions/intelligent-analyst" },
-      { label: "Platform & Integration", href: "/solutions/platform-integration-services" },
+      {
+        label: "Intelligent SLA / AI Analyst",
+        href: "/solutions/intelligent-analyst",
+      },
+      {
+        label: "Platform & Integration",
+        href: "/solutions/platform-integration-services",
+      },
     ],
     deployment: "On-Premises / Air-Gapped & Hybrid · RBAC & Source Citations",
-    automation: "Flag telemetry exceptions and retrieve relevant manual or compliance passages with source references.",
+    automation:
+      "Flag telemetry exceptions and retrieve relevant manual or compliance passages with source references.",
     image: "/industries/utility-substation.webp",
-    imageAlt: "Illustration of a fenced electrical distribution substation with transformers",
+    imageAlt:
+      "Illustration of a fenced electrical distribution substation with transformers",
     primaryHref: "/solutions/intellexa-ai",
   },
   {
@@ -157,9 +200,11 @@ const industries = [
       { label: "Intellexa AI", href: "/solutions/intellexa-ai" },
     ],
     deployment: "On-Premises / Air-Gapped · Role-Based Access & Audit Trails",
-    automation: "Capture timestamped checkpost evidence and route verification exceptions to authorised reviewers.",
+    automation:
+      "Capture timestamped checkpost evidence and route verification exceptions to authorised reviewers.",
     image: "/industries/public-sector-checkpost.webp",
-    imageAlt: "Illustration of a freight verification checkpost with a barrier and a covered entry lane",
+    imageAlt:
+      "Illustration of a freight verification checkpost with a barrier and a covered entry lane",
     primaryHref: "/platform/divyadrishti-ai-360",
   },
 ];
@@ -190,13 +235,18 @@ const sectorNames = {
 };
 
 const shell = "mx-auto max-w-7xl px-5 sm:px-8";
-const sectionTitle = "font-heading text-4xl leading-tight font-bold tracking-[-0.04em] sm:text-5xl";
-const primary = "inline-flex min-h-11 items-center justify-center rounded-lg bg-[#1D4ED8] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#1E40AF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8]";
-const primaryOnDark = "inline-flex min-h-11 items-center justify-center rounded-lg bg-[#A9F3E5] px-5 py-2.5 text-sm font-bold text-navy transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
-const textLink = "inline-flex min-h-11 items-center rounded-sm text-sm font-bold text-[#1D4ED8] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]";
+const sectionTitle =
+  "font-heading text-4xl leading-tight font-bold tracking-[-0.04em] sm:text-5xl";
+const primary =
+  "inline-flex min-h-11 items-center justify-center rounded-lg bg-[#1D4ED8] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#1E40AF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8]";
+const primaryOnDark =
+  "inline-flex min-h-11 items-center justify-center rounded-lg bg-[#A9F3E5] px-5 py-2.5 text-sm font-bold text-navy transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
+const textLink =
+  "inline-flex min-h-11 items-center rounded-sm text-sm font-bold text-[#1D4ED8] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]";
 
 export default function IndustriesPage() {
-  const [industry, setIndustry] = useState(industries[0]);
+  const [activeIndustry, setActiveIndustry] = useState(0);
+  const industry = industries[activeIndustry];
   const reduceMotion = useReducedMotion();
 
   return (
@@ -214,7 +264,9 @@ export default function IndustriesPage() {
             className={styles.heroImage}
           />
           <div aria-hidden="true" className={styles.heroShade} />
-          <div className={`${shell} relative flex min-h-[32rem] flex-col justify-center py-16 sm:py-24 lg:min-h-[38rem]`}>
+          <div
+            className={`${shell} relative flex min-h-[32rem] flex-col justify-center py-16 sm:py-24 lg:min-h-[38rem]`}
+          >
             <Reveal className="max-w-2xl">
               <p className="flex items-center gap-3 text-sm font-bold text-[#A9F3E5]">
                 <span aria-hidden="true" className="h-px w-8 bg-current" />
@@ -224,64 +276,105 @@ export default function IndustriesPage() {
                 Industrial AI and automation across seven sectors
               </h1>
               <p className="mt-5 max-w-lg text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">
-                We provide AI solutions and workflow automation for mining, rail, ports and logistics parks, manufacturing, warehousing, utilities, and public facilities.
+                We provide AI solutions and workflow automation for mining,
+                rail, ports and logistics parks, manufacturing, warehousing,
+                utilities, and public facilities.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <a href="#sectors" className={primaryOnDark}>Explore industries</a>
-                <Link href="/contact" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/45 bg-[#0A192F]/55 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                <a href="#sectors" className={primaryOnDark}>
+                  Explore industries
+                </a>
+                <Link
+                  href="/contact"
+                  className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/45 bg-[#0A192F]/55 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
                   Discuss your facility
                 </Link>
               </div>
             </Reveal>
-            <p className="mt-8 text-sm font-semibold text-slate-200 lg:absolute lg:right-8 lg:bottom-5 lg:mt-0 lg:rounded-md lg:bg-[#0A192F]/80 lg:px-3 lg:py-1.5">
-              Inland logistics park illustration
-            </p>
           </div>
         </header>
 
-        <nav aria-label="Industries page sections" className="border-b border-slate-200 bg-white">
-          <ul className={`${shell} flex flex-wrap gap-x-5 gap-y-1 py-2 sm:gap-x-8`}>
-            <li><a className={textLink} href="#sectors">Sector explorer</a></li>
-            <li><a className={textLink} href="#deployment">Delivery and deployment</a></li>
-            <li><Link className={textLink} href="/platform/divyadrishti-ai-360">Explore the platform</Link></li>
+        <nav
+          aria-label="Industries page sections"
+          className="border-b border-slate-200 bg-white"
+        >
+          <ul
+            className={`${shell} flex flex-wrap gap-x-5 gap-y-1 py-2 sm:gap-x-8`}
+          >
+            <li>
+              <a className={textLink} href="#sectors">
+                Sector explorer
+              </a>
+            </li>
+            <li>
+              <a className={textLink} href="#deployment">
+                Delivery and deployment
+              </a>
+            </li>
+            <li>
+              <Link className={textLink} href="/platform/divyadrishti-ai-360">
+                Explore the platform
+              </Link>
+            </li>
           </ul>
         </nav>
 
-        <section id="sectors" aria-labelledby="sectors-heading" className={`${shell} scroll-mt-24 py-14 sm:py-20`}>
+        <section
+          id="sectors"
+          aria-labelledby="sectors-heading"
+          className={`${shell} scroll-mt-24 py-14 sm:py-20`}
+        >
           <Reveal className="grid gap-4 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-12">
-            <h2 id="sectors-heading" className={sectionTitle}>Sector explorer</h2>
+            <h2 id="sectors-heading" className={sectionTitle}>
+              Sector explorer
+            </h2>
             <p className="max-w-xl text-base leading-7 text-slate-600">
-              Choose an industry to see what you can automate, which solutions fit, and what to consider before deployment.
+              Choose an industry to see what you can automate, which solutions
+              fit, and what to consider before deployment.
             </p>
           </Reveal>
 
           <div className="mt-8 grid min-w-0 gap-4 lg:grid-cols-[14rem_minmax(0,1fr)] lg:items-start lg:gap-6">
-            <Reveal className="rounded-xl border border-slate-200 bg-[#F0F5FA] p-2" delay={0.06}>
-              <div role="group" aria-label="Choose an industry" className="grid grid-cols-2 gap-1 min-[590px]:grid-cols-4 lg:grid-cols-1">
-                {industries.map((item) => (
+            <div className="rounded-xl border border-slate-200 bg-[#F0F5FA] p-2 lg:sticky lg:top-24">
+              <div
+                role="group"
+                aria-label="Choose an industry"
+                className="grid grid-cols-2 gap-1 min-[590px]:grid-cols-4 lg:grid-cols-1"
+              >
+                {industries.map((item, index) => (
                   <button
                     key={item.id}
                     type="button"
-                    aria-pressed={industry.id === item.id}
+                    aria-pressed={activeIndustry === index}
                     aria-controls="industry-profile"
                     aria-label={item.name}
-                    onClick={() => setIndustry(item)}
+                    onClick={() => setActiveIndustry(index)}
                     className="min-h-11 rounded-lg px-3 py-2.5 text-left text-sm leading-5 font-semibold text-navy transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#1D4ED8] aria-pressed:bg-[#16355A] aria-pressed:text-white lg:min-h-12"
                   >
                     {sectorNames[item.id]}
                   </button>
                 ))}
               </div>
-            </Reveal>
+            </div>
 
-            <Reveal delay={0.12} className="min-w-0">
-              <p role="status" className="sr-only">{industry.name} selected</p>
-              <article id="industry-profile" className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm" aria-labelledby="sector-title">
+            <Reveal delay={0.08} className="min-w-0">
+              <p role="status" className="sr-only">
+                {industry.name} selected
+              </p>
+              <article
+                id="industry-profile"
+                className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+                aria-labelledby="sector-title"
+              >
                 <motion.div
                   key={industry.id}
                   initial={reduceMotion ? false : { opacity: 0.75, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: reduceMotion ? 0 : 0.28, ease: "easeOut" }}
+                  transition={{
+                    duration: reduceMotion ? 0 : 0.28,
+                    ease: "easeOut",
+                  }}
                   className="motion-reduce:!transform-none motion-reduce:!opacity-100"
                 >
                   <figure className="relative aspect-[16/9] bg-[#0A192F] sm:aspect-[2.35/1]">
@@ -298,33 +391,58 @@ export default function IndustriesPage() {
                   </figure>
 
                   <div className="p-5 sm:p-8">
-                    <p className="text-sm font-bold text-[#1D4ED8]">{industry.tagline}</p>
-                    <h3 id="sector-title" className="mt-2 font-heading text-3xl leading-tight font-bold sm:text-4xl">{industry.name}</h3>
-                    <p className="mt-3 max-w-3xl text-base leading-7 text-slate-600">{industry.summary}</p>
+                    <p className="text-sm font-bold text-[#1D4ED8]">
+                      {industry.tagline}
+                    </p>
+                    <h3
+                      id="sector-title"
+                      className="mt-2 font-heading text-3xl leading-tight font-bold sm:text-4xl"
+                    >
+                      {industry.name}
+                    </h3>
+                    <p className="mt-3 max-w-3xl text-base leading-7 text-slate-600">
+                      {industry.summary}
+                    </p>
 
                     <div className="mt-6 grid gap-6 border-t border-slate-200 pt-6 sm:grid-cols-[1.1fr_0.9fr] sm:gap-8">
                       <div>
-                        <h4 className="font-heading text-xl font-semibold">Operational challenges</h4>
+                        <h4 className="font-heading text-xl font-semibold">
+                          Operational challenges
+                        </h4>
                         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-700 marker:text-[#2563E8]">
-                          {industry.challenges.map((item) => <li key={item}>{item}</li>)}
+                          {industry.challenges.map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
                         </ul>
                       </div>
                       <div className="rounded-xl bg-[#EDF5FC] p-4 sm:p-5">
-                        <h4 className="font-heading text-xl font-semibold">What you can automate</h4>
-                        <p className="mt-2 text-sm leading-6 text-slate-700">{industry.automation}</p>
-                        <h4 className="mt-4 text-sm font-bold">Deployment considerations</h4>
-                        <p className="mt-1 text-sm leading-6 text-slate-700">{industry.deployment}</p>
+                        <h4 className="font-heading text-xl font-semibold">
+                          What you can automate
+                        </h4>
+                        <p className="mt-2 text-sm leading-6 text-slate-700">
+                          {industry.automation}
+                        </p>
+                        <h4 className="mt-4 text-sm font-bold">
+                          Deployment considerations
+                        </h4>
+                        <p className="mt-1 text-sm leading-6 text-slate-700">
+                          {industry.deployment}
+                        </p>
                       </div>
                     </div>
 
-                    <h4 className="mt-6 font-heading text-xl font-semibold">Relevant solutions</h4>
+                    <h4 className="mt-6 font-heading text-xl font-semibold">
+                      Relevant solutions
+                    </h4>
                     <ul className="mt-3 flex flex-wrap gap-2.5">
                       {industry.modules.map((item) => (
                         <li key={item.href}>
                           <Link
-                            className={item.href === industry.primaryHref
-                              ? primary
-                              : "inline-flex min-h-11 items-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-[#1E40AF] transition-colors hover:border-blue-300 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8]"}
+                            className={
+                              item.href === industry.primaryHref
+                                ? primary
+                                : "inline-flex min-h-11 items-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-[#1E40AF] transition-colors hover:border-blue-300 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8]"
+                            }
                             href={item.href}
                           >
                             {item.label}
@@ -339,42 +457,75 @@ export default function IndustriesPage() {
           </div>
         </section>
 
-        <section id="deployment" aria-labelledby="deployment-heading" className="scroll-mt-24 border-y border-slate-200 bg-[#F0F5FA] py-14 sm:py-20">
+        <section
+          id="deployment"
+          aria-labelledby="deployment-heading"
+          className="scroll-mt-24 border-y border-slate-200 bg-[#F0F5FA] py-14 sm:py-20"
+        >
           <div className={shell}>
             <Reveal>
-              <h2 id="deployment-heading" className={sectionTitle}>Delivery and deployment</h2>
+              <h2 id="deployment-heading" className={sectionTitle}>
+                Delivery and deployment
+              </h2>
               <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600">
-                Start with a workflow, identify the equipment and systems it depends on, and choose a deployment model that fits the site.
+                Start with a workflow, identify the equipment and systems it
+                depends on, and choose a deployment model that fits the site.
               </p>
             </Reveal>
 
             <ul className="mt-8 grid gap-4 md:grid-cols-3">
               {platformPillars.map(({ title, desc }, index) => (
-                <Reveal as="li" key={title} delay={index * 0.08} className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
-                  <span aria-hidden="true" className="mb-4 block h-0.5 w-7 bg-primary-blue" />
-                  <h3 className="font-heading text-2xl leading-tight font-semibold">{title}</h3>
-                  <p className="mt-3 text-base leading-7 text-slate-600">{desc}</p>
+                <Reveal
+                  as="li"
+                  key={title}
+                  delay={index * 0.08}
+                  className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="mb-4 block h-0.5 w-7 bg-primary-blue"
+                  />
+                  <h3 className="font-heading text-2xl leading-tight font-semibold">
+                    {title}
+                  </h3>
+                  <p className="mt-3 text-base leading-7 text-slate-600">
+                    {desc}
+                  </p>
                 </Reveal>
               ))}
             </ul>
 
             <Reveal delay={0.12} className="mt-6">
-              <Link className={primary} href="/solutions/platform-integration-services">Explore integration services</Link>
+              <Link
+                className={primary}
+                href="/solutions/platform-integration-services"
+              >
+                Explore integration services
+              </Link>
             </Reveal>
           </div>
         </section>
 
-        <section aria-labelledby="industry-contact-heading" className={`${shell} py-12 sm:py-16`}>
+        <section
+          aria-labelledby="industry-contact-heading"
+          className={`${shell} py-12 sm:py-16`}
+        >
           <Reveal className="grid items-center gap-6 rounded-2xl bg-navy p-6 text-white sm:p-9 lg:grid-cols-[1fr_auto]">
             <div>
-              <h2 id="industry-contact-heading" className="heading-on-dark font-heading text-3xl leading-tight font-bold sm:text-4xl">
+              <h2
+                id="industry-contact-heading"
+                className="heading-on-dark font-heading text-3xl leading-tight font-bold sm:text-4xl"
+              >
                 Which operation do you want to improve?
               </h2>
               <p className="mt-3 max-w-xl text-base leading-7 text-slate-200">
-                Tell us about your facility, existing systems, and the first workflow you want to improve.
+                Tell us about your facility, existing systems, and the first
+                workflow you want to improve.
               </p>
             </div>
-            <Link href="/contact" className={`w-fit ${primaryOnDark}`}>Discuss your facility</Link>
+            <Link href="/contact" className={`w-fit ${primaryOnDark}`}>
+              Discuss your facility
+            </Link>
           </Reveal>
         </section>
       </main>

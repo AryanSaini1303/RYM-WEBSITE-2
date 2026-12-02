@@ -6,7 +6,7 @@
 
 .track[data-multiple="true"] > .panel {
   position: sticky;
-  top: max(clamp(4.75rem, 12svh, 6.5rem), calc((100svh - var(--scroll-panel-height, 100svh)) / 2));
+  top: max(var(--scroll-top-min, clamp(4.75rem, 12svh, 6.5rem)), calc((100svh - var(--scroll-panel-height, 100svh)) / 2));
 }
 
 @media (prefers-reduced-motion: reduce) {

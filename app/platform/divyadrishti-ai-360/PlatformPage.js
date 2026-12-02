@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
+import ScrollSteps, { useScrollSteps } from "../../components/ScrollSteps";
 
 const architectureSteps = [
   {
@@ -150,11 +150,11 @@ const technicalSpecs = [
 ];
 
 export default function PlatformPage() {
-  const [activeStep, setActiveStep] = useState(0);
-  const [activeScenario, setActiveScenario] = useState("weighbridge");
+  const [activeStep, setActiveStep, stepTrack] = useScrollSteps(architectureSteps.length);
+  const [activeScenarioIdx, setActiveScenarioIdx, scenarioTrack] = useScrollSteps(operationsScenarios.length);
   const reduceMotion = useReducedMotion();
 
-  const currentScenario = operationsScenarios.find((s) => s.id === activeScenario) || operationsScenarios[0];
+  const currentScenario = operationsScenarios[activeScenarioIdx] || operationsScenarios[0];
 
   return (
     <main className="min-h-screen bg-[#F8FAFC] text-[#0A192F]">
@@ -243,7 +243,9 @@ export default function PlatformPage() {
         </div>
 
         {/* 4 Interactive Steps */}
-        <div className="mt-12 grid gap-4 md:grid-cols-4">
+        <div className="mt-12">
+          <ScrollSteps track={stepTrack} count={architectureSteps.length}>
+            <div className="grid gap-4 md:grid-cols-4">
           {architectureSteps.map((item, idx) => {
             const isActive = activeStep === idx;
             return (
@@ -320,13 +322,16 @@ export default function PlatformPage() {
               </div>
             </div>
           </div>
+            </div>
+          </ScrollSteps>
         </div>
       </section>
 
       {/* 3. Live Operational Console Mockup (Interactive UI Showcase) */}
       <section className="border-y border-slate-200 bg-white py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+          <ScrollSteps track={scenarioTrack} count={operationsScenarios.length}>
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
             <div>
               <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#2563E8]">
                 Console Simulation
@@ -341,13 +346,13 @@ export default function PlatformPage() {
 
             {/* Scenario Switcher Tabs */}
             <div className="flex flex-wrap gap-2">
-              {operationsScenarios.map((sc) => (
+              {operationsScenarios.map((sc, scIdx) => (
                 <button
                   key={sc.id}
                   type="button"
-                  onClick={() => setActiveScenario(sc.id)}
+                  onClick={() => setActiveScenarioIdx(scIdx)}
                   className={`rounded-full px-4 py-2 font-mono text-xs font-bold transition-all ${
-                    activeScenario === sc.id
+                    activeScenarioIdx === scIdx
                       ? "bg-[#0A192F] text-white shadow-sm"
                       : "border border-slate-200 bg-white text-slate-600 hover:border-slate-300"
                   }`}
@@ -464,7 +469,8 @@ export default function PlatformPage() {
                 </div>
               </div>
             </div>
-          </div>
+            </div>
+          </ScrollSteps>
         </div>
       </section>
 
