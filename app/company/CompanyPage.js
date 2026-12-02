@@ -46,6 +46,35 @@ const recognitions = [
   },
 ];
 
+const achievementPhotos = [
+  {
+    src: "/achievement_kpit_gold_award.jpg",
+    caption: "KPIT Sparkle Gold Award ceremony",
+    alt: "Team RYM accepts the Gold Award on stage at KPIT Sparkle",
+  },
+  {
+    src: "/Achievement_Image.png",
+    caption: "Team RYM at KPIT Sparkle",
+    alt: "Team RYM poses with their certificates and Gold Award cheque",
+  },
+  {
+    src: "/achievement_nrl_award_ceremony%20(1).jpg",
+    caption: "NRL award ceremony",
+    alt: "Award recipients and presenters gather on stage at the NRL ceremony",
+  },
+  {
+    src: "/achievement_nrl_group_photo.jpg",
+    caption: "NRL group photo",
+    alt: "Participants pose together on stage with award cheques",
+  },
+  {
+    src: "/achievement_iit_roorkee_grant.jpg",
+    caption: "TIDES IIT Roorkee grant announcement",
+    alt: "TIDES IIT Roorkee announces RYM Grenergy’s selection for an INR 5 lakh DST-NIDHI PRAYAS grant",
+    contain: true,
+  },
+];
+
 const milestones = [
   { year: "2023", title: "Company incorporation", copy: "RYM Grenergy was incorporated in Gurugram." },
   { year: "2025", title: "KPIT Sparkle Gold Award", copy: "Team RYM received Gold for its work on Project Ultron." },
@@ -193,6 +222,25 @@ export default function CompanyPage() {
                   <p className="mt-2 text-sm leading-6 text-slate-600">{copy}</p>
                   {href && <a href={href} className={textLink}>{linkLabel}</a>}
                 </Reveal>
+              ))}
+            </ul>
+            <h3 className="mt-10 font-heading text-2xl leading-tight font-semibold sm:text-3xl">Achievement photos</h3>
+            <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+              {achievementPhotos.map(({ src, caption, alt, contain }, index) => (
+                <li key={src} className={`overflow-hidden rounded-xl border border-slate-200 bg-white ${index < 2 ? "lg:col-span-3" : "lg:col-span-2"}`}>
+                  <figure>
+                    <a href={src} aria-label={`View full image — ${caption}`} className="relative block aspect-[3/2] bg-[#EDF4FC] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#1D4ED8]">
+                      <Image
+                        src={src}
+                        alt={alt}
+                        fill
+                        sizes={`(min-width: 1280px) ${index < 2 ? "598px" : "392px"}, (min-width: 1024px) ${index < 2 ? "46vw" : "30vw"}, (min-width: 640px) 46vw, calc(100vw - 40px)`}
+                        className={contain ? "object-contain" : "object-cover"}
+                      />
+                    </a>
+                    <figcaption className="border-t border-slate-200 px-4 py-3 text-sm font-semibold">{caption}</figcaption>
+                  </figure>
+                </li>
               ))}
             </ul>
           </div>

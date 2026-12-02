@@ -1,6 +1,7 @@
 import Link from "next/link";
 import BrandLogo from "./BrandLogo";
 import { officeAddress, officeMapUrl } from "../data/office";
+import styles from "./Footer.module.css";
 
 const solutionLinks = [
   { label: "Computer Vision & Video Analytics", href: "/solutions/computer-vision" },
@@ -14,164 +15,92 @@ const solutionLinks = [
 ];
 
 const companyLinks = [
-  { label: "DivyaDrishti AI 360", href: "/platform/divyadrishti-ai-360" },
   { label: "Platform Overview", href: "/platform" },
   { label: "Industries We Serve", href: "/industries" },
   { label: "Case Studies & Proofs", href: "/case-studies" },
   { label: "About RYM Grenergy", href: "/company" },
   { label: "Leadership Team", href: "/company#leadership" },
   { label: "Life at RYM", href: "/life-at-rym" },
-  { label: "Milestones & Awards", href: "/company#milestones" },
+  { label: "Company Milestones", href: "/company#milestones" },
   { label: "Insights & Newsroom", href: "/insights" },
-  { label: "Contact & Consultation", href: "/contact" },
 ];
+
+const footerLink = "inline-block rounded-sm py-1 text-sm leading-6 text-slate-300 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A9F3E5]";
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-[#071224] text-white">
-      {/* Top gradient accent hairline */}
-      <div className="h-px w-full bg-gradient-to-r from-transparent via-[#00CBA7]/50 to-transparent" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(37,99,232,0.16),transparent_40%),radial-gradient(circle_at_85%_85%,rgba(0,203,167,0.12),transparent_40%)]" />
-
-      <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-12">
-          {/* Company Brand Column */}
-          <div className="lg:col-span-4">
-            <Link href="/" className="inline-flex rounded-lg align-top focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00CBA7]" aria-label="RYM Grenergy home">
-              <BrandLogo alt="" className="w-40" sizes="160px" onDark />
-            </Link>
-
-            <p className="mt-5 max-w-sm text-sm leading-6 text-slate-300">
-              AI-first industrial intelligence and enterprise automation systems. Modular intelligence connecting vision, IoT/SCADA, documents, logistics, and enterprise systems.
-            </p>
-
-            <div className="mt-6 flex flex-wrap gap-2">
-              <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono text-[9px] font-bold uppercase tracking-wider text-slate-200">
-                Incubated at TIDES IIT Roorkee
-              </span>
-              <span className="inline-flex items-center rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3 py-1 font-mono text-[9px] font-bold uppercase tracking-wider text-[#00CBA7]">
-                DPIIT Recognized
-              </span>
-              <span className="inline-flex items-center rounded-full border border-amber-400/25 bg-amber-500/10 px-3 py-1 font-mono text-[9px] font-bold uppercase tracking-wider text-amber-300">
-                KPIT Sparkle Gold Winner
-              </span>
-            </div>
-          </div>
-
-          {/* Solutions Column */}
-          <div className="lg:col-span-3">
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#00CBA7]">
-              Solutions
-            </p>
-            <ul className="mt-5 space-y-2.5 text-xs font-semibold text-slate-300">
-              {solutionLinks.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="inline-flex items-center gap-2 transition hover:text-[#00CBA7]"
-                  >
-                    <span aria-hidden="true" className="h-1 w-1 shrink-0 rounded-full bg-[#2563E8]" />
-                    <span>{item.label}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Company & Platform Column */}
-          <div className="lg:col-span-2">
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#00CBA7]">
-              Company
-            </p>
-            <ul className="mt-5 space-y-2.5 text-xs font-semibold text-slate-300">
-              {companyLinks.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="inline-flex items-center transition hover:text-[#00CBA7]"
-                  >
-                    <span>{item.label}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Headquarters & Operations Card */}
-          <div className="lg:col-span-3">
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#00CBA7]">
-                Headquarters
-              </p>
-
-              <div className="mt-4 space-y-3 text-xs leading-5 text-slate-300">
-                <div>
-                  <p className="font-heading text-sm font-bold text-white">
-                    RYM Grenergy Solution Pvt. Ltd.
-                  </p>
-                  <address className="mt-0.5 text-sm leading-6 text-slate-300 not-italic">{officeAddress}</address>
-                  <a
-                    href={officeMapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-1 inline-flex text-sm font-semibold text-[#89E9D7] underline-offset-4 hover:underline"
-                  >
-                    Get directions
-                  </a>
-                </div>
-
-                <div className="space-y-1 border-t border-white/10 pt-3 font-mono text-[11px] text-slate-200">
-                  <a href="tel:+918200055645" className="block transition hover:text-[#00CBA7]">
-                    +91 820 005 5645
-                  </a>
-                  <a href="tel:+919928927887" className="block transition hover:text-[#00CBA7]">
-                    +91 99289 27887
-                  </a>
-                </div>
-
-                <div className="pt-2">
-                  <Link
-                    href="/contact"
-                    className="inline-flex w-full items-center justify-center rounded-full bg-[#00CBA7] px-5 py-2.5 text-xs font-extrabold text-[#0A192F] transition hover:bg-[#3EDE9F]"
-                  >
-                    Schedule Consultation →
-                  </Link>
-                </div>
-              </div>
-            </div>
+    <footer id="site-footer" className="bg-[#091528] text-white">
+      <section aria-labelledby="footer-heading" className={styles.intro}>
+        <div className={styles.art} aria-hidden="true">
+          <div className={styles.orbits}>
+            <div className={styles.signals} />
           </div>
         </div>
-
-        {/* Bottom Bar */}
-        <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-3">
-            <p>© 2026 RYM Grenergy Solution Pvt. Ltd. All rights reserved.</p>
-            <span aria-hidden="true" className="hidden text-slate-600 sm:inline">
-              •
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-[#00CBA7]">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#00CBA7]" />
-              DIVYADRISHTI AI 360
-            </span>
+        <div className="relative mx-auto grid max-w-7xl gap-7 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-12">
+          <div className="max-w-2xl">
+            <Link href="/" aria-label="RYM Grenergy home" className="inline-flex rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A9F3E5]">
+              <BrandLogo alt="" className="w-32" sizes="128px" onDark />
+            </Link>
+            <h2 id="footer-heading" className="heading-on-dark mt-6 text-4xl leading-[1.05] font-semibold text-balance sm:text-5xl">
+              Industrial AI for decisions on the ground
+            </h2>
+            <p className="mt-4 max-w-lg text-sm leading-7 text-slate-200 sm:text-base">
+              Connect cameras, sensors, documents, and enterprise systems so your teams can act on what&apos;s happening across sites.
+            </p>
           </div>
-
-          <div className="flex flex-wrap gap-6 font-medium text-slate-300">
-            <Link href="/company" className="transition hover:text-[#00CBA7]">
-              About
+          <div className="flex flex-wrap gap-3">
+            <Link href="/contact" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#A9F3E5] px-5 text-sm font-bold text-[#091528] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+              Discuss your use case <span aria-hidden="true">&rarr;</span>
             </Link>
-            <Link href="/platform" className="transition hover:text-[#00CBA7]">
-              Platform
-            </Link>
-            <Link href="/insights" className="transition hover:text-[#00CBA7]">
-              Insights
-            </Link>
-            <Link href="/#solutions" className="transition hover:text-[#00CBA7]">
-              Solutions
-            </Link>
-            <Link href="/contact" className="transition hover:text-[#00CBA7]">
-              Contact
+            <Link href="/platform/divyadrishti-ai-360" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/35 bg-[#091528]/70 px-5 text-sm font-semibold text-white transition-colors hover:bg-[#233853] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+              Explore DivyaDrishti AI 360 <span aria-hidden="true">&rarr;</span>
             </Link>
           </div>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="grid gap-x-8 gap-y-9 py-10 sm:grid-cols-2 lg:grid-cols-[1.65fr_0.8fr_1fr] lg:gap-x-10 lg:py-12">
+          <nav aria-labelledby="footer-solutions" className="sm:col-span-2 lg:col-span-1">
+            <h3 id="footer-solutions" className="text-lg font-semibold">Solutions</h3>
+            <ul className="mt-3 grid gap-x-5 sm:grid-cols-2">
+              {solutionLinks.map(({ label, href }) => (
+                <li key={href}><Link href={href} className={footerLink}>{label}</Link></li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-labelledby="footer-company">
+            <h3 id="footer-company" className="text-lg font-semibold">Company and resources</h3>
+            <ul className="mt-3">
+              {companyLinks.map(({ label, href }) => (
+                <li key={href}><Link href={href} className={footerLink}>{label}</Link></li>
+              ))}
+            </ul>
+          </nav>
+
+          <section aria-labelledby="footer-contact">
+            <h3 id="footer-contact" className="text-lg font-semibold">Gurugram headquarters</h3>
+            <address className="mt-3 text-sm leading-6 text-slate-300 not-italic">
+              <p className="font-medium text-white">RYM Grenergy Solution Pvt. Ltd.</p>
+              <p>{officeAddress}</p>
+              <a href={officeMapUrl} target="_blank" rel="noopener noreferrer" className={footerLink}>
+                Get directions <span aria-hidden="true">&#8599;</span>
+              </a>
+              <ul className="mt-2">
+                <li><a href="mailto:contact@rym-grenergy.com" className={footerLink}>contact@rym-grenergy.com</a></li>
+                <li><a href="tel:+918200055645" className={footerLink}>+91 820 005 5645</a></li>
+                <li><a href="tel:+919928927887" className={footerLink}>+91 99289 27887</a></li>
+              </ul>
+            </address>
+          </section>
+        </div>
+
+        <div className="grid items-center gap-x-8 gap-y-4 border-t border-white/10 py-6 text-xs leading-5 text-slate-300 md:grid-cols-[1fr_auto]">
+          <p>&copy; 2026 RYM Grenergy Solution Pvt. Ltd. All rights reserved.</p>
+          <Link href="/company#recognition" className="w-fit rounded-sm text-[#A9F3E5] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A9F3E5]">
+            KPIT Sparkle Gold Winner &middot; Incubated at TIDES IIT Roorkee &middot; DPIIT recognised <span aria-hidden="true">&rarr;</span>
+          </Link>
         </div>
       </div>
     </footer>
