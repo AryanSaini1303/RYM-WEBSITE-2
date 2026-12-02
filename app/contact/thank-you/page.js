@@ -40,13 +40,13 @@ async function ThankYouContent({ searchParams }) {
             ✓
           </div>
           <p className="mt-5 font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-[#00CBA7]">
-            ENQUIRY CONFIRMED · AUTOMATED MAIL DISPATCHED
+            Enquiry received
           </p>
           <h1 className="heading-on-dark mt-3 font-heading text-3xl font-black text-white sm:text-5xl">
             Thank you for contacting RYM Grenergy.
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-slate-300">
-            Your <strong>{enquiryType}</strong> has been logged and an automated confirmation email has been triggered for your inbox.
+            We’ve received your enquiry ({enquiryType}). Keep your reference ID for any follow-up.
           </p>
         </div>
       </section>
@@ -62,10 +62,6 @@ async function ThankYouContent({ searchParams }) {
                 {refId}
               </p>
             </div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1.5 font-mono text-[10px] font-bold uppercase text-emerald-700">
-              <span className="h-2 w-2 rounded-full bg-[#00CBA7]" />
-              Routed to Solutions Team
-            </span>
           </div>
 
           <div className="mt-8 flex flex-wrap justify-center gap-4">

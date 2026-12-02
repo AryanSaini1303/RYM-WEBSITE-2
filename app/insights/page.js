@@ -1,10 +1,17 @@
-import InsightsPage from "./InsightsPage";
+import ResourceComingSoon from "../components/ResourceComingSoon";
 
 export const metadata = {
-  title: "Insights & Updates | RYM Grenergy",
-  description: "Perspectives, product updates and real-world applications of industrial intelligence and enterprise automation from RYM Grenergy.",
+  title: "Insights Coming Soon | RYM Grenergy",
+  description: "Research, technical perspectives, and company news from RYM Grenergy are coming soon.",
 };
 
 export default function Page() {
-  return <InsightsPage />;
+  return (
+    <ResourceComingSoon
+      title="Insights"
+      description="We’re preparing technical articles, research updates, and news from RYM Grenergy."
+      visual="research"
+      action={{ href: "/platform/divyadrishti-ai-360", label: "Explore the platform" }}
+    />
+  );
 }

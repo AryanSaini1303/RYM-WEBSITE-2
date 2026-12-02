@@ -26,10 +26,11 @@ export default function PanoramicHeroSample() {
           className="relative h-full w-full"
         >
           <Image
-            src="/hero-panoramic-rym.jpg"
+            src="/hero-panoramic-rym.svg"
             alt="Connected RYM Grenergy industrial operations across rail sidings, weighbridges, and container yards"
             fill
             priority
+            unoptimized
             sizes="100vw"
             className="object-cover object-bottom"
           />
@@ -66,7 +67,7 @@ export default function PanoramicHeroSample() {
         )}
 
         {/* Soft Readability Halo Directly Behind Centered Text */}
-        <div className="absolute inset-x-0 top-0 h-[52%] bg-gradient-to-b from-white/90 via-white/65 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-[52%] bg-gradient-to-b from-[#F0F9FC]/95 via-[#F0F9FC]/60 to-transparent" />
       </div>
 
       {/* Centered Editorial Text Directly Over the Animated Background */}

@@ -33,23 +33,6 @@ export const resourcesNav = [
   },
 ];
 
-export const peopleNav = [
-  {
-    href: "/life-at-rym",
-    label: "Life at RYM",
-    tag: "Culture & Workspaces",
-    description: "Engineering ethos, Gurugram & IIT Roorkee hubs, and team values",
-    num: "01",
-  },
-  {
-    href: "/employees",
-    label: "Current Employees",
-    tag: "People Directory",
-    description: "Meet the builders and operational leaders behind DivyaDrishti AI 360",
-    num: "02",
-  },
-];
-
 export const mainNav = [
   { href: "/", label: "Home", num: "01" },
   { href: "/platform", label: "Platform", num: "02" },
@@ -57,7 +40,7 @@ export const mainNav = [
   { href: "/industries", label: "Industries", num: "04" },
   // 05 is Resources dropdown (Case Studies & Insights)
   { href: "/company", label: "Company", num: "06" },
-  // 07 is People dropdown (Life at RYM & Current Employees)
+  { href: "/life-at-rym", label: "Life at RYM", num: "07" },
   { href: "/contact", label: "Contact", num: "08" },
 ];
 
@@ -66,10 +49,8 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
-  const [peopleOpen, setPeopleOpen] = useState(false);
   const dropdownRef = useRef(null);
   const resourcesDropdownRef = useRef(null);
-  const peopleDropdownRef = useRef(null);
 
   // Close dropdowns on click outside
   useEffect(() => {
@@ -79,9 +60,6 @@ export default function Navbar() {
       }
       if (resourcesDropdownRef.current && !resourcesDropdownRef.current.contains(event.target)) {
         setResourcesOpen(false);
-      }
-      if (peopleDropdownRef.current && !peopleDropdownRef.current.contains(event.target)) {
-        setPeopleOpen(false);
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
@@ -95,9 +73,6 @@ export default function Navbar() {
 
   const isResourcesActive =
     pathname.startsWith("/case-studies") || pathname.startsWith("/insights");
-
-  const isPeopleActive =
-    pathname.startsWith("/life-at-rym") || pathname.startsWith("/employees");
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-xl">
@@ -140,12 +115,10 @@ export default function Navbar() {
               aria-controls="solutions-mega-menu"
               onClick={() => {
                 setResourcesOpen(false);
-                setPeopleOpen(false);
                 setSolutionsOpen((prev) => !prev);
               }}
               onMouseEnter={() => {
                 setResourcesOpen(false);
-                setPeopleOpen(false);
                 setSolutionsOpen(true);
               }}
               className={`flex items-center gap-1 whitespace-nowrap px-2 py-1.5 rounded-lg transition-colors duration-200 hover:text-[#2563E8] ${
@@ -221,12 +194,10 @@ export default function Navbar() {
               aria-controls="resources-menu"
               onClick={() => {
                 setSolutionsOpen(false);
-                setPeopleOpen(false);
                 setResourcesOpen((prev) => !prev);
               }}
               onMouseEnter={() => {
                 setSolutionsOpen(false);
-                setPeopleOpen(false);
                 setResourcesOpen(true);
               }}
               className={`flex items-center gap-1 whitespace-nowrap px-2 py-1.5 rounded-lg transition-colors duration-200 hover:text-[#2563E8] ${
@@ -288,74 +259,16 @@ export default function Navbar() {
             Company
           </Link>
 
-          {/* 07 People Dropdown (Life at RYM & Current Employees) */}
-          <div
-            className="relative"
-            ref={peopleDropdownRef}
-            onMouseLeave={() => setPeopleOpen(false)}
+          {/* 07 Life at RYM */}
+          <Link
+            href="/life-at-rym"
+            aria-current={isActive("/life-at-rym") ? "page" : undefined}
+            className={`whitespace-nowrap px-2 py-1.5 rounded-lg transition-colors duration-200 hover:text-[#2563E8] ${
+              isActive("/life-at-rym") ? "text-[#2563E8] bg-blue-50/60" : ""
+            }`}
           >
-            <button
-              type="button"
-              aria-expanded={peopleOpen}
-              aria-controls="people-menu"
-              onClick={() => {
-                setSolutionsOpen(false);
-                setResourcesOpen(false);
-                setPeopleOpen((prev) => !prev);
-              }}
-              onMouseEnter={() => {
-                setSolutionsOpen(false);
-                setResourcesOpen(false);
-                setPeopleOpen(true);
-              }}
-              className={`flex items-center gap-1 whitespace-nowrap px-2 py-1.5 rounded-lg transition-colors duration-200 hover:text-[#2563E8] ${
-                isPeopleActive ? "text-[#2563E8] bg-blue-50/60" : ""
-              }`}
-            >
-              <span>People</span>
-              <svg
-                aria-hidden="true"
-                className={`h-3 w-3 text-slate-400 transition-transform duration-200 ${
-                  peopleOpen ? "rotate-180 text-[#2563E8]" : ""
-                }`}
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2.5}
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-
-            {peopleOpen && (
-              <div id="people-menu" className="absolute left-0 top-full z-50 w-60 pt-2">
-                <div className="overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl shadow-slate-300/50 ring-1 ring-slate-900/5 animate-in fade-in slide-in-from-top-1 duration-150">
-                  {peopleNav.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setPeopleOpen(false)}
-                      className={`group flex items-center gap-2.5 rounded-lg px-2.5 py-2 transition-colors duration-150 hover:bg-blue-50 ${
-                        isActive(item.href) ? "bg-blue-50/70" : ""
-                      }`}
-                    >
-                      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-slate-100 font-mono text-[10px] font-bold text-slate-500 transition-colors group-hover:bg-[#2563E8] group-hover:text-white">
-                        {item.num}
-                      </span>
-                      <div className="min-w-0">
-                        <span className="block text-xs font-bold leading-tight text-[#0A192F] group-hover:text-[#2563E8]">
-                          {item.label}
-                        </span>
-                        <span className="block font-mono text-[9px] text-slate-400">
-                          {item.tag}
-                        </span>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
+            Life at RYM
+          </Link>
 
           {/* 08 Contact */}
           <Link
@@ -505,41 +418,16 @@ export default function Navbar() {
               <span className="font-mono text-[10px] text-slate-400">06</span>
             </Link>
 
-            {/* 07 People (Collapsible: Life at RYM & Current Employees) */}
-            <div>
-              <button
-                type="button"
-                aria-expanded={peopleOpen}
-                onClick={() => setPeopleOpen((open) => !open)}
-                className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left ${isPeopleActive ? "bg-blue-50 text-[#2563E8]" : "hover:bg-slate-50"}`}
-              >
-                <span>People (Life at RYM &amp; Team)</span>
-                <span className="font-mono text-[10px] text-[#2563E8]">
-                  07 {peopleOpen ? "▲" : "▼"}
-                </span>
-              </button>
-
-              {peopleOpen && (
-                <div className="my-1 grid gap-1 rounded-xl bg-slate-50 p-2 border border-slate-100">
-                  {peopleNav.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => {
-                        setMobileMenuOpen(false);
-                        setPeopleOpen(false);
-                      }}
-                      className={`flex items-center justify-between rounded-lg px-3 py-2 text-xs font-bold hover:bg-white hover:text-[#2563E8] ${
-                        isActive(item.href) ? "bg-white text-[#2563E8]" : "text-slate-700"
-                      }`}
-                    >
-                      <span>{item.label}</span>
-                      <span className="font-mono text-[9px] text-slate-400">{item.num}</span>
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
+            {/* 07 Life at RYM */}
+            <Link
+              href="/life-at-rym"
+              aria-current={isActive("/life-at-rym") ? "page" : undefined}
+              onClick={() => setMobileMenuOpen(false)}
+              className={`flex items-center justify-between rounded-lg px-3 py-2.5 ${isActive("/life-at-rym") ? "bg-blue-50 text-[#2563E8]" : "hover:bg-slate-50"}`}
+            >
+              <span>Life at RYM</span>
+              <span className="font-mono text-[10px] text-slate-400">07</span>
+            </Link>
 
             {/* 08 Contact */}
             <Link

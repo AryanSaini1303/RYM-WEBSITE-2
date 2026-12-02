@@ -2,71 +2,22 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, useRef } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useRef, useState } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import { officeAddress, officeMapUrl } from "../data/office";
 
-const helpCards = [
-  {
-    title: "Talk to Sales",
-    description: "Discuss your business requirements, operational challenges and suitable technology solutions.",
-    cta: "Contact Sales",
-    enquiryType: "Sales Enquiry",
-    icon: (
-      <svg className="h-6 w-6 text-[#2563E8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
-      </svg>
-    ),
-  },
-  {
-    title: "Request a Demo",
-    description: "Experience DivyaDrishti AI 360 and explore relevant solutions for your operational environment.",
-    cta: "Book a Demo",
-    enquiryType: "Request a Demo",
-    icon: (
-      <svg className="h-6 w-6 text-[#00CBA7]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-      </svg>
-    ),
-  },
-  {
-    title: "Technical Consultation",
-    description: "Discuss system architecture, integration requirements, deployment options and site-specific challenges.",
-    cta: "Speak to a Solution Architect",
-    enquiryType: "Technical Consultation",
-    icon: (
-      <svg className="h-6 w-6 text-[#2563E8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-      </svg>
-    ),
-  },
-  {
-    title: "Partnerships",
-    description: "Explore technology partnerships, enterprise collaborations and system integration opportunities.",
-    cta: "Become a Partner",
-    enquiryType: "Partnership",
-    icon: (
-      <svg className="h-6 w-6 text-[#00CBA7]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-      </svg>
-    ),
-  },
-  {
-    title: "Careers",
-    description: "Explore opportunities to contribute to AI-powered industrial intelligence and enterprise automation.",
-    cta: "Career Enquiries",
-    enquiryType: "Careers",
-    icon: (
-      <svg className="h-6 w-6 text-[#2563E8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-      </svg>
-    ),
-  },
+const pathways = [
+  { type: "Sales Enquiry", title: "Talk to sales", description: "Discuss your operational needs and the solutions that could fit." },
+  { type: "Request a Demo", title: "Request a demo", description: "See DivyaDrishti AI 360 in action." },
+  { type: "Technical Consultation", title: "Technical consultation", description: "Discuss architecture, integration, and deployment." },
+  { type: "Partnership", title: "Partnerships", description: "Explore technology and integration opportunities." },
+  { type: "Careers", title: "Careers", description: "Get in touch about working at RYM Grenergy." },
 ];
 
-const industriesList = [
+const enquiryTypes = ["General Enquiry", ...pathways.map(({ type }) => type)];
+
+const industries = [
   "Mining & Minerals",
   "Railways & Logistics",
   "Ports, ICDs & MMLPs",
@@ -77,16 +28,7 @@ const industriesList = [
   "Other",
 ];
 
-const enquiryTypes = [
-  "General Enquiry",
-  "Sales Enquiry",
-  "Request a Demo",
-  "Technical Consultation",
-  "Partnership",
-  "Careers",
-];
-
-const solutionsList = [
+const solutions = [
   "DivyaDrishti AI 360",
   "Computer Vision & Video Analytics",
   "Weighbridge AI",
@@ -99,578 +41,233 @@ const solutionsList = [
   "Not Sure Yet",
 ];
 
+const primaryButton = "inline-flex min-h-11 items-center justify-center rounded-lg bg-[#1D4ED8] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#1E40AF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-60";
+const contactLink = "break-words text-sm font-semibold text-[#1D4ED8] underline-offset-4 hover:underline";
+
 export default function ContactPage() {
   const router = useRouter();
-  const reduceMotion = useReducedMotion();
-  const formRef = useRef(null);
-
-  const [formData, setFormData] = useState({
-    fullName: "",
-    email: "",
-    phone: "",
-    designation: "",
-    organisation: "",
-    industry: "Mining & Minerals",
-    enquiryType: "Sales Enquiry",
-    solution: "DivyaDrishti AI 360",
-    requirements: "",
-    consent: false,
-  });
-
-  const [submitted, setSubmitted] = useState(false);
-  const [referenceId, setReferenceId] = useState("");
+  const formSection = useRef(null);
+  const formHeading = useRef(null);
+  const [enquiryType, setEnquiryType] = useState("General Enquiry");
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const [confirmation, setConfirmation] = useState(null);
 
-  function handleSelectPathway(type) {
-    setFormData((prev) => ({ ...prev, enquiryType: type }));
-    if (formRef.current) {
-      formRef.current.scrollIntoView({ behavior: "smooth" });
-    }
+  function selectPathway(type) {
+    setEnquiryType(type);
+    formHeading.current?.focus({ preventScroll: true });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    formSection.current?.scrollIntoView({ behavior: reduceMotion ? "instant" : "smooth" });
   }
 
-  async function handleSubmit(e) {
-    e.preventDefault();
+  async function handleSubmit(event) {
+    event.preventDefault();
+    if (submitting || confirmation) return;
+
     setSubmitError("");
-
-    if (!formData.consent) {
-      setSubmitError("Please agree to the Privacy Policy to submit your enquiry.");
-      return;
-    }
-
     setSubmitting(true);
+    const fields = Object.fromEntries(new FormData(event.currentTarget));
+
     try {
-      const res = await fetch("/api/contact", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...fields, consent: fields.consent === "on" }),
       });
-      const data = await res.json();
+      const result = await response.json();
 
-      if (!res.ok) {
-        setSubmitError(data?.error || "Unable to submit your enquiry. Please try again.");
-        setSubmitting(false);
+      if (!response.ok) {
+        setSubmitError(result.error || "Unable to submit your enquiry. Please try again.");
         return;
       }
 
-      setReferenceId(data.referenceId);
-      setSubmitted(true);
-      router.push(
-        `/contact/thank-you?ref=${encodeURIComponent(data.referenceId)}&type=${encodeURIComponent(formData.enquiryType)}`
-      );
+      const params = new URLSearchParams({ ref: result.referenceId, type: fields.enquiryType });
+      const href = "/contact/thank-you?" + params.toString();
+      setConfirmation({ referenceId: result.referenceId, href });
+      router.push(href);
     } catch {
-      setSubmitError("Network error while submitting your enquiry. Please try again.");
+      setSubmitError("Unable to submit your enquiry right now. Please try again.");
+    } finally {
       setSubmitting(false);
     }
   }
 
   return (
-    <main className="min-h-screen bg-[#F8FAFC] text-[#0A192F]">
+    <>
       <Navbar />
 
-      {/* 01. Hero Section - Clean & Professional */}
-      <section className="relative overflow-hidden bg-[#0A192F] text-white py-20 sm:py-28">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgba(37,99,232,0.22),transparent_40%),radial-gradient(circle_at_80%_80%,rgba(0,203,167,0.12),transparent_35%)]" />
-
-        <div className="relative mx-auto max-w-5xl px-5 text-center sm:px-8">
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#00CBA7]">
-              CONNECT WITH RYM
-            </p>
-
-            <h1 className="heading-on-dark mt-4 font-heading text-4xl font-black leading-tight sm:text-5xl lg:text-6xl text-white">
-              Let&apos;s Solve Your Operational Challenge.
-            </h1>
-
-            <p className="mt-6 mx-auto max-w-2xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
-              Whether you&apos;re looking to automate industrial workflows, integrate enterprise systems or deploy AI-powered intelligence, connect with our team to explore the right solution for your organisation.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <button
-                type="button"
-                onClick={() => handleSelectPathway("Request a Demo")}
-                className="rounded-full bg-[#00CBA7] px-8 py-3.5 text-sm font-extrabold text-[#0A192F] transition hover:bg-[#3EDE9F]"
-              >
-                Book a Demo →
-              </button>
-              <button
-                type="button"
-                onClick={() => handleSelectPathway("Sales Enquiry")}
-                className="rounded-full border border-white/20 bg-white/5 px-8 py-3.5 text-sm font-extrabold text-white transition hover:bg-white/10"
-              >
-                Talk to Sales
-              </button>
-            </div>
-
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-3 text-xs text-slate-400">
-              <span className="font-medium text-slate-300">Recognitions:</span>
-              <span className="rounded-full bg-white/5 px-3 py-1 border border-white/10">TIDES IIT Roorkee</span>
-              <span className="rounded-full bg-white/5 px-3 py-1 border border-white/10">KPIT Sparkle Gold Winner</span>
-              <span className="rounded-full bg-white/5 px-3 py-1 border border-white/10">DPIIT Recognized</span>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* 02. How Can We Help? - Clean Team Cards */}
-      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
-        <div className="text-center max-w-2xl mx-auto">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#2563E8]">
-            Direct Pathways
-          </p>
-          <h2 className="mt-2 font-heading text-3xl font-black sm:text-4xl text-[#0A192F]">
-            Connect with the Right Team.
-          </h2>
-          <p className="mt-3 text-sm text-slate-600">
-            Select a pathway below to route your enquiry directly to the right department.
-          </p>
-        </div>
-
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {helpCards.map((card) => {
-            const isSelected = formData.enquiryType === card.enquiryType;
-            return (
-              <div
-                key={card.title}
-                onClick={() => handleSelectPathway(card.enquiryType)}
-                className={`cursor-pointer flex flex-col justify-between rounded-2xl bg-white p-7 border transition-all duration-200 hover:-translate-y-1 hover:shadow-lg ${
-                  isSelected
-                    ? "border-[#2563E8] shadow-md ring-2 ring-blue-500/20"
-                    : "border-slate-200 shadow-sm hover:border-blue-300"
-                }`}
-              >
-                <div>
-                  <div className="grid h-12 w-12 place-items-center rounded-xl bg-slate-50 border border-slate-100">
-                    {card.icon}
-                  </div>
-                  <h3 className="mt-5 font-heading text-xl font-bold text-[#0A192F]">
-                    {card.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-5 text-slate-600">
-                    {card.description}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold text-[#2563E8] hover:underline">
-                    {card.cta} →
-                  </span>
-                  {isSelected && (
-                    <span className="text-xs font-bold text-[#2563E8] bg-blue-50 px-2 py-0.5 rounded">
-                      Selected
-                    </span>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-
-          {/* Quick Notice Card */}
-          <div className="flex flex-col justify-between rounded-2xl bg-[#0A192F] p-7 text-white shadow-sm">
+      <main className="bg-[#F0F5FA] text-navy">
+        <header className="bg-[radial-gradient(ellipse_at_top_right,#17396B,#0A192F_65%)] px-5 py-12 text-white sm:px-8 sm:py-16 lg:py-20">
+          <div className="mx-auto grid max-w-[76rem] items-center gap-8 lg:grid-cols-[1.35fr_0.65fr] lg:gap-12">
             <div>
-              <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#00CBA7]">
-                Prompt Response
+              <h1 className="heading-on-dark font-heading text-5xl leading-[1.02] font-bold tracking-[-0.045em] text-balance sm:text-6xl">
+                Contact RYM Grenergy
+              </h1>
+              <p className="mt-5 max-w-xl text-base leading-7 text-slate-200 sm:text-lg sm:leading-8">
+                Tell us what you want to improve. We can help you explore industrial automation, enterprise integration, or a DivyaDrishti AI 360 demo.
               </p>
-              <h3 className="mt-3 font-heading text-xl font-bold text-white">
-                Under 24-Hour Review
-              </h3>
-              <p className="mt-2 text-xs leading-5 text-slate-300">
-                All business and technical enquiries are reviewed by our team in Gurugram and TIDES IIT Roorkee within one business day.
-              </p>
-            </div>
-            <div className="mt-6 pt-4 border-t border-white/10 text-[11px] font-mono text-slate-400">
-              On-premise & cloud deployment ready
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 03. Contact Form - Clean, Professional & Friendly */}
-      <section
-        id="contact-form"
-        ref={formRef}
-        className="scroll-mt-20 border-y border-slate-200 bg-white py-20 sm:py-24"
-      >
-        <div className="mx-auto max-w-4xl px-5 sm:px-8">
-          <div className="text-center max-w-xl mx-auto mb-12">
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#2563E8]">
-              LET&apos;S START A CONVERSATION
-            </p>
-            <h2 className="mt-2 font-heading text-3xl font-black text-[#0A192F] sm:text-4xl">
-              Tell Us About Your Requirements.
-            </h2>
-            <p className="mt-3 text-sm text-slate-600">
-              Share your business requirements and operational challenges with our team.
-            </p>
-          </div>
-
-          <div className="rounded-3xl border border-slate-200 bg-[#F8FAFC] p-7 sm:p-12 shadow-sm">
-            {submitted ? (
-              <div className="py-12 text-center">
-                <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-50 text-3xl text-emerald-600 mb-6">
-                  ✓
-                </div>
-                <h3 className="font-heading text-2xl font-black text-[#0A192F]">
-                  Thank You, {formData.fullName}.
-                </h3>
-                <p className="mt-3 text-sm leading-6 text-slate-600 max-w-md mx-auto">
-                  Your enquiry regarding <strong className="text-[#0A192F]">{formData.solution}</strong> has been received under reference <span className="font-mono font-bold text-[#2563E8] bg-blue-50 px-2 py-0.5 rounded">{referenceId || "RYM-4029"}</span>.
-                </p>
-                <p className="mt-2 text-xs text-slate-500">
-                  Our team will contact you at <strong className="text-[#0A192F]">{formData.email}</strong> shortly.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setSubmitted(false)}
-                  className="mt-8 rounded-full bg-[#0A192F] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#2563E8] transition"
-                >
-                  Send Another Message
+              <div className="mt-7 flex flex-wrap gap-3">
+                <button id="request-demo" type="button" onClick={() => selectPathway("Request a Demo")} className="inline-flex min-h-11 scroll-mt-24 items-center rounded-lg bg-[#A9F3E5] px-5 py-2.5 text-sm font-bold text-navy transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                  Request a demo
+                </button>
+                <button type="button" onClick={() => selectPathway("Sales Enquiry")} className="inline-flex min-h-11 items-center rounded-lg border border-white/40 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                  Talk to sales
                 </button>
               </div>
+            </div>
+
+            <section aria-labelledby="direct-contact-heading" className="rounded-2xl border border-white/20 bg-white/8 p-5 sm:p-6">
+              <h2 id="direct-contact-heading" className="heading-on-dark font-heading text-2xl font-semibold">Reach us directly</h2>
+              <dl className="mt-4 text-sm leading-6">
+                <div>
+                  <dt className="font-semibold text-slate-300">General enquiries</dt>
+                  <dd><a href="mailto:contact@rym-grenergy.com" className="break-words text-white underline-offset-4 hover:underline">contact@rym-grenergy.com</a></dd>
+                </div>
+              </dl>
+            </section>
+          </div>
+        </header>
+
+        <div className="mx-auto grid max-w-[80rem] items-start gap-6 px-5 py-10 sm:px-8 sm:py-14 lg:grid-cols-[minmax(0,1fr)_22rem]">
+          <section id="contact-form" ref={formSection} aria-labelledby="contact-form-heading" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+            <h2 id="contact-form-heading" ref={formHeading} tabIndex={-1} className="font-heading text-3xl leading-tight font-bold sm:text-4xl">
+              Send an enquiry
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-slate-600">Required fields are marked with an asterisk (*).</p>
+
+            {confirmation ? (
+              <div role="status" className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-5 text-sm leading-6 text-navy">
+                <p>We received your enquiry. Your reference is <strong>{confirmation.referenceId}</strong>.</p>
+                <Link href={confirmation.href} className={contactLink}>View confirmation</Link>
+              </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-8">
-                {/* Personal Information */}
-                <div>
-                  <h3 className="font-heading text-base font-bold text-[#0A192F] border-b border-slate-200 pb-2">
-                    Personal Information
-                  </h3>
-                  <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                    <Field label="Full Name *">
-                      <input
-                        required
-                        type="text"
-                        value={formData.fullName}
-                        onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                        placeholder="Your full name"
-                        className="input bg-white"
-                      />
-                    </Field>
-
-                    <Field label="Work Email *">
-                      <input
-                        required
-                        type="email"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="name@company.com"
-                        className="input bg-white"
-                      />
-                    </Field>
-
-                    <Field label="Phone Number">
-                      <input
-                        type="tel"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="+91 820 005 5645"
-                        className="input bg-white font-mono"
-                      />
-                    </Field>
-
-                    <Field label="Designation">
-                      <input
-                        type="text"
-                        value={formData.designation}
-                        onChange={(e) => setFormData({ ...formData, designation: e.target.value })}
-                        placeholder="e.g. Operations Director / Manager"
-                        className="input bg-white"
-                      />
-                    </Field>
-
-                    <div className="sm:col-span-2">
-                      <Field label="Organisation Name *">
-                        <input
-                          required
-                          type="text"
-                          value={formData.organisation}
-                          onChange={(e) => setFormData({ ...formData, organisation: e.target.value })}
-                          placeholder="Your company or plant name"
-                          className="input bg-white"
-                        />
+              <form onSubmit={handleSubmit} aria-busy={submitting} className="mt-6">
+                <fieldset disabled={submitting} className="min-w-0 space-y-7">
+                  <div>
+                    <h3 className="border-b border-slate-200 pb-2 font-heading text-xl font-semibold">Your details</h3>
+                    <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                      <Field label="Full name *">
+                        <input required name="fullName" autoComplete="name" className="input bg-white" />
                       </Field>
+                      <Field label="Work email *">
+                        <input required name="email" type="email" autoComplete="email" className="input bg-white" />
+                      </Field>
+                      <Field label="Phone number">
+                        <input name="phone" type="tel" autoComplete="tel" className="input bg-white" />
+                      </Field>
+                      <Field label="Designation">
+                        <input name="designation" autoComplete="organization-title" className="input bg-white" />
+                      </Field>
+                      <div className="sm:col-span-2">
+                        <Field label="Organisation name *">
+                          <input required name="organisation" autoComplete="organization" className="input bg-white" />
+                        </Field>
+                      </div>
                     </div>
                   </div>
-                </div>
-
-                {/* Business Information */}
-                <div>
-                  <h3 className="font-heading text-base font-bold text-[#0A192F] border-b border-slate-200 pb-2">
-                    Business Information
-                  </h3>
-                  <div className="mt-4 grid gap-4 sm:grid-cols-3">
-                    <Field label="Enquiry Type">
-                      <select
-                        value={formData.enquiryType}
-                        onChange={(e) => setFormData({ ...formData, enquiryType: e.target.value })}
-                        className="input bg-white font-semibold text-[#2563E8]"
-                      >
-                        {enquiryTypes.map((type) => (
-                          <option key={type} value={type}>
-                            {type}
-                          </option>
-                        ))}
-                      </select>
-                    </Field>
-
-                    <Field label="Industry">
-                      <select
-                        value={formData.industry}
-                        onChange={(e) => setFormData({ ...formData, industry: e.target.value })}
-                        className="input bg-white"
-                      >
-                        {industriesList.map((ind) => (
-                          <option key={ind} value={ind}>
-                            {ind}
-                          </option>
-                        ))}
-                      </select>
-                    </Field>
-
-                    <Field label="Solution of Interest">
-                      <select
-                        value={formData.solution}
-                        onChange={(e) => setFormData({ ...formData, solution: e.target.value })}
-                        className="input bg-white"
-                      >
-                        {solutionsList.map((sol) => (
-                          <option key={sol} value={sol}>
-                            {sol}
-                          </option>
-                        ))}
-                      </select>
-                    </Field>
-                  </div>
-                </div>
-
-                {/* Requirements */}
-                <div>
-                  <h3 className="font-heading text-base font-bold text-[#0A192F] border-b border-slate-200 pb-2">
-                    Tell Us About Your Requirements
-                  </h3>
-                  <div className="mt-4">
-                    <Field label="Project Scope & Operational Challenges">
-                      <textarea
-                        rows={4}
-                        value={formData.requirements}
-                        onChange={(e) => setFormData({ ...formData, requirements: e.target.value })}
-                        placeholder="Describe your operational challenges, project requirements, existing infrastructure or specific use cases..."
-                        className="input bg-white resize-none"
-                      />
-                    </Field>
-                  </div>
-                </div>
-
-                {/* Consent & Submit */}
-                <div className="space-y-4 pt-4 border-t border-slate-200">
-                  <label className="flex items-start gap-3 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      required
-                      checked={formData.consent}
-                      onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
-                      className="mt-1 h-4 w-4 rounded border-slate-300 text-[#2563E8] focus:ring-[#2563E8]"
-                    />
-                    <span className="text-xs text-slate-600">
-                      I agree to the <span className="text-[#2563E8] underline">Privacy Policy</span> and consent to being contacted by RYM Grenergy regarding my enquiry.
-                    </span>
-                  </label>
-
-                  {submitError && (
-                    <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-semibold text-red-700">
-                      {submitError}
-                    </div>
-                  )}
 
                   <div>
-                    <button
-                      type="submit"
-                      disabled={submitting}
-                      className="rounded-xl bg-[#0A192F] px-8 py-3.5 text-sm font-extrabold text-white transition hover:bg-[#2563E8] disabled:cursor-not-allowed disabled:opacity-60"
-                    >
-                      {submitting ? "Sending Enquiry..." : "Submit Enquiry →"}
+                    <h3 className="border-b border-slate-200 pb-2 font-heading text-xl font-semibold">Enquiry details</h3>
+                    <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                      <SelectField label="Enquiry type" name="enquiryType" options={enquiryTypes} value={enquiryType} onChange={(event) => setEnquiryType(event.target.value)} />
+                      <SelectField label="Industry" name="industry" options={industries} defaultValue="" placeholder="Select an industry" />
+                      <div className="sm:col-span-2">
+                        <SelectField label="Solution of interest" name="solution" options={solutions} defaultValue="Not Sure Yet" />
+                      </div>
+                      <div className="sm:col-span-2">
+                        <Field label="Project scope or operational challenge *">
+                          <textarea required name="requirements" rows={5} className="input resize-y bg-white" placeholder="Describe your use case, current process, or integration needs." />
+                        </Field>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4 border-t border-slate-200 pt-5">
+                    <label className="flex items-start gap-3 text-sm leading-6 text-slate-700">
+                      <input required name="consent" type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-[#1D4ED8]" />
+                      <span>I consent to RYM Grenergy contacting me about this enquiry. *</span>
+                    </label>
+                    {submitError && (
+                      <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{submitError}</p>
+                    )}
+                    <button type="submit" className={primaryButton}>
+                      {submitting ? "Sending enquiry…" : "Submit enquiry"}
                     </button>
                   </div>
-                </div>
+                </fieldset>
               </form>
             )}
-          </div>
+          </section>
+
+          <aside className="min-w-0 space-y-6">
+            <section aria-labelledby="pathways-heading" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <h2 id="pathways-heading" className="font-heading text-2xl font-semibold">Choose an enquiry type</h2>
+              <ul className="mt-4 space-y-2">
+                {pathways.map(({ type, title, description }) => (
+                  <li key={type}>
+                    <button
+                      type="button"
+                      aria-pressed={enquiryType === type}
+                      onClick={() => selectPathway(type)}
+                      className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-left transition-colors hover:border-blue-300 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] aria-pressed:border-[#1D4ED8] aria-pressed:bg-blue-50"
+                    >
+                      <span className="block text-sm font-bold">{title}</span>
+                      <span className="mt-1 block text-sm leading-5 text-slate-600">{description}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section aria-labelledby="office-heading" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <h2 id="office-heading" className="font-heading text-2xl font-semibold">Gurugram office</h2>
+              <p className="mt-3 text-sm font-semibold">RYM Grenergy Solution Pvt. Ltd.</p>
+              <address className="mt-1 text-sm leading-6 text-slate-600 not-italic">{officeAddress}</address>
+              <a href={officeMapUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center rounded-lg border border-slate-300 px-3 text-sm font-bold text-[#1D4ED8] transition-colors hover:border-blue-300 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]">
+                Get directions
+              </a>
+              <dl className="mt-4 grid gap-3 border-t border-slate-200 pt-4 text-sm leading-6">
+                <div>
+                  <dt className="font-semibold">Phone</dt>
+                  <dd><a href="tel:+918200055645" className={contactLink}>+91 820 005 5645</a></dd>
+                  <dd><a href="tel:+919928927887" className={contactLink}>+91 99289 27887</a></dd>
+                </div>
+                <div>
+                  <dt className="font-semibold">Careers</dt>
+                  <dd><a href="mailto:hr@rym-grenergy.com" className={contactLink}>hr@rym-grenergy.com</a></dd>
+                </div>
+              </dl>
+            </section>
+          </aside>
         </div>
-      </section>
-
-      {/* 04. Office & Contact Information - Clean & Organized */}
-      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
-        <div className="max-w-2xl">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#2563E8]">
-            Office Locations
-          </p>
-          <h2 className="mt-2 font-heading text-3xl font-black text-[#0A192F] sm:text-4xl">
-            Connect with Our Office
-          </h2>
-          <p className="mt-2 text-sm text-slate-600">
-            RYM Grenergy Solution Pvt. Ltd. operates across corporate and technical incubation offices.
-          </p>
-        </div>
-
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {/* Corporate Office */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
-            <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#2563E8]">
-              Corporate Headquarters
-            </p>
-            <h3 className="mt-2 font-heading text-lg font-bold text-[#0A192F]">
-              RYM Grenergy Solution Pvt. Ltd.
-            </h3>
-            <p className="mt-2 text-xs leading-5 text-slate-600">
-              Cyber City & Golf Course Extension corridor, Gurugram, Delhi NCR, Haryana 122002, India
-            </p>
-
-            <div className="mt-6 pt-4 border-t border-slate-100 space-y-2 text-xs">
-              <p>
-                <strong className="text-slate-700">General:</strong>{" "}
-                <a href="mailto:contact@rymgrenergy.com" className="text-[#2563E8] hover:underline">
-                  contact@rymgrenergy.com
-                </a>
-              </p>
-              <p>
-                <strong className="text-slate-700">Sales:</strong>{" "}
-                <a href="mailto:sales@rymgrenergy.com" className="text-[#2563E8] hover:underline">
-                  sales@rymgrenergy.com
-                </a>
-              </p>
-              <p>
-                <strong className="text-slate-700">Phone:</strong>{" "}
-                <a href="tel:+918200055645" className="font-mono text-[#0A192F] hover:text-[#2563E8]">
-                  +91 820 005 5645
-                </a>
-                <span className="mx-1 text-slate-300">/</span>
-                <a href="tel:+919928927887" className="font-mono text-[#0A192F] hover:text-[#2563E8]">
-                  +91 99289 27887
-                </a>
-              </p>
-            </div>
-
-            <a
-              href="https://maps.google.com/?q=Gurugram+Cyber+City+Haryana"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-1 font-mono text-xs font-bold text-[#2563E8] hover:underline"
-            >
-              Get Directions →
-            </a>
-          </div>
-
-          {/* Incubation Lab */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
-            <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#00CBA7]">
-              Incubation & Technology Lab
-            </p>
-            <h3 className="mt-2 font-heading text-lg font-bold text-[#0A192F]">
-              TIDES Business Incubator
-            </h3>
-            <p className="mt-2 text-xs leading-5 text-slate-600">
-              Indian Institute of Technology Roorkee (IIT Roorkee), Roorkee, Uttarakhand 247667, India
-            </p>
-
-            <div className="mt-6 pt-4 border-t border-slate-100 space-y-2 text-xs">
-              <p>
-                <strong className="text-slate-700">Focus:</strong> Computer vision research & physical AI testing
-              </p>
-              <p>
-                <strong className="text-slate-700">Ecosystem:</strong> DPIIT Recognized · Startup India
-              </p>
-            </div>
-
-            <a
-              href="https://maps.google.com/?q=IIT+Roorkee+TIDES"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-1 font-mono text-xs font-bold text-[#00CBA7] hover:underline"
-            >
-              IIT Roorkee Map →
-            </a>
-          </div>
-
-          {/* Careers Card */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
-            <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-400">
-              Careers & Opportunities
-            </p>
-            <h3 className="mt-2 font-heading text-lg font-bold text-[#0A192F]">
-              Join the Team
-            </h3>
-            <p className="mt-2 text-xs leading-5 text-slate-600">
-              We are hiring engineers in computer vision, machine learning, systems architecture, and business operations.
-            </p>
-
-            <div className="mt-6 pt-4 border-t border-slate-100 space-y-2 text-xs">
-              <p>
-                <strong className="text-slate-700">Careers Email:</strong>{" "}
-                <a href="mailto:careers@rymgrenergy.com" className="text-[#2563E8] hover:underline">
-                  careers@rymgrenergy.com
-                </a>
-              </p>
-              <p>
-                <strong className="text-slate-700">Locations:</strong> Gurugram / IIT Roorkee
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => handleSelectPathway("Careers")}
-              className="mt-6 inline-flex items-center gap-1 font-mono text-xs font-bold text-[#2563E8] hover:underline"
-            >
-              Career Enquiries →
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* 05. Closing CTA */}
-      <section className="bg-[#2563E8] px-5 py-16 text-white sm:px-8 lg:py-20">
-        <div className="mx-auto flex max-w-7xl flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <h2 className="heading-on-dark font-heading text-3xl font-black sm:text-4xl text-white">
-              Let&apos;s Build Connected, Intelligent Operations.
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-blue-100">
-              Discover how RYM Grenergy and DivyaDrishti AI 360 can support your industrial and enterprise requirements.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={() => handleSelectPathway("Request a Demo")}
-              className="rounded-full bg-[#0A192F] px-7 py-3.5 text-xs font-extrabold text-white transition hover:bg-black"
-            >
-              Book a Demo
-            </button>
-            <button
-              type="button"
-              onClick={() => handleSelectPathway("Technical Consultation")}
-              className="rounded-full bg-white px-7 py-3.5 text-xs font-extrabold text-[#0A192F] transition hover:bg-slate-100"
-            >
-              Request a Technical Consultation →
-            </button>
-          </div>
-        </div>
-      </section>
+      </main>
 
       <Footer />
-    </main>
+    </>
   );
 }
 
 function Field({ label, children }) {
   return (
-    <label className="block text-xs font-bold text-slate-700">
+    <label className="block min-w-0 text-sm font-semibold text-slate-700">
       <span className="mb-2 block">{label}</span>
       {children}
     </label>
+  );
+}
+
+function SelectField({ label, options, placeholder, ...props }) {
+  return (
+    <Field label={label}>
+      <span className="relative block">
+        <select {...props} className="input appearance-none bg-white pr-8">
+          {placeholder && <option value="">{placeholder}</option>}
+          {options.map((option) => (
+            <option key={option} value={option}>{option}</option>
+          ))}
+        </select>
+        <span aria-hidden="true" className="pointer-events-none absolute top-1/2 right-4 h-2 w-2 -translate-y-2/3 rotate-45 border-r-2 border-b-2 border-slate-500" />
+      </span>
+    </Field>
   );
 }

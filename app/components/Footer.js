@@ -1,5 +1,6 @@
 import Link from "next/link";
 import BrandLogo from "./BrandLogo";
+import { officeAddress, officeMapUrl } from "../data/office";
 
 const solutionLinks = [
   { label: "Computer Vision & Video Analytics", href: "/solutions/computer-vision" },
@@ -20,7 +21,6 @@ const companyLinks = [
   { label: "About RYM Grenergy", href: "/company" },
   { label: "Leadership Team", href: "/company#leadership" },
   { label: "Life at RYM", href: "/life-at-rym" },
-  { label: "Current Employees", href: "/employees" },
   { label: "Milestones & Awards", href: "/company#milestones" },
   { label: "Insights & Newsroom", href: "/insights" },
   { label: "Contact & Consultation", href: "/contact" },
@@ -109,9 +109,15 @@ export default function Footer() {
                   <p className="font-heading text-sm font-bold text-white">
                     RYM Grenergy Solution Pvt. Ltd.
                   </p>
-                  <p className="mt-0.5 text-slate-300">
-                    Gurugram / NCR, Haryana, India
-                  </p>
+                  <address className="mt-0.5 text-sm leading-6 text-slate-300 not-italic">{officeAddress}</address>
+                  <a
+                    href={officeMapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-flex text-sm font-semibold text-[#89E9D7] underline-offset-4 hover:underline"
+                  >
+                    Get directions
+                  </a>
                 </div>
 
                 <div className="space-y-1 border-t border-white/10 pt-3 font-mono text-[11px] text-slate-200">
@@ -121,15 +127,6 @@ export default function Footer() {
                   <a href="tel:+919928927887" className="block transition hover:text-[#00CBA7]">
                     +91 99289 27887
                   </a>
-                </div>
-
-                <div className="border-t border-white/10 pt-3">
-                  <span className="block font-mono text-[9px] font-bold uppercase tracking-wider text-slate-400">
-                    Incubation Node
-                  </span>
-                  <p className="mt-1 text-slate-300">
-                    TIDES Business Incubator, IIT Roorkee, Uttarakhand, India
-                  </p>
                 </div>
 
                 <div className="pt-2">

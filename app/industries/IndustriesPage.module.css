@@ -1,94 +1,37 @@
-.heroCopy { container-type: inline-size; }
-.heroCopy h1 {
-  font-size: clamp(2.2rem, 4.1vw, 4.85rem);
-  font-size: clamp(2.2rem, 10.6cqi, 4.85rem);
-  font-weight: 800;
-  letter-spacing: -.055em;
-  line-height: 1.02;
-  overflow-wrap: anywhere;
-}
-.heroCopy h1 span { display: block; color: var(--mint); }
-.heroLead { margin-top: 1.25rem; max-width: 42ch; color: #c2d2e0; line-height: 1.7; font-size: clamp(1rem, 1.6vw, 1.125rem); }
-
-.explorer {
+.hero {
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
-  border: 1px solid #c5d4df;
-  border-radius: 1rem;
-  background: white;
-  box-shadow: 0 1rem 2.5rem #10233712;
+  color: white;
+  background: #0a192f;
 }
-.sectorList {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 1px;
-  background: #385365;
-  border-bottom: 1px solid #385365;
+
+.heroImage {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 63% 54%;
 }
-.sectorList button {
-  min-height: 3.5rem;
-  padding: .6rem;
-  background: #152d43;
-  color: #edf5fc;
-  font-weight: 750;
-  font-size: .875rem;
-  line-height: 1.3;
-  cursor: pointer;
-  transition: background-color .2s, color .2s;
-}
-.sectorList button:hover { background: #25455c; }
-.sectorList button[aria-pressed="true"] { background: var(--mint); color: var(--deep); }
-.sectorList button:focus-visible { outline-offset: -4px; }
-.profile { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
-.profileImage { position: relative; min-height: 26rem; background: #142b42; }
-.profileImage img { object-fit: cover; }
-.profileImage::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, #071322d9); pointer-events: none; }
-.profileImage figcaption {
+
+.heroShade {
   position: absolute;
-  z-index: 1;
-  inset: auto 1rem 1rem;
-  color: #f3fbff;
-  font-size: clamp(.9rem, 2vw, 1.25rem);
-  font-weight: 750;
-  line-height: 1.35;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #08172df5 5%, #08172de8 27%, #08172da6 58%, #08172d18 100%);
 }
-.profileCopy { padding: clamp(1.25rem, 3.6vw, 3rem); }
-.profileCopy h3 { font-size: clamp(1.8rem, 3vw, 2.55rem); }
-.profileCopy h4 { margin-top: 1.15rem; font-size: 1.03rem; font-weight: 750; }
-.summary, .deploymentNote { color: var(--muted); line-height: 1.6; }
-.summary { margin-top: .7rem; }
-.challenges { list-style: disc; margin: .55rem 0 1.1rem; padding-left: 1.2rem; line-height: 1.6; }
-.challenges li::marker { color: #167961; }
-.deploymentNote { padding: .75rem .9rem; border-radius: .4rem; background: #eaf3f2; font-size: .875rem; }
-.deploymentNote strong { display: block; color: #103e38; }
-.moduleList { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .65rem; }
-.moduleList a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.5rem;
-  padding: .45rem .75rem;
-  border: 1px solid #b4ccc8;
-  border-radius: .45rem;
-  color: #12564b;
-  font-size: .875rem;
-  font-weight: 750;
-  transition: background-color .2s, border-color .2s;
-}
-.moduleList a:hover { background: #edf8f5; border-color: #6ea89d; }
-.moduleList .featuredLink { color: #f4fdff; background: #153d43; border-color: #153d43; }
-.moduleList .featuredLink:hover { background: #22545a; border-color: #22545a; }
 
-.delivery { background: #e9f1f4; padding-block: clamp(3.5rem, 8vw, 7rem); }
-.deliveryActions { margin-top: 1.8rem; }
+@media (max-width: 767px) {
+  .heroShade {
+    background: linear-gradient(90deg, #08172df2, #08172dc4 74%, #08172d94);
+  }
+}
 
-@media (max-width: 1000px) {
-  .sectorList { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .sectorList button:last-child { grid-column: span 2; }
+@media (prefers-reduced-motion: no-preference) {
+  .heroImage {
+    animation: settle 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 }
-@media (max-width: 800px) {
-  .profile { grid-template-columns: minmax(0, 1fr); }
-  .profileImage { min-height: 0; aspect-ratio: 16 / 9; }
-}
-@media (max-width: 520px) {
-  .sectorList { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sectorList button { min-height: 2.8rem; }
+
+@keyframes settle {
+  from { scale: 1.05; }
+  to { scale: 1; }
 }
