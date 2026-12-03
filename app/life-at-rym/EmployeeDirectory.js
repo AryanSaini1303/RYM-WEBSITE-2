@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import ScrollReveal from "../components/ScrollReveal";
 import { currentEmployees, employeeDepartments } from "../data/team";
 
 function matchesDepartment(employee, department) {
@@ -44,11 +45,11 @@ export default function EmployeeDirectory() {
     >
       <div className="mx-auto max-w-[76rem]">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div>
+          <ScrollReveal>
             <h2 id="team-heading" className="font-heading text-4xl leading-tight font-bold sm:text-5xl">
               Current Employees
             </h2>
-          </div>
+          </ScrollReveal>
 
           <div className="w-full sm:w-72">
             <label htmlFor="employee-search" className="sr-only">
@@ -101,9 +102,9 @@ export default function EmployeeDirectory() {
                   {employees.map((employee) => (
                     <li
                       key={employee.id}
-                      className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white"
+                      className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white"
                     >
-                      <div className="relative aspect-[4/5] overflow-hidden bg-slate-100">
+                      <div className="relative aspect-[4/5] shrink-0 overflow-hidden bg-slate-100">
                         {employee.image ? (
                           <Image
                             src={employee.image}
@@ -119,7 +120,7 @@ export default function EmployeeDirectory() {
                         )}
                       </div>
 
-                      <div className="border-t border-slate-100 p-3 sm:p-4">
+                      <div className="flex flex-1 flex-col border-t border-slate-100 p-3 sm:p-4">
                         <h4 className="font-heading text-lg leading-snug font-semibold sm:text-xl">
                           {employee.name ?? employee.role}
                         </h4>
@@ -131,6 +132,17 @@ export default function EmployeeDirectory() {
                         )}
                         {employee.location && (
                           <p className="mt-3 text-sm text-slate-600">{employee.location}</p>
+                        )}
+                        {employee.linkedinUrl && (
+                          <a
+                            href={employee.linkedinUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${employee.name}, ${employee.role} on LinkedIn (opens in a new tab)`}
+                            className="mt-auto inline-flex min-h-11 self-start items-center rounded-sm pt-2 text-sm font-semibold text-[#1D4ED8] underline underline-offset-4 hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
+                          >
+                            LinkedIn
+                          </a>
                         )}
                       </div>
                     </li>

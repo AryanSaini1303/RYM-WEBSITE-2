@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ScrollReveal from "../components/ScrollReveal";
 
 const photos = [
   {
@@ -53,13 +54,15 @@ export default function LifeAtRymGallery() {
       className="scroll-mt-24 bg-white px-5 py-14 sm:px-8 sm:py-20"
     >
       <div className="mx-auto max-w-[76rem]">
-        <h2 id="life-gallery-heading" className="font-heading text-4xl leading-tight font-bold sm:text-5xl">
-          Life at RYM in photos
-        </h2>
+        <ScrollReveal>
+          <h2 id="life-gallery-heading" className="font-heading text-4xl leading-tight font-bold sm:text-5xl">
+            Life at RYM in photos
+          </h2>
+        </ScrollReveal>
 
         <ul className="mt-8 grid gap-6 sm:grid-cols-3">
-          {photos.map(({ file, width, height, caption, alt }) => (
-            <li key={file}>
+          {photos.map(({ file, width, height, caption, alt }, index) => (
+            <ScrollReveal as="li" key={file} delay={(index % 3) * 0.06}>
               <figure>
                 <Image
                   src={`/life-at-rym/${file}`}
@@ -73,7 +76,7 @@ export default function LifeAtRymGallery() {
                   {caption}
                 </figcaption>
               </figure>
-            </li>
+            </ScrollReveal>
           ))}
         </ul>
       </div>

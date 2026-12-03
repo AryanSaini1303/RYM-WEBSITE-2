@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import ScrollReveal from "../components/ScrollReveal";
 import EmployeeDirectory from "./EmployeeDirectory";
 import LifeAtRymGallery from "./LifeAtRymGallery";
 import { officeAddress, officeMapUrl } from "../data/office";
@@ -88,21 +89,21 @@ export default function LifeAtRymPage() {
           aria-labelledby="culture-heading"
           className="mx-auto grid max-w-7xl scroll-mt-24 gap-8 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[0.66fr_1.34fr] lg:gap-14"
         >
-          <div>
+          <ScrollReveal>
             <h2 id="culture-heading" className="font-heading text-4xl leading-tight font-bold sm:text-5xl">
               How we work
             </h2>
             <p className="mt-4 max-w-lg text-base leading-7 text-slate-600">
               Our teams stay close to the sites our software serves, pairing fast engineering cycles with practical industrial reliability.
             </p>
-          </div>
+          </ScrollReveal>
 
           <ul className="grid gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 sm:grid-cols-2">
-            {lifePillars.map(({ title, copy }) => (
-              <li key={title} className="bg-white p-5 sm:p-6">
+            {lifePillars.map(({ title, copy }, index) => (
+              <ScrollReveal as="li" key={title} delay={(index % 2) * 0.06} className="bg-white p-5 sm:p-6">
                 <h3 className="font-heading text-xl leading-snug font-semibold">{title}</h3>
                 <p className="mt-2 text-base leading-7 text-slate-600">{copy}</p>
-              </li>
+              </ScrollReveal>
             ))}
           </ul>
         </section>
@@ -113,16 +114,16 @@ export default function LifeAtRymPage() {
           className="scroll-mt-24 border-y border-slate-200 bg-navy px-5 py-14 text-white sm:px-8 sm:py-20"
         >
           <div className="mx-auto grid max-w-[76rem] items-center gap-8 lg:grid-cols-2 lg:gap-14">
-            <div>
+            <ScrollReveal>
               <h2 id="workspaces-heading" className="heading-on-dark font-heading text-4xl leading-tight font-bold sm:text-5xl">
                 Where we work
               </h2>
               <p className="mt-4 max-w-xl text-base leading-7 text-slate-300">
                 Our Gurugram headquarters is home to product engineering, enterprise delivery, and commercial leadership.
               </p>
-            </div>
+            </ScrollReveal>
 
-            <div className="rounded-2xl border border-white/15 bg-[#10233E] p-5 sm:p-7">
+            <ScrollReveal delay={0.08} className="rounded-2xl border border-white/15 bg-[#10233E] p-5 sm:p-7">
               <h3 className="heading-on-dark font-heading text-2xl leading-tight font-semibold">Office address</h3>
               <address className="mt-2 text-base leading-7 text-slate-200 not-italic">{officeAddress}</address>
               <a
@@ -133,7 +134,7 @@ export default function LifeAtRymPage() {
               >
                 Get directions
               </a>
-            </div>
+            </ScrollReveal>
           </div>
         </section>
 
@@ -141,15 +142,17 @@ export default function LifeAtRymPage() {
 
         <section id="growth" aria-labelledby="growth-heading" className="scroll-mt-24 border-y border-slate-200 bg-[#F7F9FC] px-5 py-14 sm:px-8 sm:py-20">
           <div className="mx-auto max-w-[76rem]">
-            <h2 id="growth-heading" className="font-heading text-4xl leading-tight font-bold sm:text-5xl">
-              Growing at RYM
-            </h2>
+            <ScrollReveal>
+              <h2 id="growth-heading" className="font-heading text-4xl leading-tight font-bold sm:text-5xl">
+                Growing at RYM
+              </h2>
+            </ScrollReveal>
             <ul className="mt-6 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-              {employeeBenefits.map(({ title, copy }) => (
-                <li key={title} className="border-t border-slate-300 py-5">
+              {employeeBenefits.map(({ title, copy }, index) => (
+                <ScrollReveal as="li" key={title} delay={(index % 3) * 0.06} className="border-t border-slate-300 py-5">
                   <h3 className="font-heading text-xl leading-snug font-semibold">{title}</h3>
                   <p className="mt-2 text-base leading-7 text-slate-600">{copy}</p>
-                </li>
+                </ScrollReveal>
               ))}
             </ul>
           </div>
@@ -158,7 +161,7 @@ export default function LifeAtRymPage() {
         <EmployeeDirectory />
 
         <section id="careers" aria-labelledby="careers-heading" className="scroll-mt-24 px-5 pb-14 sm:px-8 sm:pb-20">
-          <div className="mx-auto grid max-w-[76rem] gap-6 rounded-2xl bg-navy px-5 py-8 text-white sm:px-9 sm:py-10 lg:grid-cols-[1fr_auto] lg:items-center">
+          <ScrollReveal className="mx-auto grid max-w-[76rem] gap-6 rounded-2xl bg-navy px-5 py-8 text-white sm:px-9 sm:py-10 lg:grid-cols-[1fr_auto] lg:items-center">
             <div>
               <h2 id="careers-heading" className="heading-on-dark font-heading text-3xl leading-tight font-bold sm:text-4xl">
                 Careers at RYM Grenergy
@@ -181,7 +184,7 @@ export default function LifeAtRymPage() {
                 Contact us
               </Link>
             </div>
-          </div>
+          </ScrollReveal>
         </section>
       </main>
 

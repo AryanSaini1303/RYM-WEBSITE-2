@@ -222,6 +222,37 @@ function useActiveSection(ids) {
   return active;
 }
 
+function SystemGroup({ title, systems, business = false }) {
+  const labelColor = business ? "text-emerald-800" : "text-blue-700";
+  const tagColor = business
+    ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+    : "border-blue-200 bg-blue-50 text-blue-700";
+
+  return (
+    <div className="min-w-0">
+      <h3 className={`mb-3 font-mono text-xs font-bold uppercase tracking-wider ${labelColor}`}>
+        {title}
+      </h3>
+      <ul className="grid gap-3">
+        {systems.map(({ name, desc, tag }) => (
+          <li
+            key={name}
+            className="flex min-h-24 flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-2xl border border-slate-200 bg-[#F7F9FC] p-4"
+          >
+            <div className="min-w-0 flex-[1_1_10rem]">
+              <h4 className="font-heading text-base font-bold">{name}</h4>
+              <p className="mt-1 text-sm leading-5 text-slate-600">{desc}</p>
+            </div>
+            <span className={`rounded-full border px-2.5 py-1 font-mono text-xs font-semibold ${tagColor}`}>
+              {tag}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function PlatformPage() {
   const [activeLayer, setActiveLayer, layerTrack] = useScrollSteps(layers.length);
   const reduceMotion = useReducedMotion();
@@ -526,101 +557,55 @@ export default function PlatformPage() {
       </section>
 
       {/* 4. Connected Systems Topology */}
-      <section id="systems" className="scroll-mt-32 border-y border-slate-200 bg-white">
+      <section id="systems" aria-labelledby="systems-heading" className="scroll-mt-36 border-y border-slate-200 bg-white">
         <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
-          <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
-            <div>
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#2563E8]">
-                Connected systems
-              </p>
-              <h2 className="mt-3 font-heading text-4xl font-black leading-tight sm:text-5xl">
-                Works with what you already have.
-              </h2>
-            </div>
-            <p className="max-w-xl text-sm leading-7 text-slate-600 lg:justify-self-end lg:text-base">
+          <div>
+            <p className="font-mono text-xs font-bold uppercase tracking-wider text-blue-700">
+              Connected systems
+            </p>
+            <h2 id="systems-heading" className="mt-3 font-heading text-4xl font-black leading-tight sm:text-5xl">
+              Works with what you already have.
+            </h2>
+            <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600">
               Connect site equipment and business software through approved interfaces.
             </p>
           </div>
 
-          <div className="mt-12 grid items-center gap-6 lg:grid-cols-[1fr_auto_1fr] lg:gap-8">
-            {/* On Site */}
-            <div className="space-y-3">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#2563E8]">
-                On site
-              </p>
-              {siteSystems.map((item) => (
-                <div
-                  key={item.name}
-                  className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-[#F7F9FC] p-4 transition hover:border-blue-300 hover:bg-white hover:shadow-md"
-                >
-                  <div>
-                    <h3 className="font-heading text-base font-black text-[#0A192F]">
-                      {item.name}
-                    </h3>
-                    <p className="mt-0.5 text-xs text-slate-600">{item.desc}</p>
-                  </div>
-                  <span className="shrink-0 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 font-mono text-[9px] font-bold text-[#2563E8]">
-                    {item.tag}
-                  </span>
-                </div>
-              ))}
-            </div>
+          <div className="mt-10 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(12rem,0.62fr)_minmax(0,1fr)]">
+            <SystemGroup title="On site" systems={siteSystems} />
 
             {/* Center Core Node */}
-            <div className="relative mx-auto flex w-full max-w-xs flex-col items-center justify-center overflow-hidden rounded-3xl border border-slate-800 bg-[#071224] p-8 text-center text-white shadow-xl lg:w-64">
+            <div className="relative flex min-w-0 flex-col items-center justify-center overflow-hidden rounded-3xl border border-slate-800 bg-[#071224] px-5 py-8 text-center text-white shadow-lg lg:self-center">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(0,203,167,0.22),transparent_65%)]"
               />
               <div className="relative grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-[#2563E8] to-[#00CBA7] shadow-lg shadow-blue-500/25">
-                <svg className="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg aria-hidden="true" className="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                 </svg>
               </div>
-              <p className="relative mt-4 font-heading text-xl font-black text-white">
+              <h3 className="relative mt-4 font-heading text-xl font-bold text-white">
                 DivyaDrishti AI 360
-              </p>
-              <p className="relative mt-2 text-xs leading-5 text-slate-300">
+              </h3>
+              <p className="relative mt-2 text-sm leading-6 text-slate-300">
                 One view across site and business data.
               </p>
-              <span className="relative mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#00CBA7]/30 bg-[#00CBA7]/10 px-3 py-1 font-mono text-[9px] font-bold uppercase tracking-wider text-[#00CBA7]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#00CBA7]" />
-                Bidirectional Sync
+              <span className="relative mt-4 rounded-full border border-[#00CBA7]/30 bg-[#00CBA7]/10 px-3 py-1 font-mono text-xs font-semibold text-[#00CBA7]">
+                Bidirectional sync
               </span>
             </div>
 
-            {/* Business Systems */}
-            <div className="space-y-3">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#047857]">
-                Business systems
-              </p>
-              {businessSystems.map((item) => (
-                <div
-                  key={item.name}
-                  className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-[#F7F9FC] p-4 transition hover:border-emerald-300 hover:bg-white hover:shadow-md"
-                >
-                  <div>
-                    <h3 className="font-heading text-base font-black text-[#0A192F]">
-                      {item.name}
-                    </h3>
-                    <p className="mt-0.5 text-xs text-slate-600">{item.desc}</p>
-                  </div>
-                  <span className="shrink-0 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-mono text-[9px] font-bold text-[#047857]">
-                    {item.tag}
-                  </span>
-                </div>
-              ))}
-            </div>
+            <SystemGroup title="Business systems" systems={businessSystems} business />
           </div>
 
           <div className="mt-8 flex justify-center">
             <Link
               href="/solutions/platform-integration-services"
-              className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 text-xs font-extrabold text-[#0A192F] shadow-sm transition hover:border-[#2563E8] hover:text-[#2563E8]"
+              className="inline-flex min-h-11 items-center rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-[#0A192F] shadow-sm transition hover:border-[#2563E8] hover:text-[#2563E8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563E8]"
             >
-              <span>Explore integration services</span>
-              <span>→</span>
+              Explore integration services
             </Link>
           </div>
         </div>
