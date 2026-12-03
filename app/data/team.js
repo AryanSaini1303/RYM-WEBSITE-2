@@ -155,8 +155,8 @@ export const currentEmployees = [
     name: "Niteesh",
     role: "Customer Support",
     department: "People & Operations",
-    image: "/employees/nITESH.webp",
-    imageClassName: "object-top origin-[55%_13%] scale-[1.15]",
+    image: "/employees/niteesh-portrait.webp",
+    imageClassName: "object-center",
     focus: "Responds to customer questions and follows up on support requests.",
   },
   {
