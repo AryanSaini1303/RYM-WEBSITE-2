@@ -74,10 +74,10 @@ export default function ContactPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...fields, consent: fields.consent === "on" }),
       });
-      const result = await response.json();
+      const result = await response.json().catch(() => null);
 
-      if (!response.ok) {
-        setSubmitError(result.error || "Unable to submit your enquiry. Please try again.");
+      if (!response.ok || !result?.ok || typeof result.referenceId !== "string" || !result.referenceId) {
+        setSubmitError(result?.error || "Unable to submit your enquiry. Please try again.");
         return;
       }
 

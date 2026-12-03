@@ -12,9 +12,17 @@ import {
 } from "../../lib/mailer";
 
 export async function POST(request) {
+  let body;
   try {
-    const body = await request.json();
+    body = await request.json();
+  } catch {
+    return NextResponse.json(
+      { error: "Please submit the enquiry as valid JSON." },
+      { status: 400 }
+    );
+  }
 
+  try {
     const fullName = String(body?.fullName || "").trim();
     const email = String(body?.email || "").trim();
     const phone = String(body?.phone || "").trim();
@@ -65,34 +73,57 @@ export async function POST(request) {
       replies: [],
     };
 
-    await addEnquiry(enquiryRecord);
+    let saved = false;
+    try {
+      await addEnquiry(enquiryRecord);
+      saved = true;
+    } catch (error) {
+      console.error("Contact enquiry storage failed:", error.code ?? error.name);
+    }
 
-    let emailStatus = "stored_only";
+    let teamNotified = false;
+    let confirmationSent = false;
+    const mailerConfigured = isMailerConfigured();
 
-    if (isMailerConfigured()) {
-      const receiver = getReceiverAddress();
-
+    if (mailerConfigured) {
       try {
-        if (receiver) {
-          const teamMail = buildTeamNotificationEmail(enquiryRecord);
-          await sendEmail({
-            to: receiver,
-            replyTo: email,
-            ...teamMail,
-          });
-        }
+        await sendEmail({
+          to: getReceiverAddress(),
+          replyTo: email,
+          ...buildTeamNotificationEmail(enquiryRecord),
+        });
+        teamNotified = true;
+      } catch {
+        console.error("Contact team notification failed:", referenceId);
+      }
+    }
 
-        const autoReply = buildAutoConfirmationEmail(enquiryRecord);
+    if (!saved && !teamNotified) {
+      return NextResponse.json(
+        {
+          error: "We couldn't receive your enquiry right now. Please try again or email contact@rym-grenergy.com.",
+        },
+        { status: 503 }
+      );
+    }
+
+    if (mailerConfigured) {
+      try {
         await sendEmail({
           to: email,
-          ...autoReply,
+          ...buildAutoConfirmationEmail(enquiryRecord),
         });
-
-        emailStatus = "sent";
-      } catch (mailErr) {
-        console.error("Resend send error:", mailErr);
-        emailStatus = "mail_failed_but_saved";
+        confirmationSent = true;
+      } catch {
+        console.error("Contact confirmation email failed:", referenceId);
       }
+    }
+
+    let emailStatus = "stored_only";
+    if (teamNotified) {
+      emailStatus = confirmationSent ? "sent" : "team_notified";
+    } else if (mailerConfigured) {
+      emailStatus = "mail_failed_but_saved";
     }
 
     return NextResponse.json({

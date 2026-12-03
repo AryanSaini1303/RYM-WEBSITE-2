@@ -11,15 +11,17 @@ export const metadata = {
 
 export default function ThankYouPage({ searchParams }) {
   return (
-    <main className="min-h-screen bg-[#F8FAFC] text-[#0A192F]">
+    <>
       <Navbar />
 
-      <Suspense fallback={<ThankYouFallback />}>
-        <ThankYouContent searchParams={searchParams} />
-      </Suspense>
+      <main className="flex-1 scroll-mt-18 bg-canvas-warm text-navy">
+        <Suspense fallback={<ThankYouFallback />}>
+          <ThankYouContent searchParams={searchParams} />
+        </Suspense>
+      </main>
 
       <Footer />
-    </main>
+    </>
   );
 }
 
@@ -30,56 +32,50 @@ async function ThankYouContent({ searchParams }) {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-[#071224] py-16 text-white sm:py-20">
+      <section className="relative isolate overflow-hidden bg-navy-dark pt-10 pb-16 text-white sm:pt-14 sm:pb-20">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgba(37,99,232,0.28),transparent_45%),radial-gradient(circle_at_75%_75%,rgba(0,203,167,0.16),transparent_45%)]"
         />
-        <div className="relative mx-auto max-w-4xl px-5 text-center sm:px-8">
-          <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl border border-[#00CBA7]/40 bg-[#00CBA7]/15 text-2xl font-black text-[#00CBA7] shadow-lg shadow-[#00CBA7]/20">
+        <div className="relative mx-auto max-w-3xl px-5 text-center sm:px-8">
+          <div aria-hidden="true" className="mx-auto grid size-14 place-items-center rounded-2xl border border-cyan-teal/40 bg-cyan-teal/15 text-2xl font-bold text-cyan-teal">
             ✓
           </div>
-          <p className="mt-5 font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-[#00CBA7]">
+          <p className="mt-4 text-sm font-bold uppercase tracking-widest text-cyan-teal">
             Enquiry received
           </p>
-          <h1 className="heading-on-dark mt-3 font-heading text-3xl font-black text-white sm:text-5xl">
+          <h1 className="heading-on-dark mt-3 text-3xl leading-tight font-bold text-balance sm:text-5xl">
             Thank you for contacting RYM Grenergy.
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-slate-300">
-            We’ve received your enquiry ({enquiryType}). Keep your reference ID for any follow-up.
+          <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-balance wrap-anywhere text-slate-200">
+            We’ve received your enquiry ({enquiryType}). Keep your reference ID handy if you need to follow up.
           </p>
         </div>
       </section>
 
-      <section className="mx-auto -mt-8 max-w-4xl px-5 pb-24 sm:px-8">
-        <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-xl sm:p-10">
-          <div className="flex flex-col items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:flex-row">
-            <div>
-              <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                Reference ID
-              </p>
-              <p className="mt-1 font-mono text-2xl font-black text-[#0A192F]">
-                {refId}
-              </p>
-            </div>
-          </div>
+      <div className="relative z-10 mx-auto -mt-8 max-w-2xl px-5 pb-12 sm:px-8 sm:pb-16">
+        <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-lg sm:p-8">
+          <dl className="rounded-2xl border border-slate-200 bg-canvas-warm p-5 text-center">
+            <dt className="text-sm font-semibold text-slate-600">Reference ID</dt>
+            <dd className="mt-1 font-mono text-2xl font-bold wrap-anywhere">{refId}</dd>
+          </dl>
 
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
+          <div className="mt-5 flex flex-col flex-wrap justify-center gap-3 sm:mt-6 sm:flex-row">
             <Link
               href="/"
-              className="rounded-full bg-[#0A192F] px-7 py-3.5 text-xs font-extrabold text-white transition hover:bg-[#2563E8]"
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-navy px-5 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-primary-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-blue"
             >
-              Return Home →
+              Return home
             </Link>
             <Link
               href="/platform/divyadrishti-ai-360"
-              className="rounded-full border border-slate-300 bg-white px-7 py-3.5 text-xs font-extrabold text-[#0A192F] transition hover:border-[#2563E8] hover:text-[#2563E8]"
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-slate-300 px-5 py-3 text-center text-sm font-bold text-navy transition-colors hover:border-primary-blue hover:text-primary-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-blue"
             >
               Explore DivyaDrishti AI 360
             </Link>
           </div>
         </div>
-      </section>
+      </div>
     </>
   );
 }
