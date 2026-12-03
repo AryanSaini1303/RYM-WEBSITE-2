@@ -152,7 +152,7 @@ export default function YardWiseDemo() {
     chapters={chapters}
     formatClock={clock}
     theme="vision"
-    poster="/solutions/yardwise-dashboard.jpg"
+    poster="/solutions/yardwise-dashboard.webp"
     posterAlt="YardWise overview of yard locations and assets"
     label="Illustrative YardWise simulation using synthetic container, yard and inventory data"
   />;

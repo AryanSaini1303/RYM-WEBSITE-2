@@ -17,7 +17,7 @@ import {
   timing,
   weighbridgeCaptionAt,
 } from "./weighbridgeStory";
-import hematitePhoto from "../../../public/solutions/hematite-usgs.jpg";
+import hematitePhoto from "../../../public/solutions/hematite-usgs.webp";
 import css from "./WeighbridgeDemo.module.css";
 
 const loadScene = () => import("./createWeighbridge").then(({ createWeighbridge }) => createWeighbridge);
@@ -173,7 +173,7 @@ export default function WeighbridgeDemo() {
     chapters={chapters}
     formatClock={clock}
     theme="vision"
-    poster="/solutions/weighbridge-ai-hero.jpg"
+    poster="/solutions/weighbridge-ai-hero.webp"
     posterAlt="A haul truck on an industrial weighbridge"
     label="Illustrative weighbridge simulation using synthetic readings and records"
   />;

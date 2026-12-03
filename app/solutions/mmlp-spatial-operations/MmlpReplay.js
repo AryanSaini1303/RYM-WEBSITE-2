@@ -183,7 +183,7 @@ export default function MmlpReplay() {
     chapters={chapters}
     formatClock={clock}
     theme="vision"
-    poster="/solutions/mmlp-spatial-operations.png"
+    poster="/solutions/mmlp-spatial-operations.webp"
     posterAlt="Overview of a multimodal logistics park"
     label="Illustrative logistics-park replay using synthetic movement, weighment and transfer records"
   />;

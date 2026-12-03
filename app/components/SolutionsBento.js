@@ -114,7 +114,7 @@ const bentoFeatures = [
     className: "md:col-span-2",
     background: (
       <CardMedia
-        src="/solutions/computer-vision.png"
+        src="/solutions/computer-vision.webp"
         alt="Computer Vision & Video Analytics"
         dark
         wide
@@ -132,7 +132,7 @@ const bentoFeatures = [
     Icon: ScaleIcon,
     className: "md:col-span-1",
     background: (
-      <CardMedia src="/solutions/weighbridge-ai-hero.jpg" alt="Weighbridge AI" />
+      <CardMedia src="/solutions/weighbridge-ai-hero.webp" alt="Weighbridge AI" />
     ),
   },
   {
@@ -146,7 +146,7 @@ const bentoFeatures = [
     Icon: TrainIcon,
     className: "md:col-span-1",
     background: (
-      <CardMedia src="/solutions/rail-yard-hero.jpg" alt="Rail Yard Management" />
+      <CardMedia src="/solutions/rail-yard-hero.webp" alt="Rail Yard Management" />
     ),
   },
   {
@@ -161,7 +161,7 @@ const bentoFeatures = [
     className: "md:col-span-2",
     background: (
       <CardMedia
-        src="/solutions/yardwise-hero.jpg"
+        src="/solutions/yardwise-hero.webp"
         alt="YardWise Spatial Operations"
         wide
       />
@@ -180,7 +180,7 @@ const bentoFeatures = [
     className: "md:col-span-2",
     background: (
       <CardMedia
-        src="/solutions/intellexa-ai-hero.jpg"
+        src="/solutions/intellexa-ai-hero.webp"
         alt="Intellexa AI Document Intelligence"
         dark
         wide
@@ -199,7 +199,7 @@ const bentoFeatures = [
     className: "md:col-span-1",
     background: (
       <CardMedia
-        src="/solutions/intelligent-analyst.png"
+        src="/solutions/intelligent-analyst.webp"
         alt="Intelligent SLA / AI Business Analyst"
         objectPos="object-top"
       />
@@ -218,7 +218,7 @@ const bentoFeatures = [
     className: "md:col-span-2",
     background: (
       <CardMedia
-        src="/solutions/mmlp-spatial-operations.png"
+        src="/solutions/mmlp-spatial-operations.webp"
         alt="MMLP & Spatial Operations 3D Digital Twin"
         dark
         wide
@@ -237,7 +237,7 @@ const bentoFeatures = [
     className: "md:col-span-1",
     background: (
       <CardMedia
-        src="/solutions/platform-integration-hero.jpg"
+        src="/solutions/platform-integration-hero.webp"
         alt="Platform & Integration Services edge server and SCADA hardware"
       />
     ),

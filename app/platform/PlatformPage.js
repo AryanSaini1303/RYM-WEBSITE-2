@@ -98,7 +98,7 @@ const solutions = [
     name: "Computer Vision & Video Analytics",
     slug: "computer-vision",
     category: "Industrial vision",
-    image: "/solutions/computer-vision.png",
+    image: "/solutions/computer-vision.webp",
     line: "Spot safety risks and site events from your cameras.",
   },
   {
@@ -106,7 +106,7 @@ const solutions = [
     name: "Weighbridge AI",
     slug: "weighbridge-ai",
     category: "Weighment validation",
-    image: "/solutions/weighbridge-ai-hero.jpg",
+    image: "/solutions/weighbridge-ai-hero.webp",
     line: "Check every weighment and flag mismatches.",
   },
   {
@@ -122,7 +122,7 @@ const solutions = [
     name: "YardWise",
     slug: "yardwise",
     category: "Yard & warehouse operations",
-    image: "/solutions/yardwise-hero.jpg",
+    image: "/solutions/yardwise-hero.webp",
     line: "See assets, containers and space in one view.",
   },
   {
@@ -130,7 +130,7 @@ const solutions = [
     name: "Intellexa AI",
     slug: "intellexa-ai",
     category: "Document intelligence",
-    image: "/solutions/intellexa-ai-hero.jpg",
+    image: "/solutions/intellexa-ai-hero.webp",
     line: "Find answers in manuals, contracts and records.",
   },
   {
@@ -138,7 +138,7 @@ const solutions = [
     name: "Intelligent SLA / AI Business Analyst",
     slug: "intelligent-analyst",
     category: "Operational analytics",
-    image: "/solutions/intelligent-analyst.png",
+    image: "/solutions/intelligent-analyst.webp",
     line: "Spot KPI and SLA gaps, and see why.",
     objectPos: "object-top",
   },
@@ -147,7 +147,7 @@ const solutions = [
     name: "MMLP & Spatial Operations",
     slug: "mmlp-spatial-operations",
     category: "Multimodal logistics",
-    image: "/solutions/mmlp-spatial-operations.png",
+    image: "/solutions/mmlp-spatial-operations.webp",
     line: "Run gates, stacks and equipment from one park view.",
   },
   {
@@ -155,7 +155,7 @@ const solutions = [
     name: "Platform & Integration Services",
     slug: "platform-integration-services",
     category: "System integration",
-    image: "/solutions/platform-integration-hero.jpg",
+    image: "/solutions/platform-integration-hero.webp",
     line: "Connect legacy SCADA, PLCs, and ERP pipelines.",
   },
 ];
@@ -173,7 +173,7 @@ const deployments = [
     title: "On-premises",
     badge: "Air-Gapped Ready",
     fit: "Strict data, security or offline rules.",
-    image: "/solutions/platform-integration-hero.jpg",
+    image: "/solutions/platform-integration-hero.webp",
     alt: "On-premise industrial edge integration cabinet",
     points: ["Data stays on your site", "Can run fully offline (air-gapped)", "Keeps working on its own"],
   },
@@ -341,7 +341,7 @@ export default function PlatformPage() {
             <div className="overflow-hidden rounded-3xl border border-white/15 bg-[#0A192F] shadow-2xl shadow-black/40">
               <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <Image
-                  src="/platform-hero-v2.jpg"
+                  src="/platform-hero-v2.webp"
                   alt="Industrial AI command center overlooking rail yards, weighbridge gates, and manufacturing"
                   fill
                   priority

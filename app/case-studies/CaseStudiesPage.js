@@ -22,7 +22,7 @@ const caseStudies = [
       { label: "Tamper Detection", value: "99.8%" },
       { label: "Audit Evidence", value: "100% Photographic" },
     ],
-    image: "/solutions/weighbridge-ai.png",
+    image: "/solutions/weighbridge-ai.webp",
     link: "/solutions/weighbridge-ai",
   },
   {
@@ -37,7 +37,7 @@ const caseStudies = [
       { label: "Demurrage Reduction", value: "40%" },
       { label: "System Sync", value: "Live FOIS API" },
     ],
-    image: "/solutions/rail-yard-management.png",
+    image: "/solutions/rail-yard-management.webp",
     link: "/solutions/rail-yard-management",
   },
   {
@@ -52,7 +52,7 @@ const caseStudies = [
       { label: "Slot Allocation", value: "Instantaneous" },
       { label: "Digital Twin", value: "3D Coordinate Map" },
     ],
-    image: "/solutions/yardwise.png",
+    image: "/solutions/yardwise.webp",
     link: "/solutions/yardwise",
   },
   {
@@ -67,7 +67,7 @@ const caseStudies = [
       { label: "Citation Precision", value: "Clause & Page Anchors" },
       { label: "Data Exposure", value: "0% (Air-gapped)" },
     ],
-    image: "/solutions/intellexa-ai.png",
+    image: "/solutions/intellexa-ai.webp",
     link: "/solutions/intellexa-ai",
   },
   {
@@ -82,7 +82,7 @@ const caseStudies = [
       { label: "Relay Control", value: "Direct PLC Hardware" },
       { label: "Camera Support", value: "Legacy RTSP/ONVIF" },
     ],
-    image: "/solutions/computer-vision.png",
+    image: "/solutions/computer-vision.webp",
     link: "/solutions/computer-vision",
   },
 ];

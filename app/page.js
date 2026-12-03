@@ -8,10 +8,10 @@ import IndustriesOrbit from "./components/IndustriesOrbit";
 import FeaturedWeighbridge from "./components/FeaturedWeighbridge";
 
 const proofPoints = [
-  ["/kpit.png", "KPIT Sparkle 2025", "Gold Winner"],
-  ["/dPIIT.png", "DPIIT", "Recognised Startup"],
-  ["/tIDES.png", "TIDES IIT Roorkee", "Incubated Venture"],
-  ["/IHUB.png", "i-Hub Ahmedabad", "Innovation Ecosystem"],
+  ["/kpit.webp", "KPIT Sparkle 2025", "Gold Winner"],
+  ["/dPIIT.webp", "DPIIT", "Recognised Startup"],
+  ["/tIDES.webp", "TIDES IIT Roorkee", "Incubated Venture"],
+  ["/IHUB.webp", "i-Hub Ahmedabad", "Innovation Ecosystem"],
 ];
 
 const certificationPoints = [

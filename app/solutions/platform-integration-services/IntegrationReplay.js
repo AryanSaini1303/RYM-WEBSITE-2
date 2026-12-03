@@ -45,7 +45,7 @@ export default function IntegrationReplay() {
       chapters={chapters}
       formatClock={clock}
       theme="vision"
-      poster="/solutions/platform-integration-services.png"
+      poster="/solutions/platform-integration-services.webp"
       posterAlt="An industrial control centre connecting operational and enterprise systems"
       label="Illustrative integration replay: camera, weighbridge, PLC, SCADA, edge appliance, AI pipeline and ERP inside an air-gapped site network, using synthetic events"
     />

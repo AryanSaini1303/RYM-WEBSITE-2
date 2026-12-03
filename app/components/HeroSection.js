@@ -195,7 +195,7 @@ export default function HeroSection() {
         >
           <div className="relative aspect-[4/3] w-full overflow-hidden">
             <Image
-              src="/hero-industrial-ai.jpg"
+              src="/hero-industrial-ai.webp"
               width={1400}
               height={900}
               priority

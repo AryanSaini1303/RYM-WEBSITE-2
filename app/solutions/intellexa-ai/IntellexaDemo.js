@@ -45,7 +45,7 @@ export default function IntellexaDemo() {
       chapters={chapters}
       formatClock={clock}
       theme="vision"
-      poster="/solutions/intellexa-ai-hero.jpg"
+      poster="/solutions/intellexa-ai-hero.webp"
       posterAlt="A document analyst working with digitised records"
       label="Illustrative Intellexa AI document workflow using synthetic documents"
     />

@@ -208,7 +208,7 @@ export default function PlatformIntegrationPage() {
               <figure className={styles.heroFigure}>
                 <div className={styles.heroPhoto}>
                   <Image
-                    src="/solutions/platform-integration-services.png"
+                    src="/solutions/platform-integration-services.webp"
                     alt="Illustrative industrial platform integration workspace"
                     fill
                     sizes="(max-width: 850px) 100vw, (max-width: 1264px) 57vw, 650px"

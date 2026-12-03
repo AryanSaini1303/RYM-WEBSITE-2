@@ -12,7 +12,7 @@ import RailYardDemo from "./RailYardDemo";
 import styles from "../../components/SolutionDetail.module.css";
 
 const workflowImages = "/solutions/rail-yard-workflow";
-const dashboardImage = "/solutions/rail-yard-dashboard.jpg";
+const dashboardImage = "/solutions/rail-yard-dashboard.webp";
 
 const workflowSteps = [
   {
@@ -379,7 +379,7 @@ export default function RailYardManagementPage() {
               <details name="rail-yard-architecture">
                 <summary>View the system diagram<span aria-hidden="true" /></summary>
                 <Image
-                  src="/solutions/rail-yard-architecture.jpg"
+                  src="/solutions/rail-yard-architecture.webp"
                   alt="System diagram showing field inputs, edge and cloud processing, the AI platform, and yard dashboards"
                   width={1200}
                   height={896}

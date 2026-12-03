@@ -211,7 +211,7 @@ export default function IntellexaAIPage() {
               <figure className={styles.heroFigure}>
                 <div className={styles.heroPhoto}>
                   <Image
-                    src="/solutions/intellexa-ai-hero.jpg"
+                    src="/solutions/intellexa-ai-hero.webp"
                     alt="Illustrative Intellexa AI document intelligence workspace"
                     fill
                     sizes="(max-width: 850px) 100vw, (max-width: 1264px) 57vw, 650px"

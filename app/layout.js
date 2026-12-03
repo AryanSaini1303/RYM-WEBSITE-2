@@ -1,10 +1,19 @@
 import "./globals.css";
 import InitialLoader from "./components/InitialLoader";
+import {
+  buildPageMetadata,
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  SITE_URL,
+} from "./lib/metadata";
 
 export const metadata = {
-  title: "RYM Grenergy — Industrial Intelligence & Physical AI | DivyaDrishti AI 360",
-  description:
-    "AI-first industrial intelligence and enterprise automation company. Modular intelligence connecting vision, IoT/SCADA, documents, logistics, and enterprise systems. Incubated at TIDES IIT Roorkee. DPIIT Recognized.",
+  metadataBase: new URL(SITE_URL),
+  ...buildPageMetadata({
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    path: "/",
+  }),
 };
 
 export default function RootLayout({ children }) {

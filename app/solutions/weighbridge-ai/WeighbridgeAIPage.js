@@ -168,8 +168,8 @@ const deployments = [
 ];
 
 
-const heroImage = "/solutions/weighbridge-ai-hero.jpg";
-const dashboardImage = "/solutions/weighbridge-ai-dashboard.jpg";
+const heroImage = "/solutions/weighbridge-ai-hero.webp";
+const dashboardImage = "/solutions/weighbridge-ai-dashboard.webp";
 const demoVideo = "/solutions/weighbridge-ai-demo.mp4";
 
 export default function WeighbridgeAIPage() {

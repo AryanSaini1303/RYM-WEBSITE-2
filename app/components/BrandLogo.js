@@ -1,5 +1,5 @@
 import Image from "next/image";
-import logo from "../../public/rym-logo.png";
+import logo from "../../public/rym-logo.webp";
 
 // The display asset trims the transparent margins from public/logo.png.
 export default function BrandLogo({ className, sizes, alt = "RYM Grenergy", onDark = false, eager = false }) {

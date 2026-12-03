@@ -134,7 +134,7 @@ export default function FeaturedWeighbridge() {
           <div className="lg:col-span-7">
             <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/15 bg-[#0A192F] shadow-xl">
               <Image
-                src="/solutions/weighbridge-ai-hero.jpg"
+                src="/solutions/weighbridge-ai-hero.webp"
                 alt="Mining haul truck on AI-validated weighbridge deck"
                 fill
                 sizes="(max-width: 1024px) 100vw, 58vw"

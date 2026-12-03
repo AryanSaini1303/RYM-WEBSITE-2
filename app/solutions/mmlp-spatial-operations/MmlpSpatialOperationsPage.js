@@ -22,7 +22,7 @@ const Mmlp3DExplorer = dynamic(() => import("./Mmlp3DExplorer"), {
   ),
 });
 
-const heroImage = "/solutions/mmlp-spatial-operations.png";
+const heroImage = "/solutions/mmlp-spatial-operations.webp";
 const workflowImages = "/solutions/mmlp-workflow";
 
 const steps = [

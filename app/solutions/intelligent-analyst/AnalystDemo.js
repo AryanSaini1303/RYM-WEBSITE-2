@@ -47,7 +47,7 @@ export default function AnalystDemo() {
     chapters={chapters}
     formatClock={clock}
     theme="vision"
-    poster="/solutions/intelligent-analyst.png"
+    poster="/solutions/intelligent-analyst.webp"
     posterAlt="An analyst reviewing operational performance"
     label="Illustrative Intelligent Analyst workflow using synthetic dispatch records"
   />;

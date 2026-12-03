@@ -31,16 +31,16 @@ const leaders = currentEmployees.filter((employee) => employee.isLeadership);
 
 const recognitions = [
   {
-    logo: "/kpit.png",
+    logo: "/kpit.webp",
     title: "KPIT Sparkle 2025",
     copy: "Team RYM won Gold for Project Ultron, an energy storage prototype.",
     href: "https://www.kpit.com/news/next-gen-mobility-solutions-take-center-stage-at-innovation-contest-kpit-sparkle-2025-students-present-1300-ideas/",
     linkLabel: "View award announcement",
   },
-  { logo: "/tIDES.png", title: "TIDES IIT Roorkee", copy: "Incubated venture" },
-  { logo: "/IHUB.png", title: "i-Hub Ahmedabad", copy: "Innovation ecosystem" },
+  { logo: "/tIDES.webp", title: "TIDES IIT Roorkee", copy: "Incubated venture" },
+  { logo: "/IHUB.webp", title: "i-Hub Ahmedabad", copy: "Innovation ecosystem" },
   {
-    logo: "/dPIIT.png",
+    logo: "/dPIIT.webp",
     title: "Startup India",
     copy: "DPIIT-recognised startup · MSME / Udyam registered",
   },
@@ -48,27 +48,27 @@ const recognitions = [
 
 const achievementPhotos = [
   {
-    src: "/achievement_kpit_gold_award.jpg",
+    src: "/achievement_kpit_gold_award.webp",
     caption: "KPIT Sparkle Gold Award ceremony",
     alt: "Team RYM accepts the Gold Award on stage at KPIT Sparkle",
   },
   {
-    src: "/Achievement_Image.png",
+    src: "/Achievement_Image.webp",
     caption: "Team RYM at KPIT Sparkle",
     alt: "Team RYM poses with their certificates and Gold Award cheque",
   },
   {
-    src: "/achievement_nrl_award_ceremony%20(1).jpg",
+    src: "/achievement_nrl_award_ceremony%20(1).webp",
     caption: "NRL award ceremony",
     alt: "Award recipients and presenters gather on stage at the NRL ceremony",
   },
   {
-    src: "/achievement_nrl_group_photo.jpg",
+    src: "/achievement_nrl_group_photo.webp",
     caption: "NRL group photo",
     alt: "Participants pose together on stage with award cheques",
   },
   {
-    src: "/achievement_iit_roorkee_grant.jpg",
+    src: "/achievement_iit_roorkee_grant.webp",
     caption: "TIDES IIT Roorkee grant announcement",
     alt: "TIDES IIT Roorkee announces RYM Grenergy’s selection for an INR 5 lakh DST-NIDHI PRAYAS grant",
     contain: true,

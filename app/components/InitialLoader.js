@@ -173,7 +173,7 @@ export function LoaderScene({ progress }) {
       {/* Backdrop: flyover photo, navy wash, dot grid, brand glows */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <Image
-          src="/loader-industrial-flyover.jpg"
+          src="/loader-industrial-flyover.webp"
           alt=""
           fill
           priority

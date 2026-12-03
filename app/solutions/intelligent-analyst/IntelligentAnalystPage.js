@@ -202,7 +202,7 @@ export default function IntelligentAnalystPage() {
               <figure className={styles.heroFigure}>
                 <div className={styles.heroPhoto}>
                   <Image
-                    src="/solutions/intelligent-analyst.png"
+                    src="/solutions/intelligent-analyst.webp"
                     alt="Illustrative Intelligent SLA business analytics workspace"
                     fill
                     sizes="(max-width: 850px) 100vw, (max-width: 1264px) 57vw, 650px"

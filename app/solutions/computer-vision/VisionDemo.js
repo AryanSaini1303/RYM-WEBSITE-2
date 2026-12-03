@@ -60,7 +60,7 @@ export default function VisionDemo() {
       loop
       playbackVisibility={0.35}
       soundtrack="/nastelbom-background-music-606712.mp3"
-      poster="/solutions/computer-vision.png"
+      poster="/solutions/computer-vision.webp"
       posterAlt="Industrial camera monitoring a manufacturing floor"
       label="Illustrative computer vision simulation using synthetic data"
     />

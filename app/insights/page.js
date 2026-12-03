@@ -1,9 +1,11 @@
 import ResourceComingSoon from "../components/ResourceComingSoon";
+import { buildPageMetadata } from "../lib/metadata";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Insights Coming Soon | RYM Grenergy",
   description: "Research, technical perspectives, and company news from RYM Grenergy are coming soon.",
-};
+  path: "/insights",
+});
 
 export default function Page() {
   return (

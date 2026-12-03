@@ -387,10 +387,10 @@ export default function PlatformPage() {
                 <Image
                   src={
                     activeScenario === "weighbridge"
-                      ? "/solutions/weighbridge-ai.png"
+                      ? "/solutions/weighbridge-ai.webp"
                       : activeScenario === "railyard"
-                      ? "/solutions/rail-yard-management.png"
-                      : "/solutions/computer-vision.png"
+                      ? "/solutions/rail-yard-management.webp"
+                      : "/solutions/computer-vision.webp"
                   }
                   alt={currentScenario.name}
                   fill

@@ -20,42 +20,42 @@ const insightCards = [
     category: "Technical Deep Dives",
     title: "Sub-Second Edge Vision: High-Throughput Inference on Industrial Rail Sidings",
     excerpt: "How quantized neural vision models run deterministic inference on harsh trackside edges without cloud roundtrips.",
-    image: "/insights/technical.png",
+    image: "/insights/technical.webp",
     href: "/solutions/rail-yard-management",
   },
   {
     category: "Field Case Studies",
     title: "Weighbridge Fraud Prevention: Automated Dual-Angle Wheel-Boundary Validation",
     excerpt: "Eliminating axle misplacement, off-deck overhangs, and e-Waybill discrepancies in under 2.4 seconds.",
-    image: "/solutions/weighbridge-ai.png",
+    image: "/solutions/weighbridge-ai.webp",
     href: "/solutions/weighbridge-ai",
   },
   {
     category: "Awards & Recognition",
     title: "KPIT Sparkle 2025: RYM Grenergy Wins Gold Award for Deep-Tech Innovation",
     excerpt: "Recognized nationwide for physical AI breakthroughs connecting legacy industrial cameras to enterprise workflows.",
-    image: "/insights/recognition.png",
+    image: "/insights/recognition.webp",
     href: "/company#milestones",
   },
   {
     category: "Field Case Studies",
     title: "Automated Wagon Recognition: Transcribing 58 Wagons in Under 2 Minutes",
     excerpt: "Trackside optical scanning coupled with FOIS integration to control demurrage penalties and improve yard dwell times.",
-    image: "/solutions/yardwise.png",
+    image: "/solutions/yardwise.webp",
     href: "/solutions/rail-yard-management",
   },
   {
     category: "Awards & Recognition",
     title: "Rajasthan International Youth Conclave: Selected in Top 30 Youth Startups",
     excerpt: "Celebrated in Jaipur for scalable physical intelligence, sovereign deep tech, and industrial job creation.",
-    image: "/insights/events.png",
+    image: "/insights/events.webp",
     href: "/company#milestones",
   },
   {
     category: "Operational Research",
     title: "YardWise Spatial Operations: Eliminating Container Re-Handling in MMLPs & ICDs",
     excerpt: "Unifying reach stacker telemetry, gate OCR, and 3D digital twins to streamline multimodal freight logistics.",
-    image: "/solutions/yardwise.png",
+    image: "/solutions/yardwise.webp",
     href: "/solutions/yardwise",
   },
 ];
@@ -100,7 +100,7 @@ export default function InsightsPage() {
       {/* 01. Hero Section */}
       <section className="relative min-h-[75vh] overflow-hidden bg-[#071224] text-white">
         <Image
-          src="/insights/hero.png"
+          src="/insights/hero.webp"
           alt="Industrial intelligence specialists observing connected operations"
           fill
           priority
@@ -162,7 +162,7 @@ export default function InsightsPage() {
         >
           <div className="relative min-h-80 overflow-hidden">
             <Image
-              src="/insights/featured.png"
+              src="/insights/featured.webp"
               alt="Industrial analyst and plant engineer reviewing an automated process"
               fill
               className="object-cover transition duration-700 hover:scale-[1.02]"
@@ -282,7 +282,7 @@ export default function InsightsPage() {
         <div className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
           <Reveal reduceMotion={reduceMotion} className="relative min-h-[440px] overflow-hidden rounded-3xl bg-[#071224] shadow-lg">
             <Image
-              src="/insights/recognition.png"
+              src="/insights/recognition.webp"
               alt="KPIT Sparkle Gold Award Trophy"
               fill
               className="object-cover opacity-75"
@@ -356,7 +356,7 @@ export default function InsightsPage() {
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:items-center lg:py-28">
           <Reveal reduceMotion={reduceMotion} className="relative overflow-hidden rounded-3xl shadow-xl">
             <Image
-              src="/insights/events.png"
+              src="/insights/events.webp"
               width={1536}
               height={1024}
               alt="Live industrial technology demonstration in rail yard"
@@ -420,7 +420,7 @@ export default function InsightsPage() {
               </p>
               <div className="relative mt-8 overflow-hidden rounded-3xl border border-slate-200 shadow-md">
                 <Image
-                  src="/insights/technical.png"
+                  src="/insights/technical.webp"
                   width={1536}
                   height={1024}
                   alt="Industrial edge computer, camera and sensor configuration"

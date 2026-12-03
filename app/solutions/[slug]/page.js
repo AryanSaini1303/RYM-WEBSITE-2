@@ -3,6 +3,24 @@ import Link from "next/link";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import { products } from "../../data/products";
+import { buildPageMetadata } from "../../lib/metadata";
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const product = products.find((item) => item.slug === slug);
+  if (!product) {
+    return buildPageMetadata({
+      title: "Solution Not Found | RYM Grenergy",
+      description: "The requested industrial solution module could not be located.",
+      path: `/solutions/${slug}`,
+    });
+  }
+  return buildPageMetadata({
+    title: `${product.name} | RYM Grenergy`,
+    description: product.description,
+    path: `/solutions/${product.slug}`,
+  });
+}
 
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));

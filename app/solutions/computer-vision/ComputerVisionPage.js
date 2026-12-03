@@ -209,7 +209,7 @@ const faqs = [
 ];
 
 const workflowImages = "/solutions/computer-vision-workflow";
-const heroImage = "/solutions/computer-vision.png";
+const heroImage = "/solutions/computer-vision.webp";
 const previewOptions = [
   { label: "Event review", step: steps[4], caption: "A supervisor reviews camera evidence before responding to a reported event." },
   { label: "Audit trail", step: steps[5], caption: "An event timeline brings together recorded evidence for later review." },
@@ -338,7 +338,7 @@ export default function ComputerVisionPage() {
               <details>
                 <summary>View the system diagram<span aria-hidden="true" /></summary>
                 <Image
-                  src="/solutions/computer-vision-architecture.jpg"
+                  src="/solutions/computer-vision-architecture.webp"
                   alt="System diagram showing camera inputs, vision analysis, operational workflows, and dashboard oversight"
                   width={1376}
                   height={768}

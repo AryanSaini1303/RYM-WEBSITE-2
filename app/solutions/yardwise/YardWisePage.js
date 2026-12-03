@@ -12,7 +12,7 @@ import YardWiseDemo from "./YardWiseDemo";
 import styles from "../../components/SolutionDetail.module.css";
 
 const workflowImages = "/solutions/yardwise-workflow";
-const dashboardImage = "/solutions/yardwise-dashboard.jpg";
+const dashboardImage = "/solutions/yardwise-dashboard.webp";
 
 const steps = [
   {
@@ -231,7 +231,7 @@ export default function YardWisePage() {
               <figure className={styles.heroFigure}>
                 <div className={styles.heroPhoto}>
                   <Image
-                    src="/solutions/yardwise-hero.jpg"
+                    src="/solutions/yardwise-hero.webp"
                     alt="An industrial container yard with container stacks, vehicles, and marked operating lanes"
                     fill
                     sizes="(max-width: 850px) 100vw, (max-width: 1264px) 57vw, 650px"
@@ -321,7 +321,7 @@ export default function YardWisePage() {
               <details>
                 <summary>View the system diagram<span aria-hidden="true" /></summary>
                 <Image
-                  src="/solutions/yardwise-architecture.jpg"
+                  src="/solutions/yardwise-architecture.webp"
                   alt="YardWise system diagram showing inputs, processing, the AI platform, the spatial layer, integrations, and dashboards"
                   width={896}
                   height={1200}
