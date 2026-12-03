@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { appendReply, listEnquiries } from "../../../../../lib/enquiriesStore";
 import { buildSuperadminReplyEmail } from "../../../../../lib/emailTemplates";
-import { isMailerConfigured, sendEmail } from "../../../../../lib/mailer";
+import { getReceiverAddress, isMailerConfigured, sendEmail } from "../../../../../lib/mailer";
 import { getSuperadminSession } from "../../../../../lib/superadminAuth";
 
 export async function POST(request, { params }) {
@@ -48,6 +48,7 @@ export async function POST(request, { params }) {
 
     await sendEmail({
       to: target.email,
+      replyTo: getReceiverAddress(),
       subject,
       ...replyMail,
     });

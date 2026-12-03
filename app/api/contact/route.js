@@ -30,7 +30,7 @@ export async function POST(request) {
     const organisation = String(body?.organisation || "").trim();
     const industry = String(body?.industry || "Not specified").trim();
     const enquiryType = String(body?.enquiryType || "General Enquiry").trim();
-    const solution = String(body?.solution || "DivyaDrishti AI 360").trim();
+    const solution = String(body?.solution || "Not Sure Yet").trim();
     const requirements = String(body?.requirements || "").trim();
     const consent = Boolean(body?.consent);
 
@@ -111,6 +111,7 @@ export async function POST(request) {
       try {
         await sendEmail({
           to: email,
+          replyTo: getReceiverAddress(),
           ...buildAutoConfirmationEmail(enquiryRecord),
         });
         confirmationSent = true;

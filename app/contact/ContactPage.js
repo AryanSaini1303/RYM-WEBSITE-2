@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { officeAddress, officeMapUrl } from "../data/office";
+import { officeAddress, officeMapUrl, officePhones } from "../data/office";
 
 const pathways = [
   { type: "Sales Enquiry", title: "Talk to sales", description: "Discuss your operational needs and the solutions that could fit." },
@@ -228,9 +228,17 @@ export default function ContactPage() {
               </a>
               <dl className="mt-4 grid gap-3 border-t border-slate-200 pt-4 text-sm leading-6">
                 <div>
-                  <dt className="font-semibold">Phone</dt>
-                  <dd><a href="tel:+918200055645" className={contactLink}>+91 820 005 5645</a></dd>
-                  <dd><a href="tel:+919928927887" className={contactLink}>+91 99289 27887</a></dd>
+                  <dt className="text-base font-semibold">Phone</dt>
+                  {officePhones.map(({ number, label }) => (
+                    <dd key={number} className="mt-2">
+                      <a
+                        href={`tel:${number}`}
+                        className="inline-flex min-h-11 w-full items-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-base font-semibold whitespace-nowrap text-[#1D4ED8] tabular-nums transition-colors hover:border-blue-300 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
+                      >
+                        {label}
+                      </a>
+                    </dd>
+                  ))}
                 </div>
                 <div>
                   <dt className="font-semibold">Careers</dt>

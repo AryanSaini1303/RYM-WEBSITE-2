@@ -1,6 +1,6 @@
 import Link from "next/link";
 import BrandLogo from "./BrandLogo";
-import { officeAddress, officeMapUrl } from "../data/office";
+import { officeAddress, officeMapUrl, officePhones } from "../data/office";
 import styles from "./Footer.module.css";
 
 const solutionLinks = [
@@ -89,8 +89,11 @@ export default function Footer() {
               </a>
               <ul className="mt-2">
                 <li><a href="mailto:contact@rym-grenergy.com" className={footerLink}>contact@rym-grenergy.com</a></li>
-                <li><a href="tel:+918200055645" className={footerLink}>+91 820 005 5645</a></li>
-                <li><a href="tel:+919928927887" className={footerLink}>+91 99289 27887</a></li>
+                {officePhones.map(({ number, label }) => (
+                  <li key={number}>
+                    <a href={`tel:${number}`} className={`${footerLink} whitespace-nowrap tabular-nums`}>{label}</a>
+                  </li>
+                ))}
               </ul>
             </address>
           </section>
