@@ -51,7 +51,7 @@ export default function ContactPage() {
   const [enquiryType, setEnquiryType] = useState("General Enquiry");
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
-  const [confirmation, setConfirmation] = useState(null);
+  const [confirmationHref, setConfirmationHref] = useState(null);
 
   function selectPathway(type) {
     setEnquiryType(type);
@@ -62,7 +62,7 @@ export default function ContactPage() {
 
   async function handleSubmit(event) {
     event.preventDefault();
-    if (submitting || confirmation) return;
+    if (submitting || confirmationHref) return;
 
     setSubmitError("");
     setSubmitting(true);
@@ -81,9 +81,9 @@ export default function ContactPage() {
         return;
       }
 
-      const params = new URLSearchParams({ ref: result.referenceId, type: fields.enquiryType });
+      const params = new URLSearchParams({ type: fields.enquiryType });
       const href = "/contact/thank-you?" + params.toString();
-      setConfirmation({ referenceId: result.referenceId, href });
+      setConfirmationHref(href);
       router.push(href);
     } catch {
       setSubmitError("Unable to submit your enquiry right now. Please try again.");
@@ -135,10 +135,10 @@ export default function ContactPage() {
             </h2>
             <p className="mt-2 text-sm leading-6 text-slate-600">Required fields are marked with an asterisk (*).</p>
 
-            {confirmation ? (
+            {confirmationHref ? (
               <div role="status" className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-5 text-sm leading-6 text-navy">
-                <p>We received your enquiry. Your reference is <strong>{confirmation.referenceId}</strong>.</p>
-                <Link href={confirmation.href} className={contactLink}>View confirmation</Link>
+                <p>We received your enquiry.</p>
+                <Link href={confirmationHref} className={contactLink}>View confirmation</Link>
               </div>
             ) : (
               <form onSubmit={handleSubmit} aria-busy={submitting} className="mt-6">

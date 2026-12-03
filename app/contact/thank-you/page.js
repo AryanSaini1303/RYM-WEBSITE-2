@@ -27,7 +27,6 @@ export default function ThankYouPage({ searchParams }) {
 
 async function ThankYouContent({ searchParams }) {
   const params = await searchParams;
-  const refId = params?.ref ? String(params.ref) : "RYM-LOGGED";
   const enquiryType = params?.type ? String(params.type) : "Enquiry";
 
   return (
@@ -48,32 +47,25 @@ async function ThankYouContent({ searchParams }) {
             Thank you for contacting RYM Grenergy.
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-balance wrap-anywhere text-slate-200">
-            We’ve received your enquiry ({enquiryType}). Keep your reference ID handy if you need to follow up.
+            We’ve received your enquiry ({enquiryType}). Our team will review it and get back to you.
           </p>
         </div>
       </section>
 
       <div className="relative z-10 mx-auto -mt-8 max-w-2xl px-5 pb-12 sm:px-8 sm:pb-16">
-        <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-lg sm:p-8">
-          <dl className="rounded-2xl border border-slate-200 bg-canvas-warm p-5 text-center">
-            <dt className="text-sm font-semibold text-slate-600">Reference ID</dt>
-            <dd className="mt-1 font-mono text-2xl font-bold wrap-anywhere">{refId}</dd>
-          </dl>
-
-          <div className="mt-5 flex flex-col flex-wrap justify-center gap-3 sm:mt-6 sm:flex-row">
-            <Link
-              href="/"
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-navy px-5 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-primary-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-blue"
-            >
-              Return home
-            </Link>
-            <Link
-              href="/platform/divyadrishti-ai-360"
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-slate-300 px-5 py-3 text-center text-sm font-bold text-navy transition-colors hover:border-primary-blue hover:text-primary-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-blue"
-            >
-              Explore DivyaDrishti AI 360
-            </Link>
-          </div>
+        <div className="flex flex-col flex-wrap justify-center gap-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-lg sm:flex-row sm:p-6">
+          <Link
+            href="/"
+            className="inline-flex min-h-11 items-center justify-center rounded-full bg-navy px-5 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-primary-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-blue"
+          >
+            Return home
+          </Link>
+          <Link
+            href="/platform/divyadrishti-ai-360"
+            className="inline-flex min-h-11 items-center justify-center rounded-full border border-slate-300 px-5 py-3 text-center text-sm font-bold text-navy transition-colors hover:border-primary-blue hover:text-primary-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-blue"
+          >
+            Explore DivyaDrishti AI 360
+          </Link>
         </div>
       </div>
     </>
