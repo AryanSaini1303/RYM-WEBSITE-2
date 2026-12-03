@@ -26,7 +26,7 @@ export const currentEmployees = [
     id: "aryan-saini",
     initials: "AS",
     name: "Aryan Saini",
-    role: "Technology Leadership",
+    role: "CTO & Director - AI & Development",
     department: "AI & Engineering",
     location: "Gurugram / NCR",
     image: "/employees/aryan-leadership-portrait.webp",
