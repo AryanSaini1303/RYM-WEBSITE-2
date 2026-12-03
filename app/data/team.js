@@ -52,7 +52,7 @@ export const currentEmployees = [
     id: "dheeraj-anand",
     initials: "DA",
     name: "Dheeraj Anand",
-    role: "Operations Leadership",
+    role: "Director - Operations",
     department: "Field Operations",
     location: "Gurugram / Deployment Sites",
     image: "/Dheeraj .webp",
