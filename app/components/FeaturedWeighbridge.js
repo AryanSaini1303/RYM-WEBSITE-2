@@ -2,80 +2,83 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
-const validationStages = [
+const validationHighlights = [
   {
     num: "01",
     metric: "Dual angle",
     label: "Vehicle identification",
-    detail: "Front & rear camera read",
-    hudPos: "left-4 top-4 sm:left-6 sm:top-6",
+    detail: "Front & rear ANPR camera read",
   },
   {
     num: "02",
     metric: "< 2.4 s",
     label: "Validation cycle",
-    detail: "All axles checked on deck",
-    hudPos: "left-4 bottom-4 sm:left-6 sm:bottom-6",
+    detail: "All axles checked on weighbridge deck",
   },
   {
     num: "03",
     metric: "Live",
     label: "Permit correlation",
-    detail: "Matched to active permit",
-    hudPos: "right-4 top-4 sm:right-6 sm:top-6",
+    detail: "Matched to active Rawanna & dispatch",
   },
   {
     num: "04",
     metric: "Traceable",
     label: "Digital evidence",
-    detail: "Photo & weight audit log",
-    hudPos: "right-4 bottom-4 sm:right-6 sm:bottom-6",
+    detail: "Timestamped photo & weight audit log",
+  },
+];
+
+const previewViews = [
+  {
+    id: "field",
+    label: "Site Camera View",
+    src: "/solutions/weighbridge-ai-hero.webp",
+    alt: "Mining haul truck on an AI-validated weighbridge deck with ANPR and axle alignment checks",
+    caption: "Automated ANPR & wheel-position check on deck",
+  },
+  {
+    id: "console",
+    label: "Operator Console",
+    src: "/solutions/weighbridge-ai-dashboard.webp",
+    alt: "Weighbridge AI operator console showing dual camera feeds, weight correlation, and audit log",
+    caption: "Live dual-camera feed, weight correlation & audit log",
   },
 ];
 
 export default function FeaturedWeighbridge() {
   const reduceMotion = useReducedMotion();
-  const [activeStage, setActiveStage] = useState(0);
-
-  useEffect(() => {
-    if (reduceMotion) return;
-    const timer = setInterval(() => {
-      setActiveStage((prev) => (prev + 1) % validationStages.length);
-    }, 2600);
-    return () => clearInterval(timer);
-  }, [reduceMotion]);
-
-  const current = validationStages[activeStage];
+  const [activeView, setActiveView] = useState("field");
+  const currentView = previewViews.find((v) => v.id === activeView) ?? previewViews[0];
 
   return (
     <section
       id="deployment"
+      aria-labelledby="featured-weighbridge-heading"
       className="scroll-mt-20 bg-[#F7F9FC] px-5 pt-20 sm:px-8 lg:pt-24"
     >
       <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-slate-800/80 bg-[#071224] p-6 text-white shadow-2xl shadow-slate-300/40 sm:p-10 lg:p-12">
-        {/* Ambient Accent Glow */}
+        {/* Subtle ambient accent */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_18%,rgba(37,99,232,0.22),transparent_42%),radial-gradient(circle_at_88%_82%,rgba(0,203,167,0.16),transparent_42%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_18%,rgba(37,99,232,0.2),transparent_44%),radial-gradient(circle_at_88%_82%,rgba(0,203,167,0.14),transparent_44%)]"
         />
 
-        {/* Top Asymmetric Split: Editorial Left + Cinemascope Live Visual Right */}
-        <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+        {/* Top Split: Editorial Left + Clean Media Frame Right */}
+        <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
           <div className="lg:col-span-5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#00CBA7]/30 bg-[#00CBA7]/10 px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#00CBA7]">
-              <span className="relative flex h-2 w-2">
-                {!reduceMotion && (
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#00CBA7] opacity-75" />
-                )}
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#00CBA7]" />
-              </span>
-              <span>Featured · Mining &amp; Minerals</span>
-            </div>
+            <p className="inline-flex items-center gap-2 rounded-full border border-[#00CBA7]/30 bg-[#00CBA7]/10 px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#00CBA7]">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#00CBA7]" />
+              Featured · Mining &amp; Minerals
+            </p>
 
-            <h2 className="heading-on-dark mt-5 font-heading text-3xl font-black leading-[1.06] tracking-tight sm:text-4xl lg:text-[2.75rem]">
+            <h2
+              id="featured-weighbridge-heading"
+              className="heading-on-dark mt-5 font-heading text-3xl font-black leading-[1.08] tracking-tight sm:text-4xl lg:text-[2.75rem]"
+            >
               AI-assisted weighbridge validation.
             </h2>
 
@@ -83,157 +86,113 @@ export default function FeaturedWeighbridge() {
               Cameras, wheel checks, and weighbridge readings verify every truck automatically with timestamped photo proof.
             </p>
 
-            {/* Active Stage Mini Readout */}
-            <div className="mt-6 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 backdrop-blur-sm">
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-[#00CBA7]/15 font-mono text-xs font-bold text-[#00CBA7]">
-                {current.num}
-              </span>
-              <div className="min-w-0">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#00CBA7]">
-                  {current.label}
-                </p>
-                <p className="truncate text-xs font-semibold text-white">
-                  {current.detail}
-                </p>
-              </div>
-            </div>
-
-            {/* Animated CTA Button */}
-            <motion.div
-              className="mt-7 inline-block"
-              whileHover={reduceMotion ? undefined : { y: -2, scale: 1.02 }}
-              whileTap={reduceMotion ? undefined : { scale: 0.98 }}
-              transition={{ type: "spring", stiffness: 400, damping: 24 }}
-            >
+            {/* Primary & Secondary Actions */}
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
                 href="/solutions/weighbridge-ai"
-                className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[#00CBA7] px-6 py-3.5 text-sm font-extrabold text-[#071224] shadow-lg shadow-[#00CBA7]/20 transition hover:bg-[#3EDE9F]"
+                className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-[#00CBA7] px-6 py-3 text-sm font-extrabold text-[#071224] shadow-lg shadow-[#00CBA7]/20 transition hover:bg-[#3EDE9F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00CBA7]"
               >
-                {!reduceMotion && (
-                  <motion.span
-                    aria-hidden="true"
-                    animate={{ x: ["-120%", "240%"] }}
-                    transition={{
-                      duration: 3.2,
-                      repeat: Infinity,
-                      repeatDelay: 1.4,
-                      ease: "easeInOut",
-                    }}
-                    className="pointer-events-none absolute inset-y-0 left-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/35 to-transparent"
-                  />
-                )}
-                <span className="relative">Explore Weighbridge AI</span>
-                <span className="relative transition-transform duration-200 group-hover:translate-x-1">
+                <span>Explore Weighbridge AI</span>
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:translate-x-1"
+                >
                   →
                 </span>
               </Link>
-            </motion.div>
+
+              <Link
+                href="/solutions/weighbridge-ai#demo"
+                className="inline-flex min-h-11 items-center rounded-full border border-white/20 bg-white/[0.04] px-5 py-3 text-sm font-bold text-white transition hover:border-white/35 hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              >
+                Watch walkthrough
+              </Link>
+            </div>
           </div>
 
-          {/* Right: Cinemascope Visual Frame with Optical Scan & HUD Callouts */}
+          {/* Right: Clean Preview Frame with View Switcher */}
           <div className="lg:col-span-7">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/15 bg-[#0A192F] shadow-xl">
-              <Image
-                src="/solutions/weighbridge-ai-hero.webp"
-                alt="Mining haul truck on AI-validated weighbridge deck"
-                fill
-                sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-cover"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071224]/70 via-transparent to-[#071224]/30" />
-
-              {/* Continuous Optical Scan Sweep */}
-              {!reduceMotion && (
-                <motion.div
-                  aria-hidden="true"
-                  animate={{ y: ["-20%", "440%"] }}
-                  transition={{ duration: 4.2, repeat: Infinity, ease: "linear" }}
-                  className="pointer-events-none absolute inset-x-0 h-16 bg-gradient-to-b from-transparent via-[#00CBA7]/20 to-transparent"
-                >
-                  <div className="h-px w-full bg-gradient-to-r from-transparent via-[#00CBA7] to-transparent shadow-[0_0_12px_rgba(0,203,167,0.9)]" />
-                </motion.div>
-              )}
-
-              {/* Floating Interactive HUD Callout Chips */}
-              {validationStages.map((stage, idx) => {
-                const isActive = activeStage === idx;
-                return (
-                  <button
-                    key={stage.num}
-                    type="button"
-                    onClick={() => setActiveStage(idx)}
-                    className={`absolute hidden items-center gap-2 rounded-xl border px-3 py-1.5 backdrop-blur-md transition-all duration-300 sm:flex ${
-                      stage.hudPos
-                    } ${
-                      isActive
-                        ? "border-[#00CBA7] bg-[#071224]/90 shadow-[0_0_18px_rgba(0,203,167,0.28)] scale-105"
-                        : "border-white/15 bg-[#071224]/70 opacity-80 hover:opacity-100"
-                    }`}
+            <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#0A192F] shadow-2xl">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#071224]">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={currentView.id}
+                    initial={reduceMotion ? false : { opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={reduceMotion ? undefined : { opacity: 0 }}
+                    transition={{ duration: 0.25, ease: "easeOut" }}
+                    className="absolute inset-0"
                   >
-                    <span
-                      className={`h-1.5 w-1.5 rounded-full ${
-                        isActive ? "bg-[#00CBA7]" : "bg-slate-400"
-                      }`}
+                    <Image
+                      src={currentView.src}
+                      alt={currentView.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                      className="object-cover object-center"
                     />
-                    <span className="font-mono text-[10px] font-bold text-white">
-                      {stage.metric}
-                    </span>
-                  </button>
-                );
-              })}
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* Clean Footer Strip Below Visual (No Overlay Clutter) */}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#081529] px-4 py-3 sm:px-5">
+                <p className="text-xs font-medium text-slate-300">
+                  {currentView.caption}
+                </p>
+
+                <div
+                  role="group"
+                  aria-label="Preview mode"
+                  className="inline-flex rounded-lg border border-white/10 bg-[#071224] p-0.5"
+                >
+                  {previewViews.map((view) => {
+                    const active = view.id === activeView;
+                    return (
+                      <button
+                        key={view.id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setActiveView(view.id)}
+                        className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00CBA7] ${
+                          active
+                            ? "bg-[#2563E8] text-white"
+                            : "text-slate-300 hover:text-white"
+                        }`}
+                      >
+                        {view.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Bottom Unified 4-Stage Proof Rail (Single Clean Row, No Duplicate Boxes) */}
-        <div className="relative mt-8 grid grid-cols-2 gap-3 border-t border-white/10 pt-6 lg:grid-cols-4">
-          {validationStages.map((stage, idx) => {
-            const isActive = activeStage === idx;
-            return (
-              <button
-                key={stage.num}
-                type="button"
-                onClick={() => setActiveStage(idx)}
-                className={`group relative overflow-hidden rounded-2xl border p-4 text-left transition-all duration-300 ${
-                  isActive
-                    ? "border-[#00CBA7]/60 bg-white/[0.08]"
-                    : "border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.05]"
-                }`}
-              >
-                {/* Animated Top Highlight Line */}
-                <motion.span
-                  aria-hidden="true"
-                  initial={false}
-                  animate={{ scaleX: isActive ? 1 : 0 }}
-                  transition={{ duration: 0.35, ease: "easeOut" }}
-                  className="absolute inset-x-0 top-0 h-0.5 origin-left bg-gradient-to-r from-[#2563E8] to-[#00CBA7]"
-                />
-
-                <div className="flex items-center justify-between">
-                  <span
-                    className={`font-mono text-[10px] font-bold ${
-                      isActive ? "text-[#00CBA7]" : "text-slate-500"
-                    }`}
-                  >
-                    {stage.num}
-                  </span>
-                  <span
-                    className={`h-1.5 w-1.5 rounded-full transition-colors ${
-                      isActive ? "bg-[#00CBA7]" : "bg-white/15"
-                    }`}
-                  />
-                </div>
-
-                <p className="mt-2 font-heading text-xl font-black text-white sm:text-2xl">
-                  {stage.metric}
-                </p>
-                <p className="mt-0.5 text-xs font-medium text-slate-300">
-                  {stage.label}
-                </p>
-              </button>
-            );
-          })}
-        </div>
+        {/* Bottom 4-Column Capability & Metric Strip (Single, Uncluttered Row) */}
+        <ul className="relative mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+          {validationHighlights.map((item) => (
+            <li
+              key={item.num}
+              className="flex flex-col justify-between bg-[#091830] p-5 transition-colors hover:bg-[#0C1F3D]"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[11px] font-bold tracking-wider text-[#00CBA7]">
+                  {item.num}
+                </span>
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  {item.label}
+                </span>
+              </div>
+              <p className="mt-3 font-heading text-2xl font-black tracking-tight text-white">
+                {item.metric}
+              </p>
+              <p className="mt-1.5 text-xs leading-5 text-slate-300">
+                {item.detail}
+              </p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
