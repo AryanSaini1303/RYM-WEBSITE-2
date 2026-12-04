@@ -115,7 +115,7 @@ export const currentEmployees = [
     name: "Amrit Mohanty",
     role: "Senior Business Development Manager",
     department: "Business & Enterprise",
-    image: "/amritimg.jpeg",
+    image: "/AMRITIMGPNG.png",
     imageClassName: "object-top",
     focus: "Develops enterprise relationships and pursues new business opportunities.",
     linkedinUrl: "https://www.linkedin.com/in/amrit-mohanty-018b21284/",
