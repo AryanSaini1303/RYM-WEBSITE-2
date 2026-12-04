@@ -32,7 +32,12 @@ export default function EmployeeDirectory() {
 
   const groups = new Map();
   for (const employee of filteredEmployees) {
-    const group = employee.isLeadership ? "Leadership" : employee.department;
+    const group =
+      selectedDepartment === "All"
+        ? employee.isLeadership
+          ? "Leadership"
+          : employee.department
+        : selectedDepartment;
     if (!groups.has(group)) groups.set(group, []);
     groups.get(group).push(employee);
   }
