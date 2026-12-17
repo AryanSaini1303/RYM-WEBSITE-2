@@ -17,7 +17,7 @@ export const currentEmployees = [
     location: "Gurugram / NCR",
     image: "/Yograj.webp",
     imageClassName: "object-top",
-    focus: "Company vision, product strategy, deep-tech architecture, and enterprise relationships.",
+    focus: "Sets RYM’s direction and guides product strategy for industrial AI.",
     linkedinUrl: "https://www.linkedin.com/in/yograj-rundhanker/",
     isLeadership: true,
   },
@@ -30,7 +30,7 @@ export const currentEmployees = [
     location: "Gurugram / NCR",
     image: "/employees/aryan-leadership-portrait.webp",
     imageClassName: "object-center",
-    focus: "AI/ML engineering, computer vision pipelines, edge inference, and platform architecture.",
+    focus: "Leads AI engineering and platform design for computer vision and edge computing.",
     linkedinUrl: "https://www.linkedin.com/in/aryan--saini/",
     isLeadership: true,
   },
@@ -43,7 +43,7 @@ export const currentEmployees = [
     location: "Gurugram / NCR",
     image: "/Saurabh .webp",
     imageClassName: "object-[50%_20%]",
-    focus: "Strategic partnerships, enterprise engagement, commercial scale, and business execution.",
+    focus: "Builds strategic partnerships and leads RYM’s work with enterprise clients.",
     linkedinUrl: "https://www.linkedin.com/in/thesaurabhjain/",
     isLeadership: true,
   },
@@ -56,7 +56,7 @@ export const currentEmployees = [
     location: "Gurugram / Deployment Sites",
     image: "/Dheeraj .webp",
     imageClassName: "object-[50%_25%]",
-    focus: "Site deployments, field reliability, client operations, and execution workflows.",
+    focus: "Leads on-site deployments and oversees system reliability for clients.",
     linkedinUrl: "https://www.linkedin.com/in/dheeraj-anand-b6b407100/",
     isLeadership: true,
   },
@@ -67,7 +67,7 @@ export const currentEmployees = [
     department: "AI & Engineering",
     image: "/employees/shaswat-portrait-blazer.webp",
     imageClassName: "object-center",
-    focus: "Builds and maintains web applications and software tools.",
+    focus: "Builds, improves, and maintains RYM’s web applications and software tools.",
     linkedinUrl: "https://www.linkedin.com/in/shaswat-prasad/",
   },
   {
@@ -77,7 +77,7 @@ export const currentEmployees = [
     department: "AI & Engineering",
     image: "/employees/sooraj-portrait.webp",
     imageClassName: "object-center",
-    focus: "Builds and tests app features that support day-to-day workflows.",
+    focus: "Develops and tests app features that simplify users’ daily work.",
     linkedinUrl: "https://www.linkedin.com/in/sooraj-nambiar-0668b7379/",
   },
   {
@@ -87,7 +87,7 @@ export const currentEmployees = [
     department: "AI & Engineering",
     image: "/employees/sHIVANI.webp",
     imageClassName: "object-center origin-[50%_46%] scale-[1.35]",
-    focus: "Develops and tests AI models for industrial applications.",
+    focus: "Develops and evaluates AI models for industrial operations.",
     linkedinUrl: "https://www.linkedin.com/in/shivani-sharma-1a7737289/",
   },
   {
@@ -97,7 +97,7 @@ export const currentEmployees = [
     department: "AI & Engineering",
     image: "/employees/rahul-portrait.webp",
     imageClassName: "object-center",
-    focus: "Supports software development through feature work, testing, and bug fixes.",
+    focus: "Develops new features, investigates bugs, and tests fixes.",
     linkedinUrl: "https://www.linkedin.com/in/rahul-kumar-bishnoi-85435928b/",
   },
   {
@@ -107,7 +107,7 @@ export const currentEmployees = [
     department: "AI & Engineering",
     image: "/YashMalik.webp",
     imageClassName: "object-top",
-    focus: "Supports AI development through data preparation and model testing.",
+    focus: "Prepares datasets and tests AI model performance.",
     linkedinUrl: "https://www.linkedin.com/in/yashmalik04/",
   },
   {
@@ -117,7 +117,7 @@ export const currentEmployees = [
     department: "Business & Enterprise",
     image: "/AMRITIMGPNG.png",
     imageClassName: "object-top",
-    focus: "Develops enterprise relationships and pursues new business opportunities.",
+    focus: "Works with enterprise clients to identify new business opportunities.",
     linkedinUrl: "https://www.linkedin.com/in/amrit-mohanty-018b21284/",
   },
   {
@@ -127,7 +127,7 @@ export const currentEmployees = [
     department: "Field Operations",
     image: "/employees/KUSHAGRA.webp",
     imageClassName: "object-top",
-    focus: "Coordinates projects, tracks action items, and supports the founder’s office.",
+    focus: "Tracks project milestones and follows up on priorities for the founder’s office.",
   },
   {
     id: "human-resources",
@@ -136,7 +136,7 @@ export const currentEmployees = [
     department: "Field Operations",
     image: "/employees/image.webp",
     imageClassName: "object-top origin-[55%_14%] scale-[1.2]",
-    focus: "Supports hiring, onboarding, and day-to-day employee needs.",
+    focus: "Supports recruitment and helps new employees settle into their roles.",
     linkedinUrl: "https://www.linkedin.com/in/dhwani-yadav-b64ab9295/",
   },
   {
@@ -146,7 +146,7 @@ export const currentEmployees = [
     department: "Field Operations",
     image: "/employees/nibha-portrait.webp",
     imageClassName: "object-center",
-    focus: "Manages internal records, documentation, and administrative workflows.",
+    focus: "Organizes company records and manages day-to-day office administration.",
     linkedinUrl: "https://www.linkedin.com/in/nibha-singh-18b1991b7/",
   },
   {
@@ -156,7 +156,7 @@ export const currentEmployees = [
     department: "Field Operations",
     image: "/employees/niteesh-portrait.webp",
     imageClassName: "object-center",
-    focus: "Responds to customer questions and follows up on support requests.",
+    focus: "Answers customer questions and tracks support requests through resolution.",
   },
   {
     id: "marketing-manager",
@@ -165,7 +165,7 @@ export const currentEmployees = [
     department: "Marketing",
     image: "/employees/shivani-marketing-portrait.webp",
     imageClassName: "object-center",
-    focus: "Plans campaigns and coordinates brand communications and content.",
+    focus: "Plans campaigns and shapes how RYM communicates across marketing channels.",
     linkedinUrl: "https://www.linkedin.com/in/shivani-rai-848364296/",
   },
   {
@@ -175,7 +175,7 @@ export const currentEmployees = [
     department: "Marketing",
     image: "/employees/HARSHIT.webp",
     imageClassName: "object-center",
-    focus: "Edits video for product demos, campaigns, and social media.",
+    focus: "Edits footage for product demonstrations, marketing campaigns, and social media.",
   },
 ];
 
