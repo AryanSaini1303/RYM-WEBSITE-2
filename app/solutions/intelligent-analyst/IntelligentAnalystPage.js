@@ -214,20 +214,11 @@ export default function IntelligentAnalystPage() {
               </figure>
             </div>
             <nav className={styles.sectionNav} aria-label="Intelligent SLA sections">
-              <a href="#workflow">Workflow</a>
               <a href="#capabilities">Capabilities</a>
+              <a href="#workflow">Workflow</a>
               <a href="#architecture">Architecture</a>
               <a href="#demo">Product preview</a>
             </nav>
-          </div>
-        </section>
-
-        <section id="workflow" className={styles.section}>
-          <div className={styles.shell}>
-            <SolutionSectionIntro label="How it works" title="From operational data to a recommended action.">
-              Follow a question from connected data through analysis and human review. Choose a stage to see how it works.
-            </SolutionSectionIntro>
-            <WorkflowPanel steps={steps} label="Intelligent SLA stages" imageDirectory={workflowImages} />
           </div>
         </section>
 
@@ -257,6 +248,15 @@ export default function IntelligentAnalystPage() {
                 ))}
               </div>
             </div>
+          </div>
+        </section>
+
+        <section id="workflow" className={styles.section}>
+          <div className={styles.shell}>
+            <SolutionSectionIntro label="How it works" title="From operational data to a recommended action.">
+              Follow a question from connected data through analysis and human review. Choose a stage to see how it works.
+            </SolutionSectionIntro>
+            <WorkflowPanel steps={steps} label="Intelligent SLA stages" imageDirectory={workflowImages} />
           </div>
         </section>
 

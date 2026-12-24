@@ -220,20 +220,11 @@ export default function PlatformIntegrationPage() {
               </figure>
             </div>
             <nav className={styles.sectionNav} aria-label="Platform Integration Services sections">
-              <a href="#workflow">Workflow</a>
               <a href="#capabilities">Capabilities</a>
+              <a href="#workflow">Workflow</a>
               <a href="#architecture">Architecture</a>
               <a href="#demo">Product preview</a>
             </nav>
-          </div>
-        </section>
-
-        <section id="workflow" className={styles.section}>
-          <div className={styles.shell}>
-            <SolutionSectionIntro label="How it works" title="From site assessment to live operations.">
-              Follow a typical implementation from the first use case through deployment and support.
-            </SolutionSectionIntro>
-            <WorkflowPanel steps={steps} label="Platform Integration Services stages" imageDirectory={workflowImages} />
           </div>
         </section>
 
@@ -263,6 +254,15 @@ export default function PlatformIntegrationPage() {
                 ))}
               </div>
             </div>
+          </div>
+        </section>
+
+        <section id="workflow" className={styles.section}>
+          <div className={styles.shell}>
+            <SolutionSectionIntro label="How it works" title="From site assessment to live operations.">
+              Follow a typical implementation from the first use case through deployment and support.
+            </SolutionSectionIntro>
+            <WorkflowPanel steps={steps} label="Platform Integration Services stages" imageDirectory={workflowImages} />
           </div>
         </section>
 

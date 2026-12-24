@@ -401,20 +401,11 @@ export default function MmlpSpatialOperationsPage() {
               </figure>
             </div>
             <nav className={styles.sectionNav} aria-label="MMLP Spatial Operations sections">
-              <a href="#workflow">Workflow</a>
               <a href="#capabilities">Capabilities</a>
+              <a href="#workflow">Workflow</a>
               <a href="#architecture">Architecture</a>
               <a href="#demo">Product preview</a>
             </nav>
-          </div>
-        </section>
-
-        <section id="workflow" className={styles.section}>
-          <div className={styles.shell}>
-            <SolutionSectionIntro label="How it works" title="From gate arrival to command review.">
-              Follow a typical movement through the logistics park. Choose a stage to see which events, assets, and records it brings into view.
-            </SolutionSectionIntro>
-            <WorkflowPanel steps={steps} label="MMLP operational stages" imageDirectory={workflowImages} />
           </div>
         </section>
 
@@ -438,6 +429,15 @@ export default function MmlpSpatialOperationsPage() {
                 ))}
               </div>
             </div>
+          </div>
+        </section>
+
+        <section id="workflow" className={styles.section}>
+          <div className={styles.shell}>
+            <SolutionSectionIntro label="How it works" title="From gate arrival to command review.">
+              Follow a typical movement through the logistics park. Choose a stage to see which events, assets, and records it brings into view.
+            </SolutionSectionIntro>
+            <WorkflowPanel steps={steps} label="MMLP operational stages" imageDirectory={workflowImages} />
           </div>
         </section>
 

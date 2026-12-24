@@ -208,24 +208,11 @@ export default function WeighbridgeAIPage() {
               </figure>
             </div>
             <nav className={styles.sectionNav} aria-label="Weighbridge AI sections">
-              <a href="#workflow">Workflow</a>
               <a href="#capabilities">Capabilities</a>
+              <a href="#workflow">Workflow</a>
               <a href="#architecture">Architecture</a>
               <a href="#demo">Product demo</a>
             </nav>
-          </div>
-        </section>
-
-        <section id="workflow" className={styles.section}>
-          <div className={styles.shell}>
-            <SolutionSectionIntro label="How it works" title="From approach to audit.">
-              Follow a weighment through seven checks and handoffs. Choose a stage to see what the system captures or verifies.
-            </SolutionSectionIntro>
-            <WorkflowPanel
-              steps={workflowSteps}
-              label="Weighment stages"
-              imageDirectory="/solutions/weighbridge-workflow"
-            />
           </div>
         </section>
 
@@ -249,6 +236,19 @@ export default function WeighbridgeAIPage() {
                 ))}
               </div>
             </div>
+          </div>
+        </section>
+
+        <section id="workflow" className={styles.section}>
+          <div className={styles.shell}>
+            <SolutionSectionIntro label="How it works" title="From approach to audit.">
+              Follow a weighment through seven checks and handoffs. Choose a stage to see what the system captures or verifies.
+            </SolutionSectionIntro>
+            <WorkflowPanel
+              steps={workflowSteps}
+              label="Weighment stages"
+              imageDirectory="/solutions/weighbridge-workflow"
+            />
           </div>
         </section>
 

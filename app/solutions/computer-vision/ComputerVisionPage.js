@@ -260,20 +260,11 @@ export default function ComputerVisionPage() {
               </figure>
             </div>
             <nav className={styles.sectionNav} aria-label="Computer Vision sections">
-              <a href="#workflow">Workflow</a>
               <a href="#capabilities">Capabilities</a>
+              <a href="#workflow">Workflow</a>
               <a href="#architecture">Architecture</a>
               <a href="#demo">Product preview</a>
             </nav>
-          </div>
-        </section>
-
-        <section id="workflow" className={styles.section}>
-          <div className={styles.shell}>
-            <SolutionSectionIntro label="How it works" title="From camera feed to action.">
-              Follow an event from camera capture to audit. Choose a stage to see what the system does.
-            </SolutionSectionIntro>
-            <WorkflowPanel steps={steps} label="Computer vision stages" imageDirectory={workflowImages} />
           </div>
         </section>
 
@@ -303,6 +294,15 @@ export default function ComputerVisionPage() {
                 ))}
               </div>
             </div>
+          </div>
+        </section>
+
+        <section id="workflow" className={styles.section}>
+          <div className={styles.shell}>
+            <SolutionSectionIntro label="How it works" title="From camera feed to action.">
+              Follow an event from camera capture to audit. Choose a stage to see what the system does.
+            </SolutionSectionIntro>
+            <WorkflowPanel steps={steps} label="Computer vision stages" imageDirectory={workflowImages} />
           </div>
         </section>
 

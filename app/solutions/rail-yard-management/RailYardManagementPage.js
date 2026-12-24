@@ -301,20 +301,11 @@ export default function RailYardManagementPage() {
               </figure>
             </div>
             <nav className={styles.sectionNav} aria-label="Rail Yard Management sections">
-              <a href="#workflow">Workflow</a>
               <a href="#capabilities">Capabilities</a>
+              <a href="#workflow">Workflow</a>
               <a href="#architecture">Architecture</a>
               <a href="#demo">Product preview</a>
             </nav>
-          </div>
-        </section>
-
-        <section id="workflow" className={styles.section}>
-          <div className={styles.shell}>
-            <SolutionSectionIntro label="How it works" title="From rake arrival to departure.">
-              Choose a stage to see how the yard team can plan a track, verify wagons, and follow the rake through loading and departure.
-            </SolutionSectionIntro>
-            <WorkflowPanel steps={workflowSteps} label="Rail yard stages" imageDirectory={workflowImages} />
           </div>
         </section>
 
@@ -344,6 +335,15 @@ export default function RailYardManagementPage() {
                 ))}
               </div>
             </div>
+          </div>
+        </section>
+
+        <section id="workflow" className={styles.section}>
+          <div className={styles.shell}>
+            <SolutionSectionIntro label="How it works" title="From rake arrival to departure.">
+              Choose a stage to see how the yard team can plan a track, verify wagons, and follow the rake through loading and departure.
+            </SolutionSectionIntro>
+            <WorkflowPanel steps={workflowSteps} label="Rail yard stages" imageDirectory={workflowImages} />
           </div>
         </section>
 

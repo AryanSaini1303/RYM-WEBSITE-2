@@ -223,20 +223,11 @@ export default function IntellexaAIPage() {
               </figure>
             </div>
             <nav className={styles.sectionNav} aria-label="Intellexa AI sections">
-              <a href="#workflow">Workflow</a>
               <a href="#capabilities">Capabilities</a>
+              <a href="#workflow">Workflow</a>
               <a href="#architecture">Architecture</a>
               <a href="#demo">Product preview</a>
             </nav>
-          </div>
-        </section>
-
-        <section id="workflow" className={styles.section}>
-          <div className={styles.shell}>
-            <SolutionSectionIntro label="How it works" title="From document intake to approval.">
-              Follow a record through ingestion, extraction, search, and review. Choose a stage to see what happens.
-            </SolutionSectionIntro>
-            <WorkflowPanel steps={steps} label="Intellexa AI stages" imageDirectory={workflowImages} />
           </div>
         </section>
 
@@ -266,6 +257,15 @@ export default function IntellexaAIPage() {
                 ))}
               </div>
             </div>
+          </div>
+        </section>
+
+        <section id="workflow" className={styles.section}>
+          <div className={styles.shell}>
+            <SolutionSectionIntro label="How it works" title="From document intake to approval.">
+              Follow a record through ingestion, extraction, search, and review. Choose a stage to see what happens.
+            </SolutionSectionIntro>
+            <WorkflowPanel steps={steps} label="Intellexa AI stages" imageDirectory={workflowImages} />
           </div>
         </section>
 

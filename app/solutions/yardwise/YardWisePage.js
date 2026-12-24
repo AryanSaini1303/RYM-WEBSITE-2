@@ -243,20 +243,11 @@ export default function YardWisePage() {
               </figure>
             </div>
             <nav className={styles.sectionNav} aria-label="YardWise sections">
-              <a href="#workflow">Workflow</a>
               <a href="#capabilities">Capabilities</a>
+              <a href="#workflow">Workflow</a>
               <a href="#architecture">Architecture</a>
               <a href="#demo">Product preview</a>
             </nav>
-          </div>
-        </section>
-
-        <section id="workflow" className={styles.section}>
-          <div className={styles.shell}>
-            <SolutionSectionIntro label="How it works" title="From the gate to the inventory record.">
-              Follow an asset from arrival through yard movement and storage. Choose a stage to see what YardWise captures.
-            </SolutionSectionIntro>
-            <WorkflowPanel steps={steps} label="YardWise stages" imageDirectory={workflowImages} />
           </div>
         </section>
 
@@ -286,6 +277,15 @@ export default function YardWisePage() {
                 ))}
               </div>
             </div>
+          </div>
+        </section>
+
+        <section id="workflow" className={styles.section}>
+          <div className={styles.shell}>
+            <SolutionSectionIntro label="How it works" title="From the gate to the inventory record.">
+              Follow an asset from arrival through yard movement and storage. Choose a stage to see what YardWise captures.
+            </SolutionSectionIntro>
+            <WorkflowPanel steps={steps} label="YardWise stages" imageDirectory={workflowImages} />
           </div>
         </section>
 
