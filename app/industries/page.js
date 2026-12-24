@@ -2,9 +2,9 @@ import IndustriesPage from "./IndustriesPage";
 import { buildPageMetadata } from "../lib/metadata";
 
 export const metadata = buildPageMetadata({
-  title: "Industries We Serve | RYM Grenergy",
+  title: "Manufacturing Subsectors | RYM Grenergy",
   description:
-    "Industrial intelligence tailored for mining & minerals, railways, ports & MMLPs, heavy manufacturing, warehousing, utilities, and public infrastructure.",
+    "Explore industrial AI and automation for manufacturing, from mining and rail logistics to plant operations, warehousing and utilities.",
   path: "/industries",
 });
 

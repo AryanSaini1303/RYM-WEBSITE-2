@@ -100,7 +100,7 @@ const industries = [
   },
   {
     id: "manufacturing",
-    name: "Heavy Manufacturing",
+    name: "Plant Operations",
     tagline: "Workforce safety, quality, and process visibility",
     summary:
       "Real-time computer vision and video analytics for PPE compliance, hazardous-zone intrusion detection, quality inspection, and material tracking.",
@@ -228,7 +228,7 @@ const sectorNames = {
   mining: "Mining",
   railways: "Railways",
   "ports-mmlp": "Ports & MMLPs",
-  manufacturing: "Manufacturing",
+  manufacturing: "Plant Operations",
   warehousing: "Warehousing",
   utilities: "Infrastructure",
   government: "Government",
@@ -270,19 +270,18 @@ export default function IndustriesPage() {
             <Reveal className="max-w-2xl">
               <p className="flex items-center gap-3 text-sm font-bold text-[#A9F3E5]">
                 <span aria-hidden="true" className="h-px w-8 bg-current" />
-                Industries we serve
+                Manufacturing sector
               </p>
               <h1 className="heading-on-dark mt-5 max-w-[15ch] font-heading text-[clamp(2.7rem,6vw,5.6rem)] leading-[0.98] font-bold tracking-[-0.05em] text-balance">
-                Industrial AI and automation across seven sectors
+                Industrial AI and automation for manufacturing
               </h1>
               <p className="mt-5 max-w-lg text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">
-                We provide AI solutions and workflow automation for mining,
-                rail, ports and logistics parks, manufacturing, warehousing,
-                utilities, and public facilities.
+                Track materials from mines to factory floors, monitor equipment
+                and automate dispatch across rail yards, ports and warehouses.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <a href="#sectors" className={primaryOnDark}>
-                  Explore industries
+                  Explore subsectors
                 </a>
                 <Link
                   href="/contact"
@@ -304,7 +303,7 @@ export default function IndustriesPage() {
           >
             <li>
               <a className={textLink} href="#sectors">
-                Sector explorer
+                Manufacturing subsectors
               </a>
             </li>
             <li>
@@ -327,10 +326,10 @@ export default function IndustriesPage() {
         >
           <Reveal className="grid gap-4 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-12">
             <h2 id="sectors-heading" className={sectionTitle}>
-              Sector explorer
+              Manufacturing subsectors
             </h2>
             <p className="max-w-xl text-base leading-7 text-slate-600">
-              Choose an industry to see what you can automate, which solutions
+              Choose a subsector to see what you can automate, which solutions
               fit, and what to consider before deployment.
             </p>
           </Reveal>
@@ -339,7 +338,7 @@ export default function IndustriesPage() {
             <div className="rounded-xl border border-slate-200 bg-[#F0F5FA] p-2 lg:sticky lg:top-24">
               <div
                 role="group"
-                aria-label="Choose an industry"
+                aria-label="Choose a subsector"
                 className="grid grid-cols-2 gap-1 min-[590px]:grid-cols-4 lg:grid-cols-1"
               >
                 {industries.map((item, index) => (
@@ -348,7 +347,7 @@ export default function IndustriesPage() {
                     type="button"
                     aria-pressed={activeIndustry === index}
                     aria-controls="industry-profile"
-                    aria-label={item.name}
+                    aria-label={sectorNames[item.id]}
                     onClick={() => setActiveIndustry(index)}
                     className="min-h-11 rounded-lg px-3 py-2.5 text-left text-sm leading-5 font-semibold text-navy transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#1D4ED8] aria-pressed:bg-[#16355A] aria-pressed:text-white lg:min-h-12"
                   >

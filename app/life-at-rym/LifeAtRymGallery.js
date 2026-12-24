@@ -3,6 +3,30 @@ import ScrollReveal from "../components/ScrollReveal";
 
 const photos = [
   {
+    file: "ficci-bharat-innovation.webp",
+    width: 1920,
+    height: 1281,
+    layout: "full",
+    caption: "FICCI Bharat Innovation Summit 2026",
+    alt: "Summit attendees pose together in front of the blue FICCI backdrop.",
+  },
+  {
+    file: "office-celebration.webp",
+    width: 1440,
+    height: 1920,
+    layout: "half",
+    caption: "Celebrating together at the RYM office",
+    alt: "The team gathers in festive attire beneath paper lanterns and string lights.",
+  },
+  {
+    file: "ism-india-guests.webp",
+    width: 1440,
+    height: 1920,
+    layout: "half",
+    caption: "Meeting fellow delegates at ISM-India",
+    alt: "Three RYM team members in black polos pose with two guests on the red carpet.",
+  },
+  {
     file: "ism-india-team.webp",
     width: 1920,
     height: 1440,
@@ -46,6 +70,12 @@ const photos = [
   },
 ];
 
+const layouts = {
+  full: { span: "sm:col-span-6", sizes: "(min-width: 1280px) 1216px, (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)" },
+  half: { span: "sm:col-span-3", sizes: "(min-width: 1280px) 596px, (min-width: 640px) calc(50vw - 44px), calc(100vw - 40px)" },
+  third: { span: "sm:col-span-2", sizes: "(min-width: 1280px) 390px, (min-width: 640px) 32vw, calc(100vw - 40px)" },
+};
+
 export default function LifeAtRymGallery() {
   return (
     <section
@@ -60,15 +90,20 @@ export default function LifeAtRymGallery() {
           </h2>
         </ScrollReveal>
 
-        <ul className="mt-8 grid gap-6 sm:grid-cols-3">
-          {photos.map(({ file, width, height, caption, alt }, index) => (
-            <ScrollReveal as="li" key={file} delay={(index % 3) * 0.06}>
+        <ul className="mt-8 grid gap-6 sm:grid-cols-6">
+          {photos.map(({ file, width, height, caption, alt, layout = "third" }, index) => (
+            <ScrollReveal
+              as="li"
+              key={file}
+              className={layouts[layout].span}
+              delay={(index % 3) * 0.06}
+            >
               <figure>
                 <Image
                   src={`/life-at-rym/${file}`}
                   width={width}
                   height={height}
-                  sizes="(min-width: 1280px) 390px, (min-width: 640px) 32vw, calc(100vw - 40px)"
+                  sizes={layouts[layout].sizes}
                   alt={alt}
                   className="block h-auto w-full rounded-xl bg-slate-100"
                 />

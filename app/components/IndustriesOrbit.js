@@ -55,11 +55,11 @@ export default function IndustriesOrbit() {
             DivyaDrishti
           </span>
           <span className="mt-1 font-mono text-[9px] text-slate-400">
-            7 SECTORS
+            MANUFACTURING
           </span>
         </div>
 
-        {/* Rotating Orbital Ring with 7 Counter-Rotating Sector Nodes */}
+        {/* Rotating Orbital Ring with Counter-Rotating Nodes */}
         <div
           className="animate-rym-orbit motion-reduce:animate-none absolute h-[310px] w-[310px]"
           style={{ animationPlayState: paused ? "paused" : "running" }}
@@ -100,7 +100,7 @@ export default function IndustriesOrbit() {
         </div>
 
         <span className="pointer-events-none absolute bottom-4 left-5 font-mono text-[9px] uppercase tracking-wider text-slate-400">
-          {paused ? "ORBIT PAUSED · INSPECTING" : "HOVER OR CLICK A SECTOR NODE"}
+          {paused ? "ORBIT PAUSED · INSPECTING" : "CHOOSE A SUBSECTOR"}
         </span>
       </div>
 
@@ -134,7 +134,7 @@ export default function IndustriesOrbit() {
         <div className="rounded-3xl border border-slate-200 bg-[#F7F9FC] p-7 shadow-sm sm:p-8">
           <div className="flex items-center justify-between">
             <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#2563E8]">
-              SECTOR {String(activeIndex + 1).padStart(2, "0")} · OPERATIONAL PROFILE
+              SUBSECTOR {String(activeIndex + 1).padStart(2, "0")} · OPERATIONAL PROFILE
             </span>
             <span className="rounded-full bg-white px-3 py-1 font-mono text-[10px] font-bold text-slate-500 border border-slate-200">
               {activeIndex + 1} / {total}
@@ -162,7 +162,7 @@ export default function IndustriesOrbit() {
               href="/industries"
               className="font-mono text-xs font-bold text-[#2563E8] hover:underline"
             >
-              Explore All Industries →
+              Explore Manufacturing Subsectors →
             </Link>
           </div>
         </div>

@@ -165,7 +165,7 @@ export const industries = [
   ["Mining & Minerals", "Weighment, haulage, safety and compliance visibility"],
   ["Railways & Logistics", "Wagon intelligence, rake movement and siding turnaround"],
   ["Ports, ICDs & MMLPs", "Gate, yard, occupancy and equipment coordination"],
-  ["Heavy Manufacturing", "Safety, process visibility and operational controls"],
+  ["Plant Operations", "Safety, process visibility and operational controls"],
   ["Warehousing", "Movement, bay occupancy and dispatch coordination"],
   ["Infrastructure & Utilities", "Remote assets, events and field-operation visibility"],
   ["Government & Public Sector", "Secure monitoring, documents and audit workflows"],

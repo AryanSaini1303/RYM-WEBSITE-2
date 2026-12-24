@@ -96,9 +96,9 @@ export default function Home() {
       <section id="industries" className="scroll-mt-20 border-y border-slate-200 bg-white">
         <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
           <SectionHeading
-            eyebrow="Industries"
-            title="Designed for complex physical operations."
-            copy="A common intelligence platform, configured for the workflows, systems and security constraints of each sector."
+            eyebrow="Manufacturing"
+            title="Explore manufacturing subsectors."
+            copy="A common intelligence platform, configured for the workflows, systems and security constraints of each subsector."
           />
           <IndustriesOrbit />
         </div>
